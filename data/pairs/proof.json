@@ -15,7 +15,7 @@
   "maxTokens": 32,
   "thinking": false,
   "reused": 0,
-  "elapsedMs": 18045,
+  "elapsedMs": 10142,
   "gateway": "createEdgeModelGateway",
   "skill": "StructuredSkillExecutor",
   "operation": "review",
@@ -47,7 +47,7 @@
     },
     {
       "name": "votes.json",
-      "sha256": "1b909a285ef27af51488d92bfe81efd8dad48d934b2966e76375ef813df98ed7"
+      "sha256": "e81304e3123650ad1d19f1df99aaee2a6e52a1f2d67ff8d4618a381528814baf"
     }
   ],
   "outputs": [
@@ -67,7 +67,7 @@
     },
     {
       "name": "review.py",
-      "sha256": "cff4658d4852f0aa7ba4e454f228567c6b90cfe2ef8f2cb0de5e1e00a3d9f610"
+      "sha256": "fe22a2a866b535a4ad048731d526b43b44886e639f080dfe4a1e91898d908c67"
     },
     {
       "name": "execute.py",

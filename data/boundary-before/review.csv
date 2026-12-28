@@ -1,0 +1,13 @@
+Activity ID,Activity,Date,Usual,Proposal,Evidence note,Reason,Pair conflict,Approval
+doors,Robotics,2027-01-11,16:20,16:20,1,same,no,unreviewed
+negated,Sketch,2027-01-11,16:20,ask,1,split,no,unreviewed
+range,Orchestra,2027-01-12,16:10,16:40,1,changed,no,unreviewed
+move,Climbing,2027-01-12,16:00,16:40,1,changed,no,unreviewed
+back,Baking,2027-01-13,16:20,16:40,1,changed,no,unreviewed
+negtime,Relay,2027-01-13,16:40,ask,1,unclear,no,unreviewed
+meet,Ceramics,2027-01-14,15:10,15:10,1,same,no,unreviewed
+window,Choir,2027-01-14,16:00,16:00,1,same,no,unreviewed
+gate,Fencing,2027-01-15,16:10,16:40,1,changed,no,unreviewed
+replace,Theatre,2027-01-15,16:15,17:00,1,changed,no,unreviewed
+cancel,Chess,2027-01-16,17:30,off,1,cancelled,no,unreviewed
+usual,Tennis,2027-01-16,17:25,ask,1,unsupported,no,unreviewed

@@ -8,6 +8,7 @@ const digest = (buf) => createHash('sha256').update(buf).digest('hex');
 for (const [set, name] of [
   ['week', 'week'],
   ['pairs', 'challenge'],
+  ['boundary-after', 'boundaries'],
 ]) {
   const dir = 'data/' + set + '/';
   const proof = await load(dir + 'proof.json');
@@ -22,7 +23,12 @@ for (const [set, name] of [
   assert.deepEqual(await load(dir + 'input.json'), await load('examples/' + name + '.json'));
   const plan = await load(dir + 'week.json');
   const votes = await load(dir + 'votes.json');
-  const expected = (await load('tests/answers.json'))[name];
+  const expected =
+    name === 'boundaries'
+      ? Object.fromEntries(
+          Object.entries(await load('tests/boundaries-key.json')).map(([id, key]) => [id, key.expected]),
+        )
+      : (await load('tests/answers.json'))[name];
   assert.deepEqual(
     plan.rows.map((r) => r.id),
     votes.map((r) => r.id),
@@ -36,7 +42,47 @@ for (const [set, name] of [
     assert.deepEqual(plan.conflicts, [
       { first: 'jazz', next: 'swim', required: 25, available: 10, short: 15 },
     ]);
-    const doc = (await file('docs/index.html')).toString();
+  }
+  if (name === 'boundaries') {
+    for (const line of (await file('tests/boundaries.sha256')).toString().trim().split('\n')) {
+      const [sha, path] = line.split(/\s+/);
+      assert.equal(digest(await file(path)), sha);
+    }
+    const old = 'data/boundary-before/';
+    const previous = await load(old + 'proof.json');
+    assert.equal(previous.mode, 'local');
+    assert.equal(
+      previous.executor.find((r) => r.name === 'review.py').sha256,
+      'cff4658d4852f0aa7ba4e454f228567c6b90cfe2ef8f2cb0de5e1e00a3d9f610',
+    );
+    for (const r of [...previous.inputs, ...previous.outputs]) {
+      assert.equal(digest(await file(old + r.name)), r.sha256);
+    }
+    assert.deepEqual(await load(old + 'input.json'), await load(dir + 'input.json'));
+    const readings = (vs) => vs.map((v) => [v.id, v.passes.map((p) => p.raw)]);
+    assert.deepEqual(readings(await load(old + 'votes.json')), readings(votes));
+    const before = (await load(old + 'week.json')).rows;
+    assert.deepEqual(
+      before.map((r) => r.id),
+      Object.keys(expected),
+    );
+    const misses = before.filter((r) => r.decision !== expected[r.id]);
+    assert.equal(before.length - misses.length, 4);
+    assert.deepEqual(
+      misses.filter((r) => r.decision !== 'ask').map((r) => r.id),
+      ['doors', 'range', 'move', 'meet', 'window', 'gate'],
+    );
+    assert.equal(misses.filter((r) => r.decision === 'ask').length, 2);
+    assert.deepEqual(
+      plan.rows.filter((r) => r.window).map((r) => [r.id, r.decision, r.window]),
+      [
+        ['range', 'ask', ['16:40', '17:00']],
+        ['window', 'ask', ['16:00', '16:30']],
+      ],
+    );
+  }
+  if (set !== 'pairs') {
+    const doc = (await file(name === 'week' ? 'docs/index.html' : 'docs/window/index.html')).toString();
     const payload = JSON.parse(
       doc.match(/<script id="payload" type="application\/json">([^<]+)<\/script>/)[1],
     );

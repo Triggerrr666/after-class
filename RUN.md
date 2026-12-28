@@ -70,7 +70,7 @@ Open [the local editor](http://127.0.0.1:18295/). Check the Monday plan, choose 
 
 One time zone and one pickup per activity are assumed. A message does not change the date, location, club or responsible person. The uncertainty rules catch some changes and proposals, but they are incomplete. Check the original notice and the actual route. The CSV is the original unreviewed proposal. The calendar is a separate local snapshot of approved times with floating local timestamps and five-minute markers. Use a new calendar to avoid duplicates.
 
-## 4. Reproduce both measured runs
+## 4. Reproduce the three example sets
 
 Choose unused output paths. A run never overwrites an existing directory.
 
@@ -80,6 +80,11 @@ node run.mjs examples/week.json runs/week
 node build.mjs runs/week
 node run.mjs examples/challenge.json runs/pairs
 "$AC_PYTHON" tests/evaluate.py runs/week runs/pairs
+shasum -a 256 -c tests/boundaries.sha256
+node run.mjs examples/boundaries.json runs/windows
+node build.mjs runs/windows
+"$AC_PYTHON" tests/boundaries.py data/boundary-before runs/windows
+"$AC_PYTHON" tests/guard-replay.py data/boundary-before
 ```
 
 Open `runs/week/index.html`. The [saved reference](data/week/) includes the input, individual completions, check receipt, CSV and plan. The [scores](data/scores.json) include each mismatch before and after the review skill. Each published elapsed time starts after input validation and includes the local model round trips, the short pause after each call and the skill and delivery work. It excludes model loading, HTML assembly and manual review.
@@ -93,10 +98,11 @@ node --test tests/gates.mjs
 "$AC_PYTHON" tests/test_skill.py
 "$AC_PYTHON" -m pip install playwright==1.66.1 icalendar==7.3.3
 "$AC_PYTHON" tests/browser.py runs/week runs/screens
+"$AC_PYTHON" tests/window.py runs/windows/index.html runs/screens
 "$AC_PYTHON" tests/site.py runs/site-check
 ```
 
-The two browser checks use a local Chrome installation on macOS. Elsewhere set `AC_BROWSER` to the executable path or install the corresponding Playwright Chromium. The first checks six viewport widths, revocation after reassignment, deferred questions, offline operation, export gating, and a calendar readback with a separate parser. The second serves the static files on loopback, including media byte ranges, and tests chapter seeking and all nine trace views.
+The three browser checks use a local Chrome installation on macOS. Elsewhere set `AC_BROWSER` to the executable path or install the corresponding Playwright Chromium. The first checks six viewport widths, revocation after reassignment, deferred questions, offline operation, export gating, and a calendar readback with a separate parser. The second checks both time pickers, export revocation, independent readback and a venue change. The third serves the static files on loopback, including media byte ranges, and tests chapter seeking and all nine trace views.
 
 To repeat the screen recording, run `"$AC_PYTHON" -m playwright install ffmpeg` once, start the editor, then run `"$AC_PYTHON" tests/walkthrough.py runs/movie`. It saves a WebM, caption timing, selected frames, a downloaded calendar and a readback. The published MP4 uses H.264 with English and Chinese WebVTT tracks. The local demonstration and Sentry comparison are independent live runs.
 

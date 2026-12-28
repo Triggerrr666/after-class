@@ -938,6 +938,22 @@ dialog code {
     display: none;
   }
 }
+.window {
+  margin-bottom: 12px;
+}
+.controls .window small {
+  margin-top: 1px;
+  font-weight: 500;
+}
+
+.routeHead .attention {
+  color: #82500c;
+}
+.routeHead .jump {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 600;
+}
 </style>
 </head>
 <body>
@@ -962,7 +978,7 @@ dialog code {
 </main>
 <dialog id="proof"><button id="close" aria-label="Close">×</button><div id="traceData"></div></dialog>
 <div id="live" role="status" class="sr"></div>
-<script id="payload" type="application/json">{"plan":{"weekOf":"2027-01-04","adults":["Alex","Jo"],"places":["Maple Hall","East Gym","Theatre","West Field"],"minutes":[[5,25,15,15],[25,5,20,10],[15,20,5,25],[15,10,25,5]],"rows":[{"id":"jazz","name":"Jazz band","day":0,"place":0,"adult":0,"usual":"16:00","notes":[["club","The original finish is 16:00. Bring your folder."],["group","Can anyone do 16:15 instead?"],["club","Pickup is now 16:40, not 16:00. The concert ran long."]],"date":"2027-01-04","time":"16:40","reason":"changed","decision":"16:40","source":2,"votes":["16:40"]},{"id":"swim","name":"Swim club","day":0,"place":1,"adult":0,"usual":"16:50","notes":[["club","Pool exit at 16:50 as usual. Please check the lost and found."]],"date":"2027-01-04","time":"16:50","reason":"same","decision":"16:50","source":0,"votes":["16:50"]},{"id":"ceramics","name":"Ceramics","day":1,"place":0,"adult":1,"usual":"16:15","notes":[["club","原定 16:15 下课，今天改到 17:00，请准时来接。"],["group","我听说又改回 16:15 了？"]],"date":"2027-01-05","time":"17:00","reason":"changed","decision":"17:00","source":0,"votes":["17:00"]},{"id":"stage","name":"Stage crew","day":1,"place":2,"adult":0,"usual":"17:30","notes":[["club","No rehearsal this week. We have cancelled the session."]],"date":"2027-01-05","time":null,"reason":"cancelled","decision":"off","source":0,"votes":["ask","off"]},{"id":"drums","name":"Drum line","day":2,"place":2,"adult":0,"usual":"15:45","notes":[["club","Could we change pickup to 16:30? We still need approval."]],"date":"2027-01-06","time":null,"reason":"pending","decision":"ask","source":0,"votes":["16:30"]},{"id":"tennis","name":"Tennis","day":2,"place":3,"adult":1,"usual":"17:30","notes":[["club","请在 16:55 来接，原来通知的 17:30 作废。"]],"date":"2027-01-06","time":"16:55","reason":"changed","decision":"16:55","source":0,"votes":["16:55"]},{"id":"art","name":"Art studio","day":3,"place":0,"adult":0,"usual":"16:30","notes":[["club","We start at 15:10. Please collect everyone at 16:15."]],"date":"2027-01-07","time":"16:15","reason":"changed","decision":"16:15","source":0,"votes":["16:15"]},{"id":"soccer","name":"Football","day":3,"place":3,"adult":0,"usual":"17:15","notes":[["club","Our last note said 17:15."],["club","训练延后，几点接还没定，等教练确认。"]],"date":"2027-01-07","time":null,"reason":"pending","decision":"ask","source":1,"votes":["ask","ask"]},{"id":"choir","name":"Choir","day":4,"place":2,"adult":1,"usual":"16:30","notes":[["club","The early finish was a suggestion only. Normal pickup at 16:30 is confirmed."]],"date":"2027-01-08","time":"16:30","reason":"same","decision":"16:30","source":0,"votes":["16:30"]},{"id":"chess","name":"Chess","day":4,"place":0,"adult":0,"usual":"17:00","notes":[["club","今天的棋社活动取消，不用来接了。"]],"date":"2027-01-08","time":null,"reason":"cancelled","decision":"off","source":0,"votes":["off","off"]},{"id":"dance","name":"Dance class","day":5,"place":1,"adult":0,"usual":"11:15","notes":[["club","Pickup moved to 11:45."],["club","Correction. Meet at 11:30 instead of 11:45."]],"date":"2027-01-09","time":"11:30","reason":"changed","decision":"11:30","source":1,"votes":["11:30"]},{"id":"hike","name":"Nature club","day":6,"place":3,"adult":1,"usual":"12:00","notes":[["group","I think we're done at 11:30. Has anyone heard?"]],"date":"2027-01-10","time":null,"reason":"no_club","decision":"ask","source":null,"votes":[]}],"conflicts":[{"first":"jazz","next":"swim","required":25,"available":10,"short":15}],"counts":{"clock":7,"ask":3,"off":2,"conflictPairs":1}},"votes":[{"id":"jazz","source":2,"choices":["16:40","16:00","ask","off"],"passes":[{"choice":"16:40","raw":"16:40","finish":"stop","ms":704,"promptTokens":97,"completionTokens":6}]},{"id":"swim","source":0,"choices":["16:50","ask","off"],"passes":[{"choice":"16:50","raw":"16:50","finish":"stop","ms":427,"promptTokens":92,"completionTokens":6}]},{"id":"ceramics","source":0,"choices":["16:15","17:00","ask","off"],"passes":[{"choice":"17:00","raw":"17:00","finish":"stop","ms":415,"promptTokens":99,"completionTokens":6}]},{"id":"stage","source":0,"choices":["17:30","ask","off"],"passes":[{"choice":"ask","raw":"ask","finish":"stop","ms":278,"promptTokens":85,"completionTokens":2},{"choice":"off","raw":"off","finish":"stop","ms":364,"promptTokens":67,"completionTokens":2}]},{"id":"drums","source":0,"choices":["16:30","15:45","ask","off"],"passes":[{"choice":"16:30","raw":"16:30","finish":"stop","ms":407,"promptTokens":90,"completionTokens":6}]},{"id":"tennis","source":0,"choices":["16:55","17:30","ask","off"],"passes":[{"choice":"16:55","raw":"16:55","finish":"stop","ms":409,"promptTokens":97,"completionTokens":6}]},{"id":"art","source":0,"choices":["15:10","16:15","16:30","ask","off"],"passes":[{"choice":"16:15","raw":"16:15","finish":"stop","ms":393,"promptTokens":94,"completionTokens":6}]},{"id":"soccer","source":1,"choices":["17:15","ask","off"],"passes":[{"choice":"ask","raw":"ask","finish":"stop","ms":280,"promptTokens":86,"completionTokens":2},{"choice":"ask","raw":"ask","finish":"stop","ms":214,"promptTokens":68,"completionTokens":2}]},{"id":"choir","source":0,"choices":["16:30","ask","off"],"passes":[{"choice":"16:30","raw":"16:30","finish":"stop","ms":421,"promptTokens":93,"completionTokens":6}]},{"id":"chess","source":0,"choices":["17:00","ask","off"],"passes":[{"choice":"off","raw":"off","finish":"stop","ms":214,"promptTokens":84,"completionTokens":2},{"choice":"off","raw":"off","finish":"stop","ms":204,"promptTokens":66,"completionTokens":2}]},{"id":"dance","source":1,"choices":["11:30","11:45","11:15","ask","off"],"passes":[{"choice":"11:30","raw":"11:30","finish":"stop","ms":438,"promptTokens":93,"completionTokens":6}]},{"id":"hike","source":null,"choices":[],"passes":[]}],"proof":{"mode":"local","node":"v24.24.0","arch":"arm64","platform":"darwin","harness":"c0a82c0daec68be692b8feb52cf0c1d5a4240a30","model":"Spark-X2.6-1.7B-Q4_K_M","settings":{"temperature":0,"topP":1,"topK":1,"presencePenalty":0},"seed":42,"maxTokens":32,"thinking":false,"reused":0,"elapsedMs":7506,"gateway":"createEdgeModelGateway","skill":"StructuredSkillExecutor","operation":"review","events":[{"tool":"read","files":["input.json"]},{"tool":"read","files":["votes.json"]},{"tool":"write","files":["review.csv","week.json"]}],"inputs":[{"name":"input.json","sha256":"5e149a66b2aa2863459dd278f4c3ad333afa96fbdadc39f04a5e3959ef9f6fe4"},{"name":"votes.json","sha256":"f935ef007dbc31c59485f35d188b8941c2512c811d411899690a2f1a9a587103"}],"outputs":[{"name":"review.csv","sha256":"32d873ad4758d6fea7e174e9c1a0fd7c4dc521a6ec41bbbc354162834f0d51d0"},{"name":"week.json","sha256":"d9e811d8824264e3b464c41e85995ee768cfb4e0120f7d0d9beff67118d88452"}],"executor":[{"name":"operations.json","sha256":"e5f2075d4e48974d30a4f7d86e8c78213af86bc4ce6879cf22ee732ab3eb7b8e"},{"name":"review.py","sha256":"cff4658d4852f0aa7ba4e454f228567c6b90cfe2ef8f2cb0de5e1e00a3d9f610"},{"name":"execute.py","sha256":"3dd7d8e2e7c4e91ccc5dfa19ea7cdd3baebbef6da26a5fd9b927ef0147fb8140"},{"name":"tabular.py","sha256":"46b1fa14cfcc20257a5f0805a4e175a71117bf7b69f268427ac4eadb779ad9c7"}],"checks":{"template":null,"content":null,"dates":null}}}</script>
+<script id="payload" type="application/json">{"plan":{"weekOf":"2027-01-04","adults":["Alex","Jo"],"places":["Maple Hall","East Gym","Theatre","West Field"],"minutes":[[5,25,15,15],[25,5,20,10],[15,20,5,25],[15,10,25,5]],"rows":[{"id":"jazz","name":"Jazz band","day":0,"place":0,"adult":0,"usual":"16:00","notes":[["club","The original finish is 16:00. Bring your folder."],["group","Can anyone do 16:15 instead?"],["club","Pickup is now 16:40, not 16:00. The concert ran long."]],"date":"2027-01-04","time":"16:40","reason":"changed","decision":"16:40","source":2,"votes":["16:40"]},{"id":"swim","name":"Swim club","day":0,"place":1,"adult":0,"usual":"16:50","notes":[["club","Pool exit at 16:50 as usual. Please check the lost and found."]],"date":"2027-01-04","time":"16:50","reason":"same","decision":"16:50","source":0,"votes":["16:50"]},{"id":"ceramics","name":"Ceramics","day":1,"place":0,"adult":1,"usual":"16:15","notes":[["club","原定 16:15 下课，今天改到 17:00，请准时来接。"],["group","我听说又改回 16:15 了？"]],"date":"2027-01-05","time":"17:00","reason":"changed","decision":"17:00","source":0,"votes":["17:00"]},{"id":"stage","name":"Stage crew","day":1,"place":2,"adult":0,"usual":"17:30","notes":[["club","No rehearsal this week. We have cancelled the session."]],"date":"2027-01-05","time":null,"reason":"cancelled","decision":"off","source":0,"votes":["ask","off"]},{"id":"drums","name":"Drum line","day":2,"place":2,"adult":0,"usual":"15:45","notes":[["club","Could we change pickup to 16:30? We still need approval."]],"date":"2027-01-06","time":null,"reason":"pending","decision":"ask","source":0,"votes":["16:30"]},{"id":"tennis","name":"Tennis","day":2,"place":3,"adult":1,"usual":"17:30","notes":[["club","请在 16:55 来接，原来通知的 17:30 作废。"]],"date":"2027-01-06","time":"16:55","reason":"changed","decision":"16:55","source":0,"votes":["16:55"]},{"id":"art","name":"Art studio","day":3,"place":0,"adult":0,"usual":"16:30","notes":[["club","We start at 15:10. Please collect everyone at 16:15."]],"date":"2027-01-07","time":"16:15","reason":"changed","decision":"16:15","source":0,"votes":["16:15"]},{"id":"soccer","name":"Football","day":3,"place":3,"adult":0,"usual":"17:15","notes":[["club","Our last note said 17:15."],["club","训练延后，几点接还没定，等教练确认。"]],"date":"2027-01-07","time":null,"reason":"pending","decision":"ask","source":1,"votes":["ask","ask"]},{"id":"choir","name":"Choir","day":4,"place":2,"adult":1,"usual":"16:30","notes":[["club","The early finish was a suggestion only. Normal pickup at 16:30 is confirmed."]],"date":"2027-01-08","time":"16:30","reason":"same","decision":"16:30","source":0,"votes":["16:30"]},{"id":"chess","name":"Chess","day":4,"place":0,"adult":0,"usual":"17:00","notes":[["club","今天的棋社活动取消，不用来接了。"]],"date":"2027-01-08","time":null,"reason":"cancelled","decision":"off","source":0,"votes":["off","off"]},{"id":"dance","name":"Dance class","day":5,"place":1,"adult":0,"usual":"11:15","notes":[["club","Pickup moved to 11:45."],["club","Correction. Meet at 11:30 instead of 11:45."]],"date":"2027-01-09","time":"11:30","reason":"changed","decision":"11:30","source":1,"votes":["11:30"]},{"id":"hike","name":"Nature club","day":6,"place":3,"adult":1,"usual":"12:00","notes":[["group","I think we're done at 11:30. Has anyone heard?"]],"date":"2027-01-10","time":null,"reason":"no_club","decision":"ask","source":null,"votes":[]}],"conflicts":[{"first":"jazz","next":"swim","required":25,"available":10,"short":15}],"counts":{"clock":7,"ask":3,"off":2,"conflictPairs":1}},"votes":[{"id":"jazz","source":2,"choices":["16:40","16:00","ask","off"],"passes":[{"choice":"16:40","raw":"16:40","finish":"stop","ms":380,"promptTokens":97,"completionTokens":6}]},{"id":"swim","source":0,"choices":["16:50","ask","off"],"passes":[{"choice":"16:50","raw":"16:50","finish":"stop","ms":376,"promptTokens":92,"completionTokens":6}]},{"id":"ceramics","source":0,"choices":["16:15","17:00","ask","off"],"passes":[{"choice":"17:00","raw":"17:00","finish":"stop","ms":377,"promptTokens":99,"completionTokens":6}]},{"id":"stage","source":0,"choices":["17:30","ask","off"],"passes":[{"choice":"ask","raw":"ask","finish":"stop","ms":259,"promptTokens":85,"completionTokens":2},{"choice":"off","raw":"off","finish":"stop","ms":195,"promptTokens":67,"completionTokens":2}]},{"id":"drums","source":0,"choices":["16:30","15:45","ask","off"],"passes":[{"choice":"16:30","raw":"16:30","finish":"stop","ms":365,"promptTokens":90,"completionTokens":6}]},{"id":"tennis","source":0,"choices":["16:55","17:30","ask","off"],"passes":[{"choice":"16:55","raw":"16:55","finish":"stop","ms":359,"promptTokens":97,"completionTokens":6}]},{"id":"art","source":0,"choices":["15:10","16:15","16:30","ask","off"],"passes":[{"choice":"16:15","raw":"16:15","finish":"stop","ms":365,"promptTokens":94,"completionTokens":6}]},{"id":"soccer","source":1,"choices":["17:15","ask","off"],"passes":[{"choice":"ask","raw":"ask","finish":"stop","ms":252,"promptTokens":86,"completionTokens":2},{"choice":"ask","raw":"ask","finish":"stop","ms":185,"promptTokens":68,"completionTokens":2}]},{"id":"choir","source":0,"choices":["16:30","ask","off"],"passes":[{"choice":"16:30","raw":"16:30","finish":"stop","ms":363,"promptTokens":93,"completionTokens":6}]},{"id":"chess","source":0,"choices":["17:00","ask","off"],"passes":[{"choice":"off","raw":"off","finish":"stop","ms":186,"promptTokens":84,"completionTokens":2},{"choice":"off","raw":"off","finish":"stop","ms":191,"promptTokens":66,"completionTokens":2}]},{"id":"dance","source":1,"choices":["11:30","11:45","11:15","ask","off"],"passes":[{"choice":"11:30","raw":"11:30","finish":"stop","ms":376,"promptTokens":93,"completionTokens":6}]},{"id":"hike","source":null,"choices":[],"passes":[]}],"proof":{"mode":"local","node":"v24.24.0","arch":"arm64","platform":"darwin","harness":"c0a82c0daec68be692b8feb52cf0c1d5a4240a30","model":"Spark-X2.6-1.7B-Q4_K_M","settings":{"temperature":0,"topP":1,"topK":1,"presencePenalty":0},"seed":42,"maxTokens":32,"thinking":false,"reused":0,"elapsedMs":5233,"gateway":"createEdgeModelGateway","skill":"StructuredSkillExecutor","operation":"review","events":[{"tool":"read","files":["input.json"]},{"tool":"read","files":["votes.json"]},{"tool":"write","files":["review.csv","week.json"]}],"inputs":[{"name":"input.json","sha256":"5e149a66b2aa2863459dd278f4c3ad333afa96fbdadc39f04a5e3959ef9f6fe4"},{"name":"votes.json","sha256":"05d38aefaaba1445edf3fc3ae9c6b8826576efbcabf3d8681ea98a3b3dd88092"}],"outputs":[{"name":"review.csv","sha256":"32d873ad4758d6fea7e174e9c1a0fd7c4dc521a6ec41bbbc354162834f0d51d0"},{"name":"week.json","sha256":"d9e811d8824264e3b464c41e85995ee768cfb4e0120f7d0d9beff67118d88452"}],"executor":[{"name":"operations.json","sha256":"e5f2075d4e48974d30a4f7d86e8c78213af86bc4ce6879cf22ee732ab3eb7b8e"},{"name":"review.py","sha256":"fe22a2a866b535a4ad048731d526b43b44886e639f080dfe4a1e91898d908c67"},{"name":"execute.py","sha256":"3dd7d8e2e7c4e91ccc5dfa19ea7cdd3baebbef6da26a5fd9b927ef0147fb8140"},{"name":"tabular.py","sha256":"46b1fa14cfcc20257a5f0805a4e175a71117bf7b69f268427ac4eadb779ad9c7"}],"checks":{"template":null,"content":null,"dates":null}}}</script>
 <script>'use strict';
 const $ = (id) => document.getElementById(id);
 const { plan, proof, votes } = JSON.parse($('payload').textContent);
@@ -983,12 +999,16 @@ const dayAt = (i) => new Date(Date.parse(weekOf + 'T00:00Z') + 86400000 * i);
 const people = ['#164cb4', '#096e61', '#944177', '#824804', '#424eaf', '#803734'];
 const paper = ['#e6efff', '#dff4ee', '#fae6f0', '#fff1cb', '#edeafa', '#fde9e1'];
 const tone = (i) => '--tint:' + people[i] + ';--wash:' + paper[i];
-let zh = location.hash === '#zh' || (!location.hash && navigator.language.startsWith('zh'));
+const [preferredLanguage, initialId] = location.hash.slice(1).split('/');
+let zh = preferredLanguage === 'zh' || (!preferredLanguage && navigator.language.startsWith('zh'));
 let rows, active;
 const T = (en, cn) => (zh ? cn : en);
 function reset() {
   rows = plan.rows.map((r) => ({ ...r, approved: false }));
-  active = rows.find((r) => r.id === plan.conflicts[0]?.first) || rows[0];
+  active =
+    rows.find((r) => r.id === initialId) ||
+    rows.find((r) => r.id === plan.conflicts[0]?.first) ||
+    rows[0];
   render();
 }
 const weekDay = (i) =>
@@ -1022,6 +1042,26 @@ const label = (r) => r.time || (r.decision === 'off' ? T('Cancelled', '已取消
 const initials = (i) =>
   '<span class="person" style="' + tone(i) + '"><i></i>' + esc(adults[i]) + '</span>';
 const guide = {
+  place: [
+    'The meeting place may have changed. Check the location and update the travel plan before using this pickup.',
+    '通知可能更改了接送点。请核实地点，更新路程后再安排。',
+  ],
+  start_only: [
+    'The only clock may be a start or arrival time. Ask when to collect.',
+    '唯一的时刻可能是开始或到场时间，请确认何时来接。',
+  ],
+  interval: [
+    'A time interval needs clarification. Ask the club for a pickup time.',
+    '这条通知给出了一段时间，请向社团确认具体接送时间。',
+  ],
+  window: [
+    'The club gives a pickup window. Pick a time yourself or leave it for follow-up.',
+    '通知允许在一段时间内接送，请自行选定时刻或保留待核对。',
+  ],
+  picked: [
+    'You chose a time within the window. Confirm the arrangement before export.',
+    '你在允许的时段内选择了时间。请核实安排后再导出。',
+  ],
   held: [
     'You put this suggestion on hold. Ask the club before adding it to your calendar.',
     '你已搁置这条建议，请先向社团确认。',
@@ -1250,15 +1290,44 @@ function render() {
 function drawRoute(issues) {
   const c = issues.find((pair) => involves(pair, active)) || issues[0];
   if (!c) {
+    const unresolved = rows.filter((r) => r.decision === 'ask');
+    const scheduled = rows.filter((r) => r.time).length;
+    const clear = scheduled
+      ? T(
+          'No conflicts among ' + scheduled + ' timed pickups',
+          '已排时间的 ' + scheduled + ' 项接送没有路程冲突',
+        )
+      : T('No timed pickups yet', '暂时没有确定的接送时间');
+    const notice = unresolved.length
+      ? T(
+          'Route check incomplete · ' + unresolved.length + ' unresolved',
+          '路线尚未核对完 · 还有 ' + unresolved.length + ' 项待确认',
+        )
+      : clear;
+    const detail = unresolved.length
+      ? clear +
+        T('. ', '。') +
+        T(
+          'Check the remaining notices before relying on the route.',
+          '请先核对其余通知，再安排完整路线。',
+        )
+      : T('Based on the travel time you allowed between stops.', '依据设定的地点间预留时间计算。');
     paint(
       'route',
-      '<div class="routeHead"><h3 class="fine">✓ ' +
-        T('No travel conflicts in timed pickups', '已排时间的接送没有路程冲突') +
-        '</h3></div><p class="routeText">' +
-        T(
-          'Based on the family’s own travel buffers. Items marked “Check” still need a reply.',
-          '依据设定的地点间预留时间计算。标为“待核对”的活动仍需联系组织者。',
-        ) +
+      '<div class="routeHead"><h3 class="' +
+        (unresolved.length ? 'attention' : 'fine') +
+        '">' +
+        notice +
+        '</h3>' +
+        (unresolved.length
+          ? '<button class="jump" data-select="' +
+            unresolved[0].id +
+            '">' +
+            T('Review next question', '查看待确认项') +
+            ' →</button>'
+          : '') +
+        '</div><p class="routeText">' +
+        detail +
         '</p>',
     );
     return;
@@ -1355,6 +1424,46 @@ function note(r, i) {
     '</p></div>'
   );
 }
+function chooseTime(r) {
+  if (!r.window) return '';
+  const [first, last] = r.window;
+  const span = times(last) - times(first);
+  if (span <= 0 || span > 180)
+    return (
+      '<p class="reason">' +
+      T('Check this interval directly with the club.', '请直接向社团核实这段时间。') +
+      '</p>'
+    );
+  const options = [];
+  for (let i = times(first); i <= times(last); i++) {
+    const time = String(Math.floor(i / 60)).padStart(2, '0') + ':' + String(i % 60).padStart(2, '0');
+    const proposed = rows.map((x) => (x === r ? { ...x, time } : x));
+    const blocked = conflicts(proposed).some((c) => involves(c, r));
+    options.push(
+      '<option value="' +
+        time +
+        '" ' +
+        (r.time === time ? 'selected' : '') +
+        '>' +
+        time +
+        (blocked ? T(' · conflict', ' · 有冲突') : '') +
+        '</option>',
+    );
+  }
+  return (
+    '<div class="row window"><label for="pickTime">' +
+    T('Your time', '你选的时间') +
+    '<small>' +
+    first +
+    ' – ' +
+    last +
+    '</small></label><select id="pickTime"><option value="">' +
+    T('Decide later', '稍后核对') +
+    '</option>' +
+    options.join('') +
+    '</select></div>'
+  );
+}
 function drawDetails() {
   const r = active;
   const rest = r.notes.map((n, i) => (i === r.source ? '' : note(r, i))).join('');
@@ -1383,6 +1492,7 @@ function drawDetails() {
       '</div><h2>' +
       esc(r.name) +
       '</h2><div class="place">' +
+      (r.reason === 'place' ? T('Previous place · ', '原地点 · ') : '') +
       esc(places[r.place]) +
       '</div><div class="times"><div><small>' +
       T('Usual', '平时') +
@@ -1391,7 +1501,7 @@ function drawDetails() {
       '">' +
       r.usual +
       '</s></div><span class="arrow">→</span><div><small>' +
-      T('Club note', '本次') +
+      (r.reason === 'picked' ? T('Your choice', '人工选择') : T('Club note', '本次')) +
       '</small><strong>' +
       label(r) +
       '</strong></div></div></div><div>' +
@@ -1410,7 +1520,8 @@ function drawDetails() {
       '<p class="reason">' +
       T(...copy) +
       '</p></div><div class="controls">' +
-      (r.time
+      chooseTime(r) +
+      (r.time || r.window
         ? '<div class="row"><label for="adult">' +
           T('Pickup by', '接送人') +
           '</label><select id="adult">' +
@@ -1601,6 +1712,18 @@ function assign(r, i) {
 }
 document.addEventListener('change', (e) => {
   if (e.target.id === 'adult') assign(active, Number(e.target.value));
+  if (e.target.id === 'pickTime' && active.window) {
+    const value = e.target.value;
+    const [first, last] = active.window;
+    if (value && (!/^([01]\d|2[0-3]):[0-5]\d$/.test(value) || value < first || value > last)) return;
+    Object.assign(active, {
+      time: value || null,
+      decision: value || 'ask',
+      reason: value ? 'picked' : 'window',
+    });
+    assign(active, active.adult);
+    $('pickTime').focus({ preventScroll: true });
+  }
 });
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button');

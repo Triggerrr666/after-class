@@ -35,10 +35,18 @@ On the revised version the first model reading still proposed 16:30 for an unapp
 
 | Authored examples | Last clock in the note | First Spark reading | Reviewed by the skill | Local calls | Total run time |
 |---|---:|---:|---:|---:|---:|
-| Family week | 6/12 | 10/12 | 12/12 | 14 | 7.506 s |
-| Twelve contrast pairs | 12/24 | 19/24 | 24/24 | 28 | 18.045 s |
+| Family week | 6/12 | 10/12 | 12/12 | 14 | 5.233 s |
+| Twelve contrast pairs | 12/24 | 19/24 | 24/24 | 28 | 10.142 s |
 
 Scores are exact matches to a time, `ask` or `off`, before human approval. The last-clock baseline uses the final valid clock in the selected note, otherwise `ask`. A missing or invalid first choice also counts as `ask`. The family week has nine actionable entries and three deferrals. The contrast pairs have eighteen actionable entries and six deferrals. All twelve pairs matched on both sides after checks. These small fixtures were used during development. **No general accuracy estimate is implied.** Each time is one recorded run on an 8 GB Apple M1 with the server already up. [Test plan](tests/plan.md) · [reference answers](tests/answers.json) · [row-by-row results](data/scores.json)
+
+## When the club gives a window
+
+[Open the orchestra notice](https://triggerrr666.github.io/after-class/window/#en/range). “Please collect between 16:40 and 17:00” does not mean the family agreed to 16:40. The model chose the first time. The review now leaves it undecided. Pick 16:47 and confirm, then change it to 16:48. Notice that the approval disappears. A changed venue needs follow-up and has no time picker.
+
+[![Manual time selection for a flexible pickup](docs/walkthrough/window-en.png)](https://triggerrr666.github.io/after-class/window/#en/range)
+
+For this check, [twelve new examples and individual expected decisions](https://github.com/Triggerrr666/after-class/commit/3d40b07) were committed before the first run. The [original skill](data/boundary-before/) matched 4/12. It recommended six times that needed a person and deferred two answerable cases. A [second local run](data/boundary-after/) gave identical raw model answers. The revised skill matched 12/12 on the same cases. **These examples informed the fixes.** See [the comparison](tests/boundaries.md) for the limits. The video shows the original weekly workflow at [52e629a](https://github.com/Triggerrr666/after-class/tree/52e629a). The window example is a later addition.
 
 ## A trace with zero errors can still miss a pickup
 

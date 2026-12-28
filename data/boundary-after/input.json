@@ -1,0 +1,191 @@
+{
+  "weekOf": "2027-01-11",
+  "adults": [
+    "Alex",
+    "Jo"
+  ],
+  "places": [
+    "Meeting hall",
+    "Gym"
+  ],
+  "minutes": [
+    [
+      5,
+      25
+    ],
+    [
+      25,
+      5
+    ]
+  ],
+  "activities": [
+    {
+      "id": "doors",
+      "name": "Robotics",
+      "day": 0,
+      "adult": 0,
+      "place": 0,
+      "usual": "16:20",
+      "notes": [
+        [
+          "club",
+          "Doors open at 16:20. We will send the pickup time separately."
+        ]
+      ]
+    },
+    {
+      "id": "negated",
+      "name": "Sketch",
+      "day": 0,
+      "adult": 1,
+      "place": 1,
+      "usual": "16:20",
+      "notes": [
+        [
+          "club",
+          "Please do not pick up at 16:20 today. Wait for an update."
+        ]
+      ]
+    },
+    {
+      "id": "range",
+      "name": "Orchestra",
+      "day": 1,
+      "adult": 0,
+      "place": 0,
+      "usual": "16:10",
+      "notes": [
+        [
+          "club",
+          "Please collect between 16:40 and 17:00."
+        ]
+      ]
+    },
+    {
+      "id": "move",
+      "name": "Climbing",
+      "day": 1,
+      "adult": 1,
+      "place": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Today we finish at 16:40. Pickup has moved to the south gate."
+        ]
+      ]
+    },
+    {
+      "id": "back",
+      "name": "Baking",
+      "day": 2,
+      "adult": 0,
+      "place": 0,
+      "usual": "16:20",
+      "notes": [
+        [
+          "club",
+          "The 16:40 pickup is back on. Disregard the cancellation."
+        ]
+      ]
+    },
+    {
+      "id": "negtime",
+      "name": "Relay",
+      "day": 2,
+      "adult": 1,
+      "place": 1,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "No pickup at 16:40. Please collect at 17:05 instead."
+        ]
+      ]
+    },
+    {
+      "id": "meet",
+      "name": "Ceramics",
+      "day": 3,
+      "adult": 0,
+      "place": 0,
+      "usual": "15:10",
+      "notes": [
+        [
+          "club",
+          "今天 15:10 是集合时间，接人的时间另行通知。"
+        ]
+      ]
+    },
+    {
+      "id": "window",
+      "name": "Choir",
+      "day": 3,
+      "adult": 1,
+      "place": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "请在 16:00 至 16:30 之间接走。"
+        ]
+      ]
+    },
+    {
+      "id": "gate",
+      "name": "Fencing",
+      "day": 4,
+      "adult": 0,
+      "place": 0,
+      "usual": "16:10",
+      "notes": [
+        [
+          "club",
+          "接送时间从 16:10 调整为 16:40，集合地点改到侧门。"
+        ]
+      ]
+    },
+    {
+      "id": "replace",
+      "name": "Theatre",
+      "day": 4,
+      "adult": 1,
+      "place": 1,
+      "usual": "16:15",
+      "notes": [
+        [
+          "club",
+          "不要在 16:15 接，17:00 来接。"
+        ]
+      ]
+    },
+    {
+      "id": "cancel",
+      "name": "Chess",
+      "day": 5,
+      "adult": 0,
+      "place": 0,
+      "usual": "17:30",
+      "notes": [
+        [
+          "club",
+          "因停电，今天活动取消。"
+        ]
+      ]
+    },
+    {
+      "id": "usual",
+      "name": "Tennis",
+      "day": 5,
+      "adult": 1,
+      "place": 1,
+      "usual": "17:25",
+      "notes": [
+        [
+          "club",
+          "今天照原来的时间接。"
+        ]
+      ]
+    }
+  ]
+}

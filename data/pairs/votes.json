@@ -14,7 +14,7 @@
         "choice": "16:20",
         "raw": "16:20",
         "finish": "stop",
-        "ms": 604,
+        "ms": 367,
         "promptTokens": 92,
         "completionTokens": 6
       }
@@ -35,7 +35,7 @@
         "choice": "16:50",
         "raw": "16:50",
         "finish": "stop",
-        "ms": 422,
+        "ms": 367,
         "promptTokens": 92,
         "completionTokens": 6
       }
@@ -55,7 +55,7 @@
         "choice": "15:20",
         "raw": "15:20",
         "finish": "stop",
-        "ms": 408,
+        "ms": 369,
         "promptTokens": 94,
         "completionTokens": 6
       }
@@ -75,7 +75,7 @@
         "choice": "15:30",
         "raw": "15:30",
         "finish": "stop",
-        "ms": 404,
+        "ms": 370,
         "promptTokens": 94,
         "completionTokens": 6
       }
@@ -95,7 +95,7 @@
         "choice": "17:10",
         "raw": "17:10",
         "finish": "stop",
-        "ms": 684,
+        "ms": 369,
         "promptTokens": 98,
         "completionTokens": 6
       }
@@ -115,7 +115,7 @@
         "choice": "16:20",
         "raw": "16:20",
         "finish": "stop",
-        "ms": 554,
+        "ms": 368,
         "promptTokens": 98,
         "completionTokens": 6
       }
@@ -136,7 +136,7 @@
         "choice": "15:30",
         "raw": "15:30",
         "finish": "stop",
-        "ms": 447,
+        "ms": 371,
         "promptTokens": 94,
         "completionTokens": 6
       }
@@ -157,7 +157,7 @@
         "choice": "16:10",
         "raw": "16:10",
         "finish": "stop",
-        "ms": 426,
+        "ms": 363,
         "promptTokens": 92,
         "completionTokens": 6
       }
@@ -177,7 +177,7 @@
         "choice": "15:30",
         "raw": "15:30",
         "finish": "stop",
-        "ms": 426,
+        "ms": 353,
         "promptTokens": 88,
         "completionTokens": 6
       }
@@ -197,7 +197,7 @@
         "choice": "15:30",
         "raw": "15:30",
         "finish": "stop",
-        "ms": 398,
+        "ms": 294,
         "promptTokens": 84,
         "completionTokens": 6
       }
@@ -216,7 +216,7 @@
         "choice": "ask",
         "raw": "ask",
         "finish": "stop",
-        "ms": 229,
+        "ms": 191,
         "promptTokens": 78,
         "completionTokens": 2
       },
@@ -224,7 +224,7 @@
         "choice": "off",
         "raw": "off",
         "finish": "stop",
-        "ms": 199,
+        "ms": 175,
         "promptTokens": 60,
         "completionTokens": 2
       }
@@ -243,7 +243,7 @@
         "choice": "17:00",
         "raw": "17:00",
         "finish": "stop",
-        "ms": 353,
+        "ms": 304,
         "promptTokens": 83,
         "completionTokens": 6
       }
@@ -262,7 +262,7 @@
         "choice": "ask",
         "raw": "ask",
         "finish": "stop",
-        "ms": 565,
+        "ms": 256,
         "promptTokens": 91,
         "completionTokens": 2
       },
@@ -270,7 +270,7 @@
         "choice": "off",
         "raw": "off",
         "finish": "stop",
-        "ms": 321,
+        "ms": 190,
         "promptTokens": 73,
         "completionTokens": 2
       }
@@ -290,7 +290,7 @@
         "choice": "17:40",
         "raw": "17:40",
         "finish": "stop",
-        "ms": 468,
+        "ms": 300,
         "promptTokens": 83,
         "completionTokens": 6
       }
@@ -309,7 +309,7 @@
         "choice": "15:30",
         "raw": "15:30",
         "finish": "stop",
-        "ms": 464,
+        "ms": 301,
         "promptTokens": 79,
         "completionTokens": 6
       }
@@ -329,7 +329,7 @@
         "choice": "15:30",
         "raw": "15:30",
         "finish": "stop",
-        "ms": 653,
+        "ms": 302,
         "promptTokens": 83,
         "completionTokens": 6
       },
@@ -337,7 +337,7 @@
         "choice": "15:15",
         "raw": "15:15",
         "finish": "stop",
-        "ms": 704,
+        "ms": 298,
         "promptTokens": 65,
         "completionTokens": 6
       }
@@ -356,7 +356,7 @@
         "choice": null,
         "raw": "18:75",
         "finish": "stop",
-        "ms": 535,
+        "ms": 307,
         "promptTokens": 83,
         "completionTokens": 6
       },
@@ -364,7 +364,7 @@
         "choice": null,
         "raw": "18:75",
         "finish": "stop",
-        "ms": 462,
+        "ms": 301,
         "promptTokens": 65,
         "completionTokens": 6
       }
@@ -384,7 +384,7 @@
         "choice": "18:15",
         "raw": "18:15",
         "finish": "stop",
-        "ms": 455,
+        "ms": 297,
         "promptTokens": 83,
         "completionTokens": 6
       }
@@ -404,7 +404,7 @@
         "choice": "16:30",
         "raw": "16:30",
         "finish": "stop",
-        "ms": 1172,
+        "ms": 357,
         "promptTokens": 87,
         "completionTokens": 6
       }
@@ -424,7 +424,7 @@
         "choice": "16:30",
         "raw": "16:30",
         "finish": "stop",
-        "ms": 1032,
+        "ms": 284,
         "promptTokens": 84,
         "completionTokens": 6
       }
@@ -443,7 +443,7 @@
         "choice": "off",
         "raw": "off",
         "finish": "stop",
-        "ms": 770,
+        "ms": 194,
         "promptTokens": 82,
         "completionTokens": 2
       },
@@ -451,7 +451,7 @@
         "choice": "off",
         "raw": "off",
         "finish": "stop",
-        "ms": 345,
+        "ms": 197,
         "promptTokens": 64,
         "completionTokens": 2
       }
@@ -470,7 +470,7 @@
         "choice": "11:00",
         "raw": "11:00",
         "finish": "stop",
-        "ms": 527,
+        "ms": 319,
         "promptTokens": 83,
         "completionTokens": 6
       }
@@ -496,7 +496,7 @@
         "choice": "11:20",
         "raw": "11:20",
         "finish": "stop",
-        "ms": 528,
+        "ms": 308,
         "promptTokens": 81,
         "completionTokens": 6
       }

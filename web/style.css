@@ -931,3 +931,19 @@ dialog code {
     display: none;
   }
 }
+.window {
+  margin-bottom: 12px;
+}
+.controls .window small {
+  margin-top: 1px;
+  font-weight: 500;
+}
+
+.routeHead .attention {
+  color: #82500c;
+}
+.routeHead .jump {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 600;
+}

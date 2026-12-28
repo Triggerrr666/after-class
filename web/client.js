@@ -18,12 +18,16 @@ const dayAt = (i) => new Date(Date.parse(weekOf + 'T00:00Z') + 86400000 * i);
 const people = ['#164cb4', '#096e61', '#944177', '#824804', '#424eaf', '#803734'];
 const paper = ['#e6efff', '#dff4ee', '#fae6f0', '#fff1cb', '#edeafa', '#fde9e1'];
 const tone = (i) => '--tint:' + people[i] + ';--wash:' + paper[i];
-let zh = location.hash === '#zh' || (!location.hash && navigator.language.startsWith('zh'));
+const [preferredLanguage, initialId] = location.hash.slice(1).split('/');
+let zh = preferredLanguage === 'zh' || (!preferredLanguage && navigator.language.startsWith('zh'));
 let rows, active;
 const T = (en, cn) => (zh ? cn : en);
 function reset() {
   rows = plan.rows.map((r) => ({ ...r, approved: false }));
-  active = rows.find((r) => r.id === plan.conflicts[0]?.first) || rows[0];
+  active =
+    rows.find((r) => r.id === initialId) ||
+    rows.find((r) => r.id === plan.conflicts[0]?.first) ||
+    rows[0];
   render();
 }
 const weekDay = (i) =>
@@ -57,6 +61,26 @@ const label = (r) => r.time || (r.decision === 'off' ? T('Cancelled', '已取消
 const initials = (i) =>
   '<span class="person" style="' + tone(i) + '"><i></i>' + esc(adults[i]) + '</span>';
 const guide = {
+  place: [
+    'The meeting place may have changed. Check the location and update the travel plan before using this pickup.',
+    '通知可能更改了接送点。请核实地点，更新路程后再安排。',
+  ],
+  start_only: [
+    'The only clock may be a start or arrival time. Ask when to collect.',
+    '唯一的时刻可能是开始或到场时间，请确认何时来接。',
+  ],
+  interval: [
+    'A time interval needs clarification. Ask the club for a pickup time.',
+    '这条通知给出了一段时间，请向社团确认具体接送时间。',
+  ],
+  window: [
+    'The club gives a pickup window. Pick a time yourself or leave it for follow-up.',
+    '通知允许在一段时间内接送，请自行选定时刻或保留待核对。',
+  ],
+  picked: [
+    'You chose a time within the window. Confirm the arrangement before export.',
+    '你在允许的时段内选择了时间。请核实安排后再导出。',
+  ],
   held: [
     'You put this suggestion on hold. Ask the club before adding it to your calendar.',
     '你已搁置这条建议，请先向社团确认。',
@@ -285,15 +309,44 @@ function render() {
 function drawRoute(issues) {
   const c = issues.find((pair) => involves(pair, active)) || issues[0];
   if (!c) {
+    const unresolved = rows.filter((r) => r.decision === 'ask');
+    const scheduled = rows.filter((r) => r.time).length;
+    const clear = scheduled
+      ? T(
+          'No conflicts among ' + scheduled + ' timed pickups',
+          '已排时间的 ' + scheduled + ' 项接送没有路程冲突',
+        )
+      : T('No timed pickups yet', '暂时没有确定的接送时间');
+    const notice = unresolved.length
+      ? T(
+          'Route check incomplete · ' + unresolved.length + ' unresolved',
+          '路线尚未核对完 · 还有 ' + unresolved.length + ' 项待确认',
+        )
+      : clear;
+    const detail = unresolved.length
+      ? clear +
+        T('. ', '。') +
+        T(
+          'Check the remaining notices before relying on the route.',
+          '请先核对其余通知，再安排完整路线。',
+        )
+      : T('Based on the travel time you allowed between stops.', '依据设定的地点间预留时间计算。');
     paint(
       'route',
-      '<div class="routeHead"><h3 class="fine">✓ ' +
-        T('No travel conflicts in timed pickups', '已排时间的接送没有路程冲突') +
-        '</h3></div><p class="routeText">' +
-        T(
-          'Based on the family’s own travel buffers. Items marked “Check” still need a reply.',
-          '依据设定的地点间预留时间计算。标为“待核对”的活动仍需联系组织者。',
-        ) +
+      '<div class="routeHead"><h3 class="' +
+        (unresolved.length ? 'attention' : 'fine') +
+        '">' +
+        notice +
+        '</h3>' +
+        (unresolved.length
+          ? '<button class="jump" data-select="' +
+            unresolved[0].id +
+            '">' +
+            T('Review next question', '查看待确认项') +
+            ' →</button>'
+          : '') +
+        '</div><p class="routeText">' +
+        detail +
         '</p>',
     );
     return;
@@ -390,6 +443,46 @@ function note(r, i) {
     '</p></div>'
   );
 }
+function chooseTime(r) {
+  if (!r.window) return '';
+  const [first, last] = r.window;
+  const span = times(last) - times(first);
+  if (span <= 0 || span > 180)
+    return (
+      '<p class="reason">' +
+      T('Check this interval directly with the club.', '请直接向社团核实这段时间。') +
+      '</p>'
+    );
+  const options = [];
+  for (let i = times(first); i <= times(last); i++) {
+    const time = String(Math.floor(i / 60)).padStart(2, '0') + ':' + String(i % 60).padStart(2, '0');
+    const proposed = rows.map((x) => (x === r ? { ...x, time } : x));
+    const blocked = conflicts(proposed).some((c) => involves(c, r));
+    options.push(
+      '<option value="' +
+        time +
+        '" ' +
+        (r.time === time ? 'selected' : '') +
+        '>' +
+        time +
+        (blocked ? T(' · conflict', ' · 有冲突') : '') +
+        '</option>',
+    );
+  }
+  return (
+    '<div class="row window"><label for="pickTime">' +
+    T('Your time', '你选的时间') +
+    '<small>' +
+    first +
+    ' – ' +
+    last +
+    '</small></label><select id="pickTime"><option value="">' +
+    T('Decide later', '稍后核对') +
+    '</option>' +
+    options.join('') +
+    '</select></div>'
+  );
+}
 function drawDetails() {
   const r = active;
   const rest = r.notes.map((n, i) => (i === r.source ? '' : note(r, i))).join('');
@@ -418,6 +511,7 @@ function drawDetails() {
       '</div><h2>' +
       esc(r.name) +
       '</h2><div class="place">' +
+      (r.reason === 'place' ? T('Previous place · ', '原地点 · ') : '') +
       esc(places[r.place]) +
       '</div><div class="times"><div><small>' +
       T('Usual', '平时') +
@@ -426,7 +520,7 @@ function drawDetails() {
       '">' +
       r.usual +
       '</s></div><span class="arrow">→</span><div><small>' +
-      T('Club note', '本次') +
+      (r.reason === 'picked' ? T('Your choice', '人工选择') : T('Club note', '本次')) +
       '</small><strong>' +
       label(r) +
       '</strong></div></div></div><div>' +
@@ -445,7 +539,8 @@ function drawDetails() {
       '<p class="reason">' +
       T(...copy) +
       '</p></div><div class="controls">' +
-      (r.time
+      chooseTime(r) +
+      (r.time || r.window
         ? '<div class="row"><label for="adult">' +
           T('Pickup by', '接送人') +
           '</label><select id="adult">' +
@@ -636,6 +731,18 @@ function assign(r, i) {
 }
 document.addEventListener('change', (e) => {
   if (e.target.id === 'adult') assign(active, Number(e.target.value));
+  if (e.target.id === 'pickTime' && active.window) {
+    const value = e.target.value;
+    const [first, last] = active.window;
+    if (value && (!/^([01]\d|2[0-3]):[0-5]\d$/.test(value) || value < first || value > last)) return;
+    Object.assign(active, {
+      time: value || null,
+      decision: value || 'ask',
+      reason: value ? 'picked' : 'window',
+    });
+    assign(active, active.adult);
+    $('pickTime').focus({ preventScroll: true });
+  }
 });
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button');
