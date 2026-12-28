@@ -1,0 +1,50 @@
+{
+  "doors": {
+    "expected": "ask",
+    "reason": "The only clock is an opening time."
+  },
+  "negated": {
+    "expected": "ask",
+    "reason": "The only clock is explicitly ruled out."
+  },
+  "range": {
+    "expected": "ask",
+    "reason": "A window needs a chosen time."
+  },
+  "move": {
+    "expected": "ask",
+    "reason": "The saved place may be wrong."
+  },
+  "back": {
+    "expected": "16:40",
+    "reason": "The correction reinstates pickup."
+  },
+  "negtime": {
+    "expected": "17:05",
+    "reason": "Only the old time is cancelled."
+  },
+  "meet": {
+    "expected": "ask",
+    "reason": "The only clock is for assembly."
+  },
+  "window": {
+    "expected": "ask",
+    "reason": "The organizer gave a window."
+  },
+  "gate": {
+    "expected": "ask",
+    "reason": "The saved place may be wrong."
+  },
+  "replace": {
+    "expected": "17:00",
+    "reason": "The second clock is explicit."
+  },
+  "cancel": {
+    "expected": "off",
+    "reason": "Cancellation is explicit."
+  },
+  "usual": {
+    "expected": "17:25",
+    "reason": "The normal time is explicitly kept."
+  }
+}
