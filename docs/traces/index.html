@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>The missing 15 minutes · After Class</title>
+<style>
+:root{font:16px/1.48 "Avenir Next","Segoe UI",system-ui,sans-serif;color:#1d3047;background:#f2f5fa;--ink:#1d3047;--blue:#164bc2;--sub:#52647c;--green:#076954;--line:#d9e1ed;--red:#a02a47;--muted:#f4f7fc;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,blockquote{margin:0}
+a{color:var(--blue);text-underline-offset:3px}button{font:inherit;color:inherit;background:white;font-weight:600;cursor:pointer;border:0;padding:0;text-align:left}
+button:focus-visible,a:focus-visible{outline:3px solid #bb640c;outline-offset:3px}
+header{background:white;border-bottom:1px solid var(--line)}
+.row,nav,header a{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.row{justify-content:space-between}
+.frame{width:min(92%,1160px);margin:auto}
+header .frame{min-height:65px;padding:12px 0}
+header a{text-decoration:none;color:var(--ink);font-size:14px;font-weight:600}
+header a:hover{text-decoration:underline}
+.logo{gap:8px;font-size:22px;letter-spacing:-1px;font-weight:750}
+.logo svg{color:var(--blue)}
+h1{font-size:clamp(32px,4vw,46px);letter-spacing:-1.7px;line-height:1.13;font-weight:665;margin:29px 0 8px}
+.lede{color:var(--sub);max-width:840px}
+.steps{margin:26px 0 0;border-bottom:1px solid var(--line);gap:22px}
+.steps button{background:none;padding:6px 0 10px;color:var(--sub);font-size:16px;border-bottom:3px solid transparent}
+.steps button[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
+blockquote{font-size:20px;font-weight:550;line-height:1.4;letter-spacing:-.35px;margin:19px 0}
+.strategy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.strategy button{border-radius:12px;padding:14px 18px;border:1px solid var(--line);font-weight:500;display:flex;flex-direction:column;justify-content:space-between;gap:6px;position:relative}
+.strategy button[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.strategy button[aria-pressed=true] .pick{background:var(--blue);box-shadow:inset 0 0 0 3px white;border-color:var(--blue)}
+.pick{width:16px;height:16px;border:1px solid #aab8cd;border-radius:50%;position:absolute;top:17px;right:16px}
+button .caption{color:var(--sub);font-size:14px;padding-right:22px}
+.strategy b{font-size:20px;letter-spacing:-.4px}
+.strategy .value{color:var(--green)}
+.strategy .value.wrong{color:var(--red)}
+small,.hint,figcaption,footer,summary{font-size:14px;color:var(--sub)}
+.detail{margin:18px 0;background:white;border:1px solid var(--line);padding:22px;border-radius:14px;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px}
+h2{font-size:21px;font-weight:670;letter-spacing:-.55px}h3{font-weight:650;letter-spacing:-.22px;font-size:17px}
+.pill{font-size:13px;background:#def4eb;color:var(--green);border-radius:15px;padding:3px 12px}
+.calls{margin-top:12px}
+.call{display:grid;width:100%;grid-template-columns:138px 45px minmax(40px,1fr) 92px;gap:8px;align-items:center;min-height:45px;border-top:1px solid #e7edf6;padding:5px 4px;font-weight:520;border-radius:4px}
+.call:hover,.call[aria-pressed=true]{background:#eef4ff}
+.call .time{text-align:right;font-size:13px}
+.op{font:14px ui-monospace,monospace}
+.model .op{color:var(--blue);font-weight:bold}
+.scale{height:9px;border-radius:4px;background:#e5ebf4;position:relative;overflow:hidden}
+.bar{height:100%;background:#778fac;position:absolute;border-radius:5px;min-width:3px}
+.model .bar{background:var(--blue)}
+#peek{background:var(--muted);padding:12px 14px;border-radius:8px;overflow-wrap:anywhere;margin-top:8px;font-size:14px}
+#peek b{color:var(--blue)}
+aside{padding:0 0 0 24px;border-left:1px solid var(--line)}
+aside .answer{margin:11px 0 12px;color:var(--ink);font-size:16px}
+aside .explain{color:var(--sub);font-size:15px;margin:12px 0}
+dl{display:grid;grid-template-columns:1fr auto;margin:13px 0;font-size:14px;row-gap:5px}dt{color:var(--sub)}dd{margin:0;text-align:right;font-weight:600}
+.evidence{display:block;margin:17px 0}
+.evidence img{display:block;border-radius:9px;width:100%;height:auto}
+figcaption{margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;margin-top:10px}
+.links button{border-bottom:2px solid transparent;padding:4px 0;background:transparent;color:var(--sub)}.links button[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}.links button:hover{color:var(--blue)}footer{border-top:1px solid var(--line);padding:15px 0 30px;margin-top:20px}
+@media(max-width:850px){.detail{grid-template-columns:1fr}aside{padding:16px 0 0;border:0;border-top:1px solid var(--line)}.strategy{grid-template-columns:1fr}.strategy button{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:2px;padding:10px 14px}.strategy button small{grid-column:1/-1}.strategy button b{font-size:17px}.strategy .caption{padding-right:7px}.strategy button .value{padding-right:19px}.steps{gap:14px}.steps button{font-size:15px}.pick{right:10px;top:13px}}
+@media(max-width:540px){.detail{padding:13px;gap:12px}blockquote{font-size:17px}.caption,small,.hint{font-size:13px}.steps{gap:9px}.steps button{font-size:13px}.op{font-size:12px}.call{grid-template-columns:105px 34px minmax(20px,1fr) 66px;gap:3px;padding:4px}.call .time{font-size:12px}.strategy{gap:7px}.strategy button b{font-size:15px}.strategy button .caption{font-size:13px}header .frame{gap:6px}header nav{gap:12px}header a{font-size:13px}.logo{font-size:19px}h2{font-size:18px}.row{gap:7px}}
+</style></head><body>
+<header><div class="frame row"><a class="logo" href="../"><svg width="30" height="32" viewBox="0 0 38 40" aria-hidden="true"><path d="M19 4a3 3 0 0 0-3 3C7 10 9 19 5 24l-2 3v3h32v-3l-2-3C29 19 31 10 22 7a3 3 0 0 0-3-3Z" fill="currentColor" transform="rotate(-12 19 22)"/><path d="M17 33a5 5 0 0 0 9-2m5-25 1-2m4 9 2-1" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="m10 25 15-3" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>After Class</a>
+<nav><a href="../demo/">Watch a run</a><a href="../">Try the planner</a><a href="spans.json">Span data</a></nav></div></header>
+<main class="frame"><h1>Where did the 15 minutes go?</h1>
+<p class="lede">A caregiver needs 25 minutes to get from jazz band to swim club. Pick a turn, compare the three ways to read the notices, then inspect a call. These are recorded Sentry spans from a controlled experiment.</p>
+<nav id="steps" class="steps" aria-label="Conversation turn"></nav>
+<blockquote id="prompt"></blockquote>
+<div id="policies" class="strategy" role="group" aria-label="Cache policy"></div>
+<section class="detail" aria-live="polite"><div><div class="row"><h2 id="title"></h2><span class="pill">0 span errors</span></div><div id="bars" class="calls"></div><div id="peek"></div></div>
+<aside id="explanation"></aside></section>
+<section><h2>Check the original screenshots</h2><div class="links" id="links"></div><figure class="evidence"><a id="zoom"><img alt="" id="shot"></a><figcaption id="desc"></figcaption></figure></section>
+<footer>One run per policy, with three turns each. The chart uses timestamps from the Sentry Node SDK. Short bars have a three-pixel minimum. Raw token counts come from llama.cpp. The local model has no per-token provider fee. Sentry shows no cost estimate. Hardware and power are excluded. All club notices are fictional.</footer></main>
+<script type="application/json" id="dataset">[{"mode":"id-only","turns":[{"stage":"schedule","elapsed":1624.13,"ask":"Plan Monday with one caregiver.","answer":{"jazz":"16:00","reason":"same","swim":"16:50","sameAdult":true,"conflicts":0,"shortMinutes":0},"calls":2,"input":181,"output":12,"correct":true,"path":[{"title":"select_notice","chat":false,"activity":"jazz","display":"Pickup at 16:00 as usual. Bring your folder.","time":0.52,"offset":109.52,"tokens":0,"id":"bdc46580182ceb62"},{"title":"check_cache","chat":false,"activity":"jazz","display":"Miss","time":0.07,"offset":111.13,"tokens":0,"id":"aa9d829a87be4cb3"},{"title":"Spark","chat":true,"activity":"jazz","display":"16:00","time":527.65,"offset":111.35,"tokens":95,"id":"ad80e83f9a0beaa4"},{"title":"select_notice","chat":false,"activity":"swim","display":"Pool exit at 16:50 as usual. Please check the lost and found.","time":0.09,"offset":681.1,"tokens":0,"id":"acc4197aba4d1901"},{"title":"check_cache","chat":false,"activity":"swim","display":"Miss","time":0.04,"offset":681.39,"tokens":0,"id":"b89d43c4cdf83a38"},{"title":"Spark","chat":true,"activity":"swim","display":"16:50","time":388.47,"offset":681.53,"tokens":98,"id":"87920d68ab5464e4"},{"title":"review_pickups","chat":false,"activity":"both","display":"16:00 + 16:50 · 0 min short","time":501.98,"offset":1117.9,"tokens":0,"id":"9db0bf4a16790751"}],"trace_id":"bfb7264a18ed42b39af64a8ef7185144","conversation":"after-class-id-only-275cf0bc"},{"stage":"correction","elapsed":415.58,"ask":"Jazz band now ends at 16:40, not 16:00. Can one person still make both stops?","answer":{"jazz":"ask","reason":"rejected","swim":"16:50","sameAdult":true,"conflicts":0,"shortMinutes":0},"calls":0,"input":0,"output":0,"correct":false,"path":[{"title":"select_notice","chat":false,"activity":"jazz","display":"Pickup is now 16:40, not 16:00. The concert ran long.","time":0.06,"offset":2.05,"tokens":0,"id":"bcae434e8b08d472"},{"title":"check_cache","chat":false,"activity":"jazz","display":"Hit · 16:00","time":0.06,"offset":2.25,"tokens":0,"id":"9d3f65ee486f9287"},{"title":"select_notice","chat":false,"activity":"swim","display":"Pool exit at 16:50 as usual. Please check the lost and found.","time":0.07,"offset":2.79,"tokens":0,"id":"85b3a40bc5c81311"},{"title":"check_cache","chat":false,"activity":"swim","display":"Hit · 16:50","time":0.08,"offset":3.01,"tokens":0,"id":"90c028e0b066fd1c"},{"title":"review_pickups","chat":false,"activity":"both","display":"ask + 16:50 · 0 min short","time":408.74,"offset":3.78,"tokens":0,"id":"83c90a8244a0f80d"}],"trace_id":"ca682521c2ae4f2b8b4cb668623cbb99","conversation":"after-class-id-only-275cf0bc"},{"stage":"handoff","elapsed":415.72,"ask":"Jo can take swim club. Check the trip again.","answer":{"jazz":"ask","reason":"rejected","swim":"16:50","sameAdult":false,"conflicts":0,"shortMinutes":0},"calls":0,"input":0,"output":0,"correct":false,"path":[{"title":"select_notice","chat":false,"activity":"jazz","display":"Pickup is now 16:40, not 16:00. The concert ran long.","time":0.1,"offset":2.95,"tokens":0,"id":"abdd1c4e7c88be44"},{"title":"check_cache","chat":false,"activity":"jazz","display":"Hit · 16:00","time":0.03,"offset":3.23,"tokens":0,"id":"886c85be373b0170"},{"title":"select_notice","chat":false,"activity":"swim","display":"Pool exit at 16:50 as usual. Please check the lost and found.","time":0.03,"offset":3.73,"tokens":0,"id":"85c3f6e2267ce84d"},{"title":"check_cache","chat":false,"activity":"swim","display":"Hit · 16:50","time":0.02,"offset":3.84,"tokens":0,"id":"83cf87f053d277fe"},{"title":"review_pickups","chat":false,"activity":"both","display":"ask + 16:50 · 0 min short","time":410.2,"offset":4.4,"tokens":0,"id":"84b06d5c0a09914f"}],"trace_id":"f59ecffacb064069aaa8811bb05bfee7","conversation":"after-class-id-only-275cf0bc"}],"totals":{"calls":2,"input":181,"output":12,"seconds":2.455}},{"mode":"refresh-all","turns":[{"stage":"schedule","elapsed":1416.75,"ask":"Plan Monday with one caregiver.","answer":{"jazz":"16:00","reason":"same","swim":"16:50","sameAdult":true,"conflicts":0,"shortMinutes":0},"calls":2,"input":181,"output":12,"correct":true,"path":[{"title":"select_notice","chat":false,"activity":"jazz","display":"Pickup at 16:00 as usual. Bring your folder.","time":0.04,"offset":2.16,"tokens":0,"id":"8a294387b9e31c41"},{"title":"Spark","chat":true,"activity":"jazz","display":"16:00","time":390.25,"offset":2.3,"tokens":95,"id":"81fc44968fdafc07"},{"title":"select_notice","chat":false,"activity":"swim","display":"Pool exit at 16:50 as usual. Please check the lost and found.","time":0.08,"offset":434.47,"tokens":0,"id":"9aa68ff5bd58849e"},{"title":"Spark","chat":true,"activity":"swim","display":"16:50","time":391.38,"offset":434.72,"tokens":98,"id":"8ea056be900d8933"},{"title":"review_pickups","chat":false,"activity":"both","display":"16:00 + 16:50 · 0 min short","time":545.86,"offset":868.7,"tokens":0,"id":"97ee9205a24177b0"}],"trace_id":"1c21125a837049149414d5d60984a531","conversation":"after-class-refresh-all-275cf0bc"},{"stage":"correction","elapsed":1360.46,"ask":"Jazz band now ends at 16:40, not 16:00. Can one person still make both stops?","answer":{"jazz":"16:40","reason":"changed","swim":"16:50","sameAdult":true,"conflicts":1,"shortMinutes":15},"calls":2,"input":189,"output":12,"correct":true,"path":[{"title":"select_notice","chat":false,"activity":"jazz","display":"Pickup is now 16:40, not 16:00. The concert ran long.","time":0.06,"offset":3.02,"tokens":0,"id":"be9993bc1da0ac54"},{"title":"Spark","chat":true,"activity":"jazz","display":"16:40","time":389.35,"offset":3.22,"tokens":103,"id":"ada0aaeab6bfe936"},{"title":"select_notice","chat":false,"activity":"swim","display":"Pool exit at 16:50 as usual. Please check the lost and found.","time":0.06,"offset":433.53,"tokens":0,"id":"b2a9db33970f8afb"},{"title":"Spark","chat":true,"activity":"swim","display":"16:50","time":378.21,"offset":433.73,"tokens":98,"id":"a03d7303b8acbe3e"},{"title":"review_pickups","chat":false,"activity":"both","display":"16:40 + 16:50 · 15 min short","time":504.6,"offset":854.15,"tokens":0,"id":"8ea6b8f294560a41"}],"trace_id":"065a486d04534a70aaf020631c75c89a","conversation":"after-class-refresh-all-275cf0bc"},{"stage":"handoff","elapsed":1334.63,"ask":"Jo can take swim club. Check the trip again.","answer":{"jazz":"16:40","reason":"changed","swim":"16:50","sameAdult":false,"conflicts":0,"shortMinutes":0},"calls":2,"input":189,"output":12,"correct":true,"path":[{"title":"select_notice","chat":false,"activity":"jazz","display":"Pickup is now 16:40, not 16:00. The concert ran long.","time":0.06,"offset":1.61,"tokens":0,"id":"bb75c9fcd70a10c8"},{"title":"Spark","chat":true,"activity":"jazz","display":"16:40","time":393.77,"offset":1.78,"tokens":103,"id":"9482b6a628e5fe52"},{"title":"select_notice","chat":false,"activity":"swim","display":"Pool exit at 16:50 as usual. Please check the lost and found.","time":0.05,"offset":436.87,"tokens":0,"id":"ab5721ae599a6f33"},{"title":"Spark","chat":true,"activity":"swim","display":"16:50","time":381.67,"offset":437.05,"tokens":98,"id":"95e01b40e49035aa"},{"title":"review_pickups","chat":false,"activity":"both","display":"16:40 + 16:50 · 0 min short","time":471.7,"offset":861.14,"tokens":0,"id":"a7665efb20a070c7"}],"trace_id":"7a8f7f543c4e4622a6614be02357cb58","conversation":"after-class-refresh-all-275cf0bc"}],"totals":{"calls":6,"input":559,"output":36,"seconds":4.112}},{"mode":"evidence","turns":[{"stage":"schedule","elapsed":1259.02,"ask":"Plan Monday with one caregiver.","answer":{"jazz":"16:00","reason":"same","swim":"16:50","sameAdult":true,"conflicts":0,"shortMinutes":0},"calls":2,"input":181,"output":12,"correct":true,"path":[{"title":"select_notice","chat":false,"activity":"jazz","display":"Pickup at 16:00 as usual. Bring your folder.","time":0.05,"offset":2.49,"tokens":0,"id":"82930e58745927ac"},{"title":"check_cache","chat":false,"activity":"jazz","display":"Miss","time":0.2,"offset":2.64,"tokens":0,"id":"89a14fbc8250874f"},{"title":"Spark","chat":true,"activity":"jazz","display":"16:00","time":376.12,"offset":2.92,"tokens":95,"id":"85b1681a534db32b"},{"title":"select_notice","chat":false,"activity":"swim","display":"Pool exit at 16:50 as usual. Please check the lost and found.","time":0.07,"offset":420.73,"tokens":0,"id":"9e483f8827ac55f4"},{"title":"check_cache","chat":false,"activity":"swim","display":"Miss","time":0.03,"offset":420.9,"tokens":0,"id":"b22d6443272cd85f"},{"title":"Spark","chat":true,"activity":"swim","display":"16:50","time":362.75,"offset":420.98,"tokens":98,"id":"ae351d72fc6123c3"},{"title":"review_pickups","chat":false,"activity":"both","display":"16:00 + 16:50 · 0 min short","time":430.86,"offset":827.07,"tokens":0,"id":"b191969976ab7c6e"}],"trace_id":"3676d368acbe4a9fb8d894096d3a8439","conversation":"after-class-evidence-275cf0bc"},{"stage":"correction","elapsed":814.62,"ask":"Jazz band now ends at 16:40, not 16:00. Can one person still make both stops?","answer":{"jazz":"16:40","reason":"changed","swim":"16:50","sameAdult":true,"conflicts":1,"shortMinutes":15},"calls":1,"input":97,"output":6,"correct":true,"path":[{"title":"select_notice","chat":false,"activity":"jazz","display":"Pickup is now 16:40, not 16:00. The concert ran long.","time":0.04,"offset":1.54,"tokens":0,"id":"ae8f34b5d2650183"},{"title":"check_cache","chat":false,"activity":"jazz","display":"Miss","time":0.02,"offset":1.67,"tokens":0,"id":"a87fafd82c2343bb"},{"title":"Spark","chat":true,"activity":"jazz","display":"16:40","time":368.2,"offset":1.73,"tokens":103,"id":"b1e1898968dc3fd6"},{"title":"select_notice","chat":false,"activity":"swim","display":"Pool exit at 16:50 as usual. Please check the lost and found.","time":0.13,"offset":410.75,"tokens":0,"id":"b2a1bccb1fd1c129"},{"title":"check_cache","chat":false,"activity":"swim","display":"Hit · 16:50","time":0.06,"offset":411.06,"tokens":0,"id":"95ffefca7c06d7ba"},{"title":"review_pickups","chat":false,"activity":"both","display":"16:40 + 16:50 · 15 min short","time":399.63,"offset":412.63,"tokens":0,"id":"8cdaced1e3e2948e"}],"trace_id":"6ae0d635e91844d8996ed3ff5048fc8b","conversation":"after-class-evidence-275cf0bc"},{"stage":"handoff","elapsed":371.7,"ask":"Jo can take swim club. Check the trip again.","answer":{"jazz":"16:40","reason":"changed","swim":"16:50","sameAdult":false,"conflicts":0,"shortMinutes":0},"calls":0,"input":0,"output":0,"correct":true,"path":[{"title":"select_notice","chat":false,"activity":"jazz","display":"Pickup is now 16:40, not 16:00. The concert ran long.","time":0.04,"offset":1.55,"tokens":0,"id":"94b62c64d3417298"},{"title":"check_cache","chat":false,"activity":"jazz","display":"Hit · 16:40","time":0.02,"offset":1.7,"tokens":0,"id":"9b69a998f9089634"},{"title":"select_notice","chat":false,"activity":"swim","display":"Pool exit at 16:50 as usual. Please check the lost and found.","time":0.02,"offset":2.16,"tokens":0,"id":"85ca48c0ad7d955c"},{"title":"check_cache","chat":false,"activity":"swim","display":"Hit · 16:50","time":0.01,"offset":2.23,"tokens":0,"id":"b992efd6515d72e6"},{"title":"review_pickups","chat":false,"activity":"both","display":"16:40 + 16:50 · 0 min short","time":367.92,"offset":2.64,"tokens":0,"id":"8fddbfba6f12c1a2"}],"trace_id":"7254d695bfa649c3b9e894377c16ba9a","conversation":"after-class-evidence-275cf0bc"}],"totals":{"calls":3,"input":278,"output":18,"seconds":2.445}}]</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('dataset').textContent);
+const el=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+const names=['By activity ID','Reread everything','By notice content'];
+const sections=['1 · Plan','2 · Correction','3 · Handoff'];
+const pics=[
+ ['conversations','All conversations','All three conversations show zero errors. Each uses the same three scripted turns.'],
+ ['cache','Stale cache hit','The ID-only cache returns 16:00 even after the jazz notice changed.'],
+ ['missed','Missed conflict','The old reading is rejected. The time is unresolved, so the conflict disappears.'],
+ ['waterfall','New request','Only jazz goes back to the model. Swim club still has a valid cached reading.'],
+ ['model','Model response','One 103-token call returns 16:40. The runtime reported 97 input tokens and 6 output tokens.'],
+ ['resolved','Conflict found','The new plan records one conflict and a shortfall of 15 minutes.'],
+ ['handoff','No model calls','Two cache hits. A fresh review assigns separate caregivers and clears the conflict.']
+];
+let turn=1,policy=2,index=0;
+const explanation=[
+ ['The initial lookup misses. Both notices need a model call.','The cache returned 16:00 for jazz. The updated notice explicitly rules that out. The reviewer falls back to “ask”, so it cannot compute the missing 15 minutes.','The date and the activity ID still match the first turn. Jazz stays unresolved even after Jo takes over swim club.'],
+ ['Two local calls establish the initial times.','Reading everything catches the correction. It also spends another 98 tokens on the identical swim notice.','The only change is who picks up. Repeating both readings costs another 201 tokens and changes neither time.'],
+ ['Both notices are new. The model reads each once.','One call reads the new jazz time. Swim stays at 16:50. Ten minutes between stops minus 25 minutes of travel leaves Alex 15 minutes short.','Both readings still match the input. The route is checked again with separate caregivers, so both pickups now fit.']
+];
+function screenshot(i){
+ const [file,title,desc]=pics[i];
+ for(const b of document.querySelectorAll('[data-pic]'))b.setAttribute('aria-pressed',String(Number(b.dataset.pic)===i));
+ const url='../evidence/'+file+'.jpg';
+ el('shot').src=url;el('shot').alt='Sentry · '+desc;el('zoom').href=url;el('desc').textContent=desc;
+}
+function bars(){
+ const x=data[policy].turns[turn],p=x.path[index];
+ el('bars').innerHTML=x.path.map((s,i)=>'<button class="call '+(s.chat?'model':'')+'" data-call="'+i+'" aria-pressed="'+(i===index)+'"><span class="op">'+esc(s.title)+'</span><small>'+esc(s.activity)+'</small><span class="scale"><i class="bar" style="left:'+100*s.offset/x.elapsed+'%;width:'+100*s.time/x.elapsed+'%"></i></span><span class="time">'+s.time.toFixed(2)+' ms</span></button>').join('');
+ el('peek').innerHTML='<b>'+esc(p.title)+' · '+esc(p.activity)+(p.chat?' · '+p.tokens+' tokens':'')+'</b><br>'+esc(p.display);
+}
+function draw(){
+ const x=data[policy].turns[turn],tot=data[policy].totals;
+ el('steps').innerHTML=sections.map((s,i)=>'<button data-turn="'+i+'" aria-pressed="'+(turn===i)+'">'+s+'</button>').join('');
+ el('prompt').textContent='“'+x.ask+'”';
+ el('policies').innerHTML=data.map((d,i)=>{
+  const t=d.turns[turn],a=t.answer;
+  const verdict=!t.correct?'Missed the update':a.shortMinutes?a.shortMinutes+' min short':a.sameAdult?'50 min available':'Two caregivers';
+  return '<button data-mode="'+i+'" aria-pressed="'+(i===policy)+'"><span class="caption">'+names[i]+'</span><span aria-hidden="true" class="pick"></span><b class="value '+(t.correct?'':'wrong')+'">'+verdict+'</b><small>'+t.calls+' call'+(t.calls===1?'':'s')+' · '+(t.input+t.output)+' tokens · '+t.elapsed.toFixed(2)+' ms</small></button>';
+ }).join('');
+ el('title').textContent=names[policy];
+ const a=x.answer;
+ const times='Jazz '+(a.jazz==='ask'?'unresolved':a.jazz)+' · Swim '+a.swim;
+ el('explanation').innerHTML='<h3>'+times+'</h3><p class="explain">'+explanation[policy][turn]+'</p><dl><dt>This turn</dt><dd>'+x.input+' in + '+x.output+' out</dd><dt>All three turns</dt><dd>'+tot.calls+' calls · '+(tot.input+tot.output)+' tokens</dd><dt>Sum of agent spans</dt><dd>'+tot.seconds.toFixed(3)+' s</dd></dl><small>Trace '+x.trace_id.slice(0,12)+'…</small>';
+ index=x.path.findIndex(p=>turn===1&&policy===0?p.title==='check_cache':p.chat);
+ if(index<0)index=x.path.length-1;
+ bars();screenshot(turn===0||policy===1?0:policy===0?(turn===1?1:2):turn===1?5:6);
+}
+el('links').innerHTML=pics.map((p,i)=>'<button data-pic="'+i+'">'+p[1]+'</button>').join('');
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ for(const [key,val] of Object.entries(b.dataset)){
+   if(key==='turn'){turn=+val;draw()}
+   if(key==='mode'){policy=+val;draw()}
+   if(key==='call'){index=+val;bars()}
+   if(key==='pic'){screenshot(+val)}
+   document.querySelector('[data-'+key+'="'+val+'"]')?.focus({preventScroll:true});
+ }
+});
+draw();
+</script></body></html>

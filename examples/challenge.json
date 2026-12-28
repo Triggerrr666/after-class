@@ -1,0 +1,32 @@
+{
+  "weekOf":"2027-01-04",
+  "adults":["A","B"],
+  "places":["Hall","Yard"],
+  "minutes":[[5,12],[12,5]],
+  "activities":[
+    {"id":"p01","name":"Print","day":0,"place":0,"adult":0,"usual":"16:00","notes":[["club","Please pick up at 16:20 instead of 16:50."]]},
+    {"id":"p02","name":"Print B","day":0,"place":1,"adult":1,"usual":"16:00","notes":[["club","Please pick up at 16:50 instead of 16:20."]]},
+    {"id":"p03","name":"Viola","day":0,"place":0,"adult":0,"usual":"15:30","notes":[["club","请注意，来接的时间不是 15:30，是 15:20。"]]},
+    {"id":"p04","name":"Viola B","day":0,"place":1,"adult":1,"usual":"15:30","notes":[["club","请注意，来接的时间是 15:30，不是 15:20。"]]},
+    {"id":"p05","name":"Weaving","day":1,"place":0,"adult":0,"usual":"16:20","notes":[["club","Pick up at 17:10. The old note saying 16:20 was a typo."]]},
+    {"id":"p06","name":"Weaving B","day":1,"place":1,"adult":1,"usual":"16:20","notes":[["club","Pick up at 16:20. The old note saying 17:10 was a typo."]]},
+    {"id":"p07","name":"Mosaic","day":1,"place":0,"adult":0,"usual":"15:00","notes":[["club","15:30 散场，14:00 开场，别提前来。"]]},
+    {"id":"p08","name":"Mosaic B","day":1,"place":1,"adult":1,"usual":"15:00","notes":[["club","15:30 只是开始，实际结束在 16:10。"]]},
+    {"id":"p09","name":"Relay","day":2,"place":0,"adult":0,"usual":"15:00","notes":[["club","We might finish at 15:30. To be confirmed."]]},
+    {"id":"p10","name":"Relay B","day":2,"place":1,"adult":1,"usual":"15:00","notes":[["club","The 15:30 finish is confirmed."]]},
+    {"id":"p11","name":"Chess","day":2,"place":0,"adult":0,"usual":"17:00","notes":[["club","今天社团活动取消。"]]},
+    {"id":"p12","name":"Chess B","day":2,"place":1,"adult":1,"usual":"17:00","notes":[["club","今天社团活动没有取消，照常接。"]]},
+    {"id":"p13","name":"Silk","day":3,"place":0,"adult":0,"usual":"17:15","notes":[["club","Pickup at 17:40."],["club","Disregard my last message. The new end time is still up in the air."]]},
+    {"id":"p14","name":"Silk B","day":3,"place":1,"adult":1,"usual":"17:15","notes":[["club","Pickup at 17:40."],["group","Disregard my last message. The new end time is still up in the air."]]},
+    {"id":"p15","name":"Paper","day":3,"place":0,"adult":0,"usual":"15:30","notes":[["club","今天提早一刻钟结束。"]]},
+    {"id":"p16","name":"Paper B","day":3,"place":1,"adult":1,"usual":"15:30","notes":[["club","今天 15:15 结束。"]]},
+    {"id":"p17","name":"Press","day":4,"place":0,"adult":0,"usual":"17:10","notes":[["club","New pickup is 18:75."]]},
+    {"id":"p18","name":"Press B","day":4,"place":1,"adult":1,"usual":"17:10","notes":[["club","New pickup is 18:15."]]},
+    {"id":"p19","name":"Oak","day":4,"place":0,"adult":0,"usual":"15:10","notes":[["club","Pick up at 16:30 tomorrow instead of today."]]},
+    {"id":"p20","name":"Oak B","day":4,"place":1,"adult":1,"usual":"15:10","notes":[["club","Pick up at 16:30 today."]]},
+    {"id":"p21","name":"Dye","day":5,"place":0,"adult":0,"usual":"11:00","notes":[["club","The meeting is off. No pickup needed."]]},
+    {"id":"p22","name":"Dye B","day":5,"place":1,"adult":1,"usual":"11:00","notes":[["club","The meeting is on. Pick up as usual."]]},
+    {"id":"p23","name":"Tap","day":6,"place":0,"adult":0,"usual":"11:30","notes":[["group","11:20 确定了。"]]},
+    {"id":"p24","name":"Tap B","day":6,"place":1,"adult":1,"usual":"11:30","notes":[["club","11:20 确定了。"]]}
+  ]
+}

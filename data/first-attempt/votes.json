@@ -1,0 +1,313 @@
+[
+  {
+    "id": "jazz",
+    "source": 2,
+    "choices": [
+      "16:40",
+      "16:00",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:40",
+        "raw": "{\"choice\": \"16:40\"}",
+        "finish": "stop",
+        "ms": 1717,
+        "promptTokens": 160,
+        "completionTokens": 11
+      },
+      {
+        "choice": "off",
+        "raw": "{\"choice\": \"off\"}",
+        "finish": "stop",
+        "ms": 753,
+        "promptTokens": 174,
+        "completionTokens": 7
+      }
+    ]
+  },
+  {
+    "id": "swim",
+    "source": 0,
+    "choices": [
+      "16:50",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "off",
+        "raw": "{\"choice\": \"off\"}",
+        "finish": "stop",
+        "ms": 448,
+        "promptTokens": 149,
+        "completionTokens": 7
+      },
+      {
+        "choice": "off",
+        "raw": "{\"choice\": \"off\"}",
+        "finish": "stop",
+        "ms": 428,
+        "promptTokens": 163,
+        "completionTokens": 7
+      }
+    ]
+  },
+  {
+    "id": "ceramics",
+    "source": 0,
+    "choices": [
+      "16:15",
+      "17:00",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "17:00",
+        "raw": "{\"choice\": \"17:00\"}",
+        "finish": "stop",
+        "ms": 641,
+        "promptTokens": 162,
+        "completionTokens": 11
+      },
+      {
+        "choice": "ask",
+        "raw": "{\"choice\": \"ask\"}",
+        "finish": "stop",
+        "ms": 999,
+        "promptTokens": 176,
+        "completionTokens": 7
+      }
+    ]
+  },
+  {
+    "id": "stage",
+    "source": 0,
+    "choices": [
+      "17:30",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "off",
+        "raw": "{\"choice\": \"off\"}",
+        "finish": "stop",
+        "ms": 510,
+        "promptTokens": 142,
+        "completionTokens": 7
+      },
+      {
+        "choice": "off",
+        "raw": "{\"choice\": \"off\"}",
+        "finish": "stop",
+        "ms": 494,
+        "promptTokens": 156,
+        "completionTokens": 7
+      }
+    ]
+  },
+  {
+    "id": "drums",
+    "source": 0,
+    "choices": [
+      "16:30",
+      "15:45",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "ask",
+        "raw": "{\"choice\": \"ask\"}",
+        "finish": "stop",
+        "ms": 469,
+        "promptTokens": 153,
+        "completionTokens": 7
+      },
+      {
+        "choice": null,
+        "raw": "",
+        "finish": "length",
+        "ms": 1382,
+        "promptTokens": 167,
+        "completionTokens": 32
+      }
+    ]
+  },
+  {
+    "id": "tennis",
+    "source": 0,
+    "choices": [
+      "16:55",
+      "17:30",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "ask",
+        "raw": "{\"choice\": \"ask\"}",
+        "finish": "stop",
+        "ms": 499,
+        "promptTokens": 160,
+        "completionTokens": 7
+      },
+      {
+        "choice": "ask",
+        "raw": "{\"choice\": \"ask\"}",
+        "finish": "stop",
+        "ms": 514,
+        "promptTokens": 174,
+        "completionTokens": 7
+      }
+    ]
+  },
+  {
+    "id": "art",
+    "source": 0,
+    "choices": [
+      "15:10",
+      "16:15",
+      "16:30",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "ask",
+        "raw": "{\"choice\": \"ask\"}",
+        "finish": "stop",
+        "ms": 944,
+        "promptTokens": 163,
+        "completionTokens": 7
+      },
+      {
+        "choice": "ask",
+        "raw": "{\"choice\": \"ask\"}",
+        "finish": "stop",
+        "ms": 517,
+        "promptTokens": 177,
+        "completionTokens": 7
+      }
+    ]
+  },
+  {
+    "id": "soccer",
+    "source": 1,
+    "choices": [
+      "17:15",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "ask",
+        "raw": "{\"choice\": \"ask\"}",
+        "finish": "stop",
+        "ms": 436,
+        "promptTokens": 143,
+        "completionTokens": 7
+      },
+      {
+        "choice": "ask",
+        "raw": "{\"choice\": \"ask\"}",
+        "finish": "stop",
+        "ms": 460,
+        "promptTokens": 157,
+        "completionTokens": 7
+      }
+    ]
+  },
+  {
+    "id": "choir",
+    "source": 0,
+    "choices": [
+      "16:30",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "off",
+        "raw": "{\"choice\": \"off\"}",
+        "finish": "stop",
+        "ms": 465,
+        "promptTokens": 150,
+        "completionTokens": 7
+      },
+      {
+        "choice": "off",
+        "raw": "{\"choice\": \"off\"}",
+        "finish": "stop",
+        "ms": 540,
+        "promptTokens": 164,
+        "completionTokens": 7
+      }
+    ]
+  },
+  {
+    "id": "chess",
+    "source": 0,
+    "choices": [
+      "17:00",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "off",
+        "raw": "{\"choice\": \"off\"}",
+        "finish": "stop",
+        "ms": 493,
+        "promptTokens": 141,
+        "completionTokens": 7
+      },
+      {
+        "choice": "off",
+        "raw": "{\"choice\": \"off\"}",
+        "finish": "stop",
+        "ms": 535,
+        "promptTokens": 155,
+        "completionTokens": 7
+      }
+    ]
+  },
+  {
+    "id": "dance",
+    "source": 1,
+    "choices": [
+      "11:30",
+      "11:45",
+      "11:15",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "11:30",
+        "raw": "{\"choice\": \"11:30\"}",
+        "finish": "stop",
+        "ms": 778,
+        "promptTokens": 162,
+        "completionTokens": 11
+      },
+      {
+        "choice": "11:30",
+        "raw": "{\"choice\": \"11:30\"}",
+        "finish": "stop",
+        "ms": 667,
+        "promptTokens": 176,
+        "completionTokens": 11
+      }
+    ]
+  },
+  {
+    "id": "hike",
+    "source": null,
+    "choices": [],
+    "passes": []
+  }
+]

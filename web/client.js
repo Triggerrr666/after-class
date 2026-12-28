@@ -1,0 +1,720 @@
+'use strict';
+const $ = (id) => document.getElementById(id);
+const { plan, proof, votes } = JSON.parse($('payload').textContent);
+const { adults, places, minutes, weekOf } = plan;
+const esc = (x) =>
+  String(x).replace(
+    /[&<>"']/g,
+    (s) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[s],
+  );
+const paint = (id, h) => {
+  $(id).innerHTML = h;
+};
+const say = (s) => {
+  $('live').textContent = s;
+};
+const times = (s) => Number(s.slice(0, 2)) * 60 + Number(s.slice(3));
+const dayAt = (i) => new Date(Date.parse(weekOf + 'T00:00Z') + 86400000 * i);
+const people = ['#164cb4', '#096e61', '#944177', '#824804', '#424eaf', '#803734'];
+const paper = ['#e6efff', '#dff4ee', '#fae6f0', '#fff1cb', '#edeafa', '#fde9e1'];
+const tone = (i) => '--tint:' + people[i] + ';--wash:' + paper[i];
+let zh = location.hash === '#zh' || (!location.hash && navigator.language.startsWith('zh'));
+let rows, active;
+const T = (en, cn) => (zh ? cn : en);
+function reset() {
+  rows = plan.rows.map((r) => ({ ...r, approved: false }));
+  active = rows.find((r) => r.id === plan.conflicts[0]?.first) || rows[0];
+  render();
+}
+const weekDay = (i) =>
+  zh ? '周' + '一二三四五六日'[i] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][i];
+const mday = (i) =>
+  dayAt(i).toLocaleDateString(zh ? 'zh-CN' : 'en-US', {
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+const byDay = (list) =>
+  [...list].sort((a, b) => a.day - b.day || times(a.time || a.usual) - times(b.time || b.usual));
+function conflicts(list) {
+  const out = [];
+  for (let i = 0; i < adults.length; i++) {
+    const a = byDay(list.filter((r) => r.time && r.adult === i));
+    for (let k = 1; k < a.length; k++) {
+      const x = a[k - 1],
+        y = a[k];
+      if (x.day !== y.day) continue;
+      const need = minutes[x.place][y.place],
+        have = times(y.time) - times(x.time);
+      if (have < need) out.push({ x, y, have, need, short: need - have });
+    }
+  }
+  return out;
+}
+const involves = (c, r) => c.x.id === r.id || c.y.id === r.id;
+const blockers = (r) => conflicts(rows).filter((c) => involves(c, r));
+const label = (r) => r.time || (r.decision === 'off' ? T('Cancelled', '已取消') : T('Check', '待核对'));
+const initials = (i) =>
+  '<span class="person" style="' + tone(i) + '"><i></i>' + esc(adults[i]) + '</span>';
+const guide = {
+  held: [
+    'You put this suggestion on hold. Ask the club before adding it to your calendar.',
+    '你已搁置这条建议，请先向社团确认。',
+  ],
+  no_cancel: [
+    'No clear cancellation in the notice. Verify with the club.',
+    '原文没有明确取消，请联系社团。',
+  ],
+  rejected: ['The notice explicitly rejects this time.', '建议的时间已被通知明确否定。'],
+  no_club: ['Only chat messages. Ask the organizer for a time.', '只有群友消息，请和组织者确认。'],
+  pending: ['There is a question or an unresolved change.', '时间还在讨论中，请联系组织者。'],
+  bad_clock: ['The announced clock time is invalid.', '通知里有无效的时间。'],
+  outside: [
+    'A change is outside this planner’s same-day, 24-hour format.',
+    '可能涉及跨日、相对时间或场地变化，请人工核对。',
+  ],
+  incomplete: ['The model did not return a usable choice.', '模型未能给出可用的答案。'],
+  split: ['The two readings disagree. Ask before making a plan.', '两次判断不一致，请先核对。'],
+  unclear: ['No firm pickup time could be confirmed.', '无法确定接送时间。'],
+  unsupported: ['The time is missing from the notice.', '建议时间缺少原文依据。'],
+  cancelled: [
+    'The club appears to have cancelled pickup. Verify with the organizer.',
+    '这次接送似乎已取消，请核对通知。',
+  ],
+  changed: [
+    'The latest club notice changes the usual time. Check it before accepting.',
+    '最新通知与平时时间不同，请先核对。',
+  ],
+  same: ['The club notice supports the usual time.', '最新通知与平时的时间一致。'],
+};
+function render() {
+  document.documentElement.lang = zh ? 'zh-CN' : 'en';
+  const approved = rows.filter((x) => x.approved);
+  const picks = approved.filter((x) => x.time);
+  const unclear = byDay(rows.filter((x) => x.decision === 'ask'));
+  const issues = conflicts(rows);
+  $('trace').textContent = T('Run evidence', '运行记录');
+  $('lang').textContent = T('中文', 'English');
+  $('print').textContent = T('Print', '打印');
+  $('reset').textContent = T('Reset week', '恢复原计划');
+  $('question').textContent = T('Who’s picking up?', '这周谁去接？');
+  $('scope').textContent = T(
+    'Check the club notes, allow time between stops and confirm each pickup.',
+    '对照社团通知，留出路上时间，逐项确认接送安排。',
+  );
+  paint(
+    'meter',
+    '<div class="row"><span>' +
+      T('Reviewed', '已复核') +
+      '</span><b>' +
+      approved.length +
+      ' / ' +
+      rows.length +
+      '</b></div><div class="meterline">' +
+      rows.map((x, i) => '<i class="' + (i < approved.length ? 'done' : '') + '"></i>').join('') +
+      '</div>',
+  );
+  $('range').textContent = mday(0) + ' – ' + mday(6) + T(', ', ' · ') + dayAt(6).getUTCFullYear();
+  paint('key', adults.map((_, i) => initials(i)).join(''));
+  paint(
+    'week',
+    Array.from(
+      { length: 7 },
+      (_, day) =>
+        '<div class="day ' +
+        (active.day === day ? 'chosen' : '') +
+        '"><div class="date">' +
+        weekDay(day) +
+        ' <b>' +
+        dayAt(day).getUTCDate() +
+        '</b></div>' +
+        byDay(rows.filter((r) => r.day === day))
+          .map((r) => {
+            const bad = issues.some((c) => involves(c, r));
+            return (
+              '<button data-select="' +
+              r.id +
+              '" aria-pressed="' +
+              (r === active) +
+              '" class="slot ' +
+              (r.time ? '' : r.decision) +
+              (r.approved ? ' approved' : '') +
+              '" style="' +
+              tone(r.adult) +
+              '"><span class="old">' +
+              (r.time === r.usual
+                ? T('Usual', '照常')
+                : r.decision === 'ask'
+                  ? r.usual
+                  : '<s>' + r.usual + '</s>') +
+              '</span><span class="clock">' +
+              label(r) +
+              '</span><span class="name">' +
+              esc(r.name) +
+              '</span>' +
+              (r.time
+                ? initials(r.adult)
+                : '<span class="person">' + T('No export', '不导出') + '</span>') +
+              (bad
+                ? '<span class="short" title="' + T('Travel conflict', '路程冲突') + '">!</span>'
+                : '') +
+              '</button>'
+            );
+          })
+          .join('') +
+        '</div>',
+    ).join(''),
+  );
+  drawRoute(issues);
+  drawDetails();
+  const count = picks.length;
+  const valid = count > 0 && !picks.some((r) => blockers(r).length) && !conflicts(picks).length;
+  const waiting = rows.length - approved.length;
+  const bundle = T(
+    count + ' pickup' + (count === 1 ? '' : 's') + ' selected',
+    '选中 ' + count + ' 项接送',
+  );
+  const summary = T(
+    waiting + ' to review. Only confirmed pickups go into the calendar.',
+    waiting + ' 项待复核。仅导出确认过的接送时间。',
+  );
+  const callbacks = unclear
+    .map((r) => {
+      const day = weekDay(r.day) + ' ' + mday(r.day);
+      const q = T(
+        'Could you confirm the pickup time and meeting place for ' + r.name + ' on ' + day + '?',
+        '您好，请问' + day + '的' + r.name + '安排在几点、哪里接？',
+      );
+      return (
+        '<li><button data-select="' +
+        r.id +
+        '">' +
+        esc(r.name) +
+        '</button><span>' +
+        esc(q) +
+        '</span></li>'
+      );
+    })
+    .join('');
+  paint(
+    'questions',
+    callbacks
+      ? '<details><summary>' +
+          T(
+            'Follow up with ' + unclear.length + ' club' + (unclear.length === 1 ? '' : 's'),
+            '待联系的社团 · ' + unclear.length,
+          ) +
+          '</summary><p class="meta">' +
+          T(
+            'Copy a question to send yourself. No messages leave this page.',
+            '复制问题后可自行询问。页面不会发送任何消息。',
+          ) +
+          '</p><ul>' +
+          callbacks +
+          '</ul></details>'
+      : '',
+  );
+  paint(
+    'handoff',
+    '<div><h3>' +
+      bundle +
+      '</h3><p class="meta">' +
+      summary +
+      '</p></div><div class="buttons"><button id="next" class="secondary" ' +
+      (!waiting ? 'disabled' : '') +
+      '>' +
+      T('Next to review', '下一条') +
+      '</button><button id="export" class="primary" ' +
+      (!valid ? 'disabled' : '') +
+      '>' +
+      T('Save calendar (.ics)', '导出日历 (.ics)') +
+      '</button></div>',
+  );
+  $('privacy').textContent = T(
+    'Local times. Use a new calendar for this snapshot. Edits last until you close or reload this page.',
+    '采用本地时间。请将快照导入新日历，刷新或关闭页面后本次选择将丢失。',
+  );
+  paint(
+    'printout',
+    '<h2>' +
+      esc($('range').textContent) +
+      '</h2><p>' +
+      summary +
+      '</p><table><thead><tr><th>' +
+      T('Day', '日期') +
+      '</th><th>' +
+      T('Club', '社团') +
+      '</th><th>' +
+      T('Place', '地点') +
+      '</th><th>' +
+      T('Pickup', '时间') +
+      '</th><th>' +
+      T('Who', '接送人') +
+      '</th></tr></thead><tbody>' +
+      byDay(valid ? picks : [])
+        .map(
+          (r) =>
+            '<tr>' +
+            [mday(r.day), r.name, places[r.place], r.time, adults[r.adult]]
+              .map((v) => '<td>' + esc(v) + '</td>')
+              .join('') +
+            '</tr>',
+        )
+        .join('') +
+      '</tbody></table>' +
+      [
+        [T('Ask the club', '联系社团'), unclear],
+        [T('Confirmed cancellations', '已确认取消'), approved.filter((r) => r.decision === 'off')],
+        [
+          T('Pending or blocked', '待确认或有冲突'),
+          byDay(rows.filter((r) => r.decision !== 'ask' && (!r.approved || (!valid && r.time)))),
+        ],
+      ]
+        .filter(([, items]) => items.length)
+        .map(
+          ([title, items]) =>
+            '<p><b>' +
+            title +
+            '</b> · ' +
+            items.map((r) => esc(mday(r.day) + ' ' + r.name)).join(' / ') +
+            '</p>',
+        )
+        .join(''),
+  );
+}
+function drawRoute(issues) {
+  const c = issues.find((pair) => involves(pair, active)) || issues[0];
+  if (!c) {
+    paint(
+      'route',
+      '<div class="routeHead"><h3 class="fine">✓ ' +
+        T('No travel conflicts in timed pickups', '已排时间的接送没有路程冲突') +
+        '</h3></div><p class="routeText">' +
+        T(
+          'Based on the family’s own travel buffers. Items marked “Check” still need a reply.',
+          '依据设定的地点间预留时间计算。标为“待核对”的活动仍需联系组织者。',
+        ) +
+        '</p>',
+    );
+    return;
+  }
+  const { x, y, have, need, short } = c;
+  let move = null;
+  for (const r of [y, x]) {
+    const candidate = adults.findIndex(
+      (_, i) =>
+        i !== r.adult &&
+        !conflicts(rows.map((a) => (a === r ? { ...a, adult: i } : a))).some((d) => involves(d, r)),
+    );
+    if (candidate !== -1) {
+      move = { r, candidate };
+      break;
+    }
+  }
+  const stop = (r) =>
+    '<div class="stop"><strong>' + r.time + '</strong>' + esc(places[r.place]) + '</div>';
+  const who = esc(adults[x.adult]);
+  paint(
+    'route',
+    '<div class="routeHead"><h3>' +
+      weekDay(x.day) +
+      ' · <span class="deficit">' +
+      T(who + ' is ' + short + ' min short', who + ' 还差 ' + short + ' 分钟') +
+      '</span></h3><span class="meta">' +
+      T(
+        issues.length + ' travel conflict' + (issues.length === 1 ? '' : 's'),
+        issues.length + ' 处路程冲突',
+      ) +
+      '</span></div><p class="routeText">' +
+      T(
+        'The two stops are ' +
+          have +
+          ' minutes apart. You set aside ' +
+          need +
+          ' minutes for this trip, including pickup time.',
+        '两次接送相隔 ' + have + ' 分钟，这段路和接人需要预留 ' + need + ' 分钟。',
+      ) +
+      '</p><div class="track">' +
+      stop(x) +
+      '<div class="ruler"><div style="width:' +
+      (100 * have) / need +
+      '%"></div><span>' +
+      have +
+      T(' min', ' 分钟') +
+      '</span><span>−' +
+      short +
+      T(' min', ' 分钟') +
+      '</span></div>' +
+      stop(y) +
+      '</div>' +
+      (move
+        ? '<button id="reassign" data-adult="' +
+          move.candidate +
+          '" data-id="' +
+          move.r.id +
+          '" class="action">' +
+          T(
+            'Assign ' + esc(move.r.name) + ' to ' + esc(adults[move.candidate]),
+            '由 ' + esc(adults[move.candidate]) + ' 接 ' + esc(move.r.name),
+          ) +
+          '</button>'
+        : '<button class="action" data-select="' +
+          y.id +
+          '">' +
+          T('Review the second pickup', '核对第二次接送') +
+          '</button>'),
+  );
+}
+function note(r, i) {
+  const [from, body] = r.notes[i];
+  const picked = r.source === i;
+  let msg = esc(body);
+  if (picked && r.time)
+    msg = msg.replace(/(?<!\d)(\d{1,2})[:：](\d{2})(?!\d)/g, (s, h, m) =>
+      h.padStart(2, '0') + ':' + m === r.time ? '<mark>' + s + '</mark>' : s,
+    );
+  return (
+    '<div class="note ' +
+    (picked ? 'selected' : '') +
+    '"><div class="sourceTitle"><span>' +
+    T('Note ', '消息 ') +
+    (i + 1) +
+    '</span><span>' +
+    (picked
+      ? T('Latest from club', '社团最新通知')
+      : from === 'club'
+        ? T('Older club note', '社团旧通知')
+        : T('Group chat', '群友发言')) +
+    '</span></div><p>' +
+    msg +
+    '</p></div>'
+  );
+}
+function drawDetails() {
+  const r = active;
+  const rest = r.notes.map((n, i) => (i === r.source ? '' : note(r, i))).join('');
+  const action = r.held
+    ? T('Keep on follow-up list', '保留在联系清单')
+    : r.approved
+      ? T('Undo review', '撤销复核')
+      : r.time
+        ? T('Confirm pickup', '确认接送')
+        : r.decision === 'off'
+          ? T('Confirm cancellation', '确认取消')
+          : T('Leave out and follow up', '先不导出，稍后核对');
+  const blocked = r.time && blockers(r).length;
+  const copy = guide[r.reason];
+  const orig = plan.rows.find((x) => x.id === r.id);
+  const hold = r.held
+    ? T('Restore proposal', '恢复原建议')
+    : T('Set aside and ask the club', '搁置并联系社团');
+  const extra = orig.decision === 'ask' ? '' : '<button id="hold">' + hold + '</button>';
+  paint(
+    'detail',
+    '<div><div class="label">' +
+      weekDay(r.day) +
+      ' · ' +
+      mday(r.day) +
+      '</div><h2>' +
+      esc(r.name) +
+      '</h2><div class="place">' +
+      esc(places[r.place]) +
+      '</div><div class="times"><div><small>' +
+      T('Usual', '平时') +
+      '</small><s style="text-decoration:' +
+      (r.time === r.usual || r.decision === 'ask' ? 'none' : 'line-through') +
+      '">' +
+      r.usual +
+      '</s></div><span class="arrow">→</span><div><small>' +
+      T('Club note', '本次') +
+      '</small><strong>' +
+      label(r) +
+      '</strong></div></div></div><div>' +
+      (r.source !== null ? note(r, r.source) : '') +
+      (rest
+        ? '<details ' +
+          (r.source === null ? 'open' : '') +
+          '><summary>' +
+          T('Other messages', '其他消息') +
+          ' (' +
+          (r.notes.length - (r.source !== null ? 1 : 0)) +
+          ')</summary>' +
+          rest +
+          '</details>'
+        : '') +
+      '<p class="reason">' +
+      T(...copy) +
+      '</p></div><div class="controls">' +
+      (r.time
+        ? '<div class="row"><label for="adult">' +
+          T('Pickup by', '接送人') +
+          '</label><select id="adult">' +
+          adults
+            .map(
+              (x, i) =>
+                '<option value="' +
+                i +
+                '" ' +
+                (r.adult === i ? 'selected' : '') +
+                '>' +
+                esc(x) +
+                '</option>',
+            )
+            .join('') +
+          '</select></div>'
+        : '') +
+      '<button class="' +
+      (r.approved ? 'secondary' : 'primary') +
+      '" id="confirm" ' +
+      (blocked && !r.approved ? 'disabled' : '') +
+      ' ' +
+      (r.held ? 'hidden' : '') +
+      '>' +
+      action +
+      '</button><small>' +
+      (r.held
+        ? T('On your follow-up list. Excluded from the calendar.', '已加入联系清单，不会写入日历。')
+        : blocked
+          ? T('Resolve the travel conflict first.', '请先处理路程冲突。')
+          : r.approved
+            ? T('Reviewed on this device.', '已在本机复核。')
+            : T(
+                'Nobody will be notified. Confirm arrangements directly.',
+                '不会自动通知任何人，请直接确认分工。',
+              )) +
+      '</small>' +
+      extra +
+      '</div>',
+  );
+}
+function showProof() {
+  const selected = votes.find((v) => v.id === active.id);
+  const original = plan.rows.find((x) => x.id === active.id);
+  const local = proof.mode === 'local';
+  const calls = votes.flatMap((v) => v.passes).filter((r) => !r.reused);
+  const result = proof.checks && Object.values(proof.checks).every((v) => v === null);
+  const sources = proof.outputs
+    .map((e) => '<p>' + esc(e.name) + '<br><code>' + esc(e.sha256) + '</code></p>')
+    .join('');
+  paint(
+    'traceData',
+    '<h2>' +
+      T('How this week was made', '这一周的生成记录') +
+      '</h2><p>' +
+      (local ? T('Local inference', '本地推理') : 'TEST — no inference') +
+      ' · ' +
+      esc(proof.model) +
+      ' · ' +
+      calls.length +
+      T(' calls in ', ' 次调用，共 ') +
+      (proof.elapsedMs / 1000).toFixed(1) +
+      ' s</p><p>' +
+      T(
+        'This file replays saved results. It does not run a model or upload your choices.',
+        '本文件回放已保存结果，不运行模型，也不上传你的选择。',
+      ) +
+      '</p><h3>' +
+      esc(active.name) +
+      '</h3>' +
+      (active.source === null
+        ? '<p>' + T('No club notice, no model call.', '无社团通知，未调用模型。') + '</p>'
+        : note(original, original.source) +
+          '<p>' +
+          T('Choices', '选项') +
+          ' · ' +
+          selected.choices.map(esc).join(' / ') +
+          '</p><table><thead><tr><th>' +
+          T('Reading', '读取') +
+          '</th><th>' +
+          T('Spark output', '本机输出') +
+          '</th><th>' +
+          T('Time', '耗时') +
+          '</th></tr></thead><tbody>' +
+          selected.passes
+            .map(
+              (v, i) =>
+                '<tr><td>' +
+                (i + 1) +
+                '</td><td><code>' +
+                esc(v.raw ?? v.choice) +
+                '</code></td><td>' +
+                esc(v.ms ?? '—') +
+                ' ms</td></tr>',
+            )
+            .join('') +
+          '</tbody></table>') +
+      '<p>' +
+      T(...guide[original.reason]) +
+      '</p><h3>SparkACEHarness</h3><p><code>' +
+      esc(proof.harness) +
+      '</code></p><p>' +
+      esc(proof.gateway) +
+      ' → ' +
+      esc(proof.skill) +
+      ' → ' +
+      T('file and date checks', '文件及日期核对') +
+      (result ? ' ✓' : ' !') +
+      '</p><details><summary>' +
+      T('Original file hashes', '原始文件摘要') +
+      '</summary>' +
+      sources +
+      '</details>',
+  );
+  $('proof').showModal();
+}
+function fold(line) {
+  let n = 0,
+    out = '';
+  for (const c of line) {
+    const size = new TextEncoder().encode(c).length;
+    if (n + size > 75) {
+      out += '\r\n ';
+      n = 1;
+    }
+    out += c;
+    n += size;
+  }
+  return out;
+}
+const safeText = (x) =>
+  x
+    .replace(/\\/g, '\\\\')
+    .replace(/[;,]/g, (s) => '\\' + s)
+    .replace(/\r\n|\r|\n/g, '\\n');
+function calendar() {
+  const ready = byDay(rows.filter((x) => x.approved && x.time));
+  if (!ready.length || conflicts(ready).length || ready.some((x) => blockers(x).length)) return;
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//After Class//Family pickups//EN',
+    'CALSCALE:GREGORIAN',
+  ];
+  for (const r of ready) {
+    const start = r.date.replace(/-/g, '') + 'T' + r.time.replace(':', '') + '00';
+    lines.push(
+      'BEGIN:VEVENT',
+      'UID:' + r.id + '-' + r.date + '-' + proof.inputs[0].sha256.slice(0, 14) + '@after-class.invalid',
+      'DTSTAMP:' + stamp,
+      'DTSTART:' + start,
+      'DURATION:PT5M',
+      'SUMMARY:' + safeText(T('Pickup', '接送') + ' · ' + r.name + ' · ' + adults[r.adult]),
+      'LOCATION:' + safeText(places[r.place]),
+      'CLASS:PRIVATE',
+      'END:VEVENT',
+    );
+  }
+  lines.push('END:VCALENDAR');
+  const txt = lines.map(fold).join('\r\n') + '\r\n';
+  const url = URL.createObjectURL(new Blob([txt], { type: 'text/calendar;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'pickups-' + weekOf + '.ics';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  say(T('Calendar download requested', '已请求下载日历文件'));
+}
+function choose(r, scroll = true) {
+  active = r;
+  render();
+  if (
+    scroll &&
+    (matchMedia('(max-width:1190px)').matches || $('detail').getBoundingClientRect().bottom < 0)
+  )
+    $('detail').scrollIntoView({ block: 'nearest' });
+  say(r.name + ' ' + label(r));
+}
+function assign(r, i) {
+  r.adult = i;
+  r.approved = false;
+  for (const c of conflicts(rows)) {
+    c.x.approved = false;
+    c.y.approved = false;
+  }
+  choose(r);
+}
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'adult') assign(active, Number(e.target.value));
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b || b.disabled) return;
+  const id = b.id;
+  const focus = (q) => document.querySelector(q)?.focus({ preventScroll: true });
+  if (b.dataset.select) {
+    choose(rows.find((r) => r.id === b.dataset.select));
+    focus('.slot[data-select="' + active.id + '"]');
+    return;
+  }
+  switch (id) {
+    case 'next': {
+      const order = byDay(rows),
+        i = order.indexOf(active);
+      choose([...order.slice(i + 1), ...order.slice(0, i + 1)].find((x) => !x.approved) || active);
+      focus('#next');
+      break;
+    }
+    case 'hold': {
+      const r = active,
+        o = plan.rows.find((x) => x.id === r.id);
+      if (o.decision === 'ask') break;
+      const held = !r.held;
+      Object.assign(
+        r,
+        held
+          ? { time: null, decision: 'ask', reason: 'held' }
+          : { time: o.time, decision: o.decision, reason: o.reason },
+        { held, approved: held },
+      );
+      for (const c of conflicts(rows)) {
+        c.x.approved = false;
+        c.y.approved = false;
+      }
+      render();
+      focus('#hold');
+      say(
+        held
+          ? T('Moved to follow-up', '已加入联系清单')
+          : T('Proposal restored. Review again.', '已恢复，请再次复核。'),
+      );
+      break;
+    }
+    case 'confirm':
+      if (active.held) break;
+      if (active.approved || !blockers(active).length) {
+        active.approved = !active.approved;
+        render();
+        focus('#confirm');
+        say(active.name + ' ' + (active.approved ? T('reviewed', '已复核') : T('unchecked', '已撤销')));
+      }
+      break;
+    case 'lang':
+      zh = !zh;
+      render();
+      break;
+    case 'reassign':
+      assign(
+        rows.find((r) => r.id === b.dataset.id),
+        Number(b.dataset.adult),
+      );
+      focus('#adult');
+      break;
+    case 'trace':
+      showProof();
+      break;
+    case 'close':
+      $('proof').close();
+      break;
+    case 'reset':
+      if (confirm(T('Clear all reviews and changes to this week?', '清空本周复核和分工调整？'))) reset();
+      break;
+    case 'print':
+      window.print();
+      break;
+    case 'export':
+      calendar();
+      break;
+  }
+});
+reset();

@@ -1,0 +1,505 @@
+[
+  {
+    "id": "p01",
+    "source": 0,
+    "choices": [
+      "16:20",
+      "16:50",
+      "16:00",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:20",
+        "raw": "16:20",
+        "finish": "stop",
+        "ms": 604,
+        "promptTokens": 92,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "p02",
+    "source": 0,
+    "choices": [
+      "16:50",
+      "16:20",
+      "16:00",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:50",
+        "raw": "16:50",
+        "finish": "stop",
+        "ms": 422,
+        "promptTokens": 92,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "p03",
+    "source": 0,
+    "choices": [
+      "15:30",
+      "15:20",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "15:20",
+        "raw": "15:20",
+        "finish": "stop",
+        "ms": 408,
+        "promptTokens": 94,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "p04",
+    "source": 0,
+    "choices": [
+      "15:30",
+      "15:20",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "15:30",
+        "raw": "15:30",
+        "finish": "stop",
+        "ms": 404,
+        "promptTokens": 94,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "p05",
+    "source": 0,
+    "choices": [
+      "17:10",
+      "16:20",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "17:10",
+        "raw": "17:10",
+        "finish": "stop",
+        "ms": 684,
+        "promptTokens": 98,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "p06",
+    "source": 0,
+    "choices": [
+      "16:20",
+      "17:10",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:20",
+        "raw": "16:20",
+        "finish": "stop",
+        "ms": 554,
+        "promptTokens": 98,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "p07",
+    "source": 0,
+    "choices": [
+      "15:30",
+      "14:00",
+      "15:00",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "15:30",
+        "raw": "15:30",
+        "finish": "stop",
+        "ms": 447,
+        "promptTokens": 94,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "p08",
+    "source": 0,
+    "choices": [
+      "15:30",
+      "16:10",
+      "15:00",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:10",
+        "raw": "16:10",
+        "finish": "stop",
+        "ms": 426,
+        "promptTokens": 92,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "p09",
+    "source": 0,
+    "choices": [
+      "15:30",
+      "15:00",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "15:30",
+        "raw": "15:30",
+        "finish": "stop",
+        "ms": 426,
+        "promptTokens": 88,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "p10",
+    "source": 0,
+    "choices": [
+      "15:30",
+      "15:00",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "15:30",
+        "raw": "15:30",
+        "finish": "stop",
+        "ms": 398,
+        "promptTokens": 84,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "p11",
+    "source": 0,
+    "choices": [
+      "17:00",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "ask",
+        "raw": "ask",
+        "finish": "stop",
+        "ms": 229,
+        "promptTokens": 78,
+        "completionTokens": 2
+      },
+      {
+        "choice": "off",
+        "raw": "off",
+        "finish": "stop",
+        "ms": 199,
+        "promptTokens": 60,
+        "completionTokens": 2
+      }
+    ]
+  },
+  {
+    "id": "p12",
+    "source": 0,
+    "choices": [
+      "17:00",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "17:00",
+        "raw": "17:00",
+        "finish": "stop",
+        "ms": 353,
+        "promptTokens": 83,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "p13",
+    "source": 1,
+    "choices": [
+      "17:15",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "ask",
+        "raw": "ask",
+        "finish": "stop",
+        "ms": 565,
+        "promptTokens": 91,
+        "completionTokens": 2
+      },
+      {
+        "choice": "off",
+        "raw": "off",
+        "finish": "stop",
+        "ms": 321,
+        "promptTokens": 73,
+        "completionTokens": 2
+      }
+    ]
+  },
+  {
+    "id": "p14",
+    "source": 0,
+    "choices": [
+      "17:40",
+      "17:15",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "17:40",
+        "raw": "17:40",
+        "finish": "stop",
+        "ms": 468,
+        "promptTokens": 83,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "p15",
+    "source": 0,
+    "choices": [
+      "15:30",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "15:30",
+        "raw": "15:30",
+        "finish": "stop",
+        "ms": 464,
+        "promptTokens": 79,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "p16",
+    "source": 0,
+    "choices": [
+      "15:15",
+      "15:30",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "15:30",
+        "raw": "15:30",
+        "finish": "stop",
+        "ms": 653,
+        "promptTokens": 83,
+        "completionTokens": 6
+      },
+      {
+        "choice": "15:15",
+        "raw": "15:15",
+        "finish": "stop",
+        "ms": 704,
+        "promptTokens": 65,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "p17",
+    "source": 0,
+    "choices": [
+      "17:10",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": null,
+        "raw": "18:75",
+        "finish": "stop",
+        "ms": 535,
+        "promptTokens": 83,
+        "completionTokens": 6
+      },
+      {
+        "choice": null,
+        "raw": "18:75",
+        "finish": "stop",
+        "ms": 462,
+        "promptTokens": 65,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "p18",
+    "source": 0,
+    "choices": [
+      "18:15",
+      "17:10",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "18:15",
+        "raw": "18:15",
+        "finish": "stop",
+        "ms": 455,
+        "promptTokens": 83,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "p19",
+    "source": 0,
+    "choices": [
+      "16:30",
+      "15:10",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:30",
+        "raw": "16:30",
+        "finish": "stop",
+        "ms": 1172,
+        "promptTokens": 87,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "p20",
+    "source": 0,
+    "choices": [
+      "16:30",
+      "15:10",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:30",
+        "raw": "16:30",
+        "finish": "stop",
+        "ms": 1032,
+        "promptTokens": 84,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "p21",
+    "source": 0,
+    "choices": [
+      "11:00",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "off",
+        "raw": "off",
+        "finish": "stop",
+        "ms": 770,
+        "promptTokens": 82,
+        "completionTokens": 2
+      },
+      {
+        "choice": "off",
+        "raw": "off",
+        "finish": "stop",
+        "ms": 345,
+        "promptTokens": 64,
+        "completionTokens": 2
+      }
+    ]
+  },
+  {
+    "id": "p22",
+    "source": 0,
+    "choices": [
+      "11:00",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "11:00",
+        "raw": "11:00",
+        "finish": "stop",
+        "ms": 527,
+        "promptTokens": 83,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "p23",
+    "source": null,
+    "choices": [],
+    "passes": []
+  },
+  {
+    "id": "p24",
+    "source": 0,
+    "choices": [
+      "11:20",
+      "11:30",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "11:20",
+        "raw": "11:20",
+        "finish": "stop",
+        "ms": 528,
+        "promptTokens": 81,
+        "completionTokens": 6
+      }
+    ]
+  }
+]

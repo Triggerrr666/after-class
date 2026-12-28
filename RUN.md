@@ -1,0 +1,103 @@
+# Run After Class locally
+
+## Inspect first, with no model download
+
+Download the project or clone it. The pages in `docs` are static. The easiest starting points are [the single-file review](https://triggerrr666.github.io/after-class/), [the local screen recording](https://triggerrr666.github.io/after-class/demo/) and [the trace comparison](https://triggerrr666.github.io/after-class/traces/). To inspect the saved evidence from the repository root, run `node tests/verify.mjs` with Node 24. It checks input and output digests, the local skill source, proposed decisions, the embedded plan and nine trace summaries. It makes no network calls.
+
+## Tested configuration
+
+- Apple M1, 8 GB unified memory, macOS 27.3 arm64. Node 24.24.0, Python 3.13.0 and [llama.cpp b13741](https://github.com/ggml-org/llama.cpp/releases/tag/b13741).
+- [SparkACEHarness at c0a82c0](https://github.com/XHToken/spark-ace-harness/tree/c0a82c0daec68be692b8feb52cf0c1d5a4240a30). After Class is a small Node host that imports core modules from that checkout. The full workbench is unnecessary for this path.
+- Official [XHToken/Spark-X2.6-1.7B-GGUF at 547ea7e](https://huggingface.co/XHToken/Spark-X2.6-1.7B-GGUF/tree/547ea7e236a6021ff027eab8e393f1bc38b6de81), `Spark-X2.6-1.7B-Q4_K_M.gguf`. The demonstration used the first download from Hugging Face after a cache check and owner approval. Subsequent runs reused the same file on external storage.
+
+The server runs on loopback in offline mode. The review page uses no network after it has loaded. The optional Sentry experiment is a separate, explicit network path. No claim is made about a machine-wide network disconnection.
+
+## 1. Set up a clean directory
+
+Start with Node 24, Git, npm, Python 3.13 and `llama-server` from the release above available on your PATH. The following macOS commands assume you are in a new workspace. For Linux, a CPU-only build may need a different GPU-layer count. Different runtimes and devices can change results.
+
+```sh
+git clone https://github.com/Triggerrr666/after-class.git
+git clone https://github.com/XHToken/spark-ace-harness.git harness
+git -C harness checkout --detach c0a82c0daec68be692b8feb52cf0c1d5a4240a30
+npm install --prefix . --ignore-scripts --no-fund --no-audit fflate@0.8.3
+python3.13 -m venv .venv
+.venv/bin/python -m pip install jsonschema==4.26.0
+export SPARK_HARNESS="$PWD/harness"
+export AC_PYTHON="$PWD/.venv/bin/python"
+export AC_PORT=18293
+cd after-class
+```
+
+The Harness delivery checker resolves `fflate` from the parent of its checkout. The skill runs with the named Python interpreter. The script checks the Harness commit at launch. An independent environment using just these dependencies reproduced the recorded week CSV and schedule byte for byte on the test machine.
+
+## 2. Reuse the official model or download once
+
+Check your existing cache, available disk space and device first. **The weight file is 1,768,720,512 bytes, about 1.77 GB.** Get the device owner's approval before a first download. If the file is already present, point `MODEL` to the cached copy. Otherwise [download the pinned file](https://huggingface.co/XHToken/Spark-X2.6-1.7B-GGUF/resolve/547ea7e236a6021ff027eab8e393f1bc38b6de81/Spark-X2.6-1.7B-Q4_K_M.gguf) to a directory of your choice. The project never downloads model weights automatically.
+
+In another terminal, replace the model path and check the digest before starting the server. Keep it private on loopback and close the process after use.
+
+```sh
+MODEL="/path/to/Spark-X2.6-1.7B-Q4_K_M.gguf"
+printf '%s  %s\n' '7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7' "$MODEL" | shasum -a 256 -c - &&
+llama-server --offline --host 127.0.0.1 --port 18293 \
+  -m "$MODEL" --alias Spark-X2.6-1.7B-Q4_K_M \
+  --no-webui --no-slots --jinja --reasoning off --no-context-shift \
+  -c 2048 -np 1 -t 4 -ngl 99 --no-warmup
+```
+
+The gateway applies temperature 0, top-p 1, top-k 1 and presence penalty 0. Each call uses seed 42, at most 32 completion tokens and thinking disabled. The alias check at runtime is a convenience. The digest check is how the weights are identified.
+
+## 3. Process notices
+
+Start the editor from the `after-class` directory in the first terminal.
+
+```sh
+node local.mjs
+```
+
+Open [the local editor](http://127.0.0.1:18295/). Check the Monday plan, choose **Use the club’s correction** and check again. Change swim club to Jo and run one more time. On the recorded example the sequence is two model calls, one, then zero. The review skill runs every time. **Read all again** forces fresh readings. Switch to **Full week** for the twelve activities. Choose **Review pickups** for the offline review.
+
+**Open JSON** loads a week in the format of [examples/week.json](examples/week.json). **Save input JSON** saves the edited snapshot. Runs and embedded HTML contain messages and are kept in new directories under `runs/`. Anyone who receives a file may read its contents. Use fictional data for a public demo. Keep this single-user editor on a trusted device and stop it with Ctrl+C. Browser edits and approvals in the generated review do not survive a reload.
+
+| Field | Meaning |
+|---|---|
+| `weekOf` | A Monday in YYYY-MM-DD format. |
+| `adults` and `places` | Ordered unique labels. Use pseudonyms. |
+| `minutes[from][to]` | Directional, positive integer travel and pickup buffers. Include a same-site allowance on the diagonal. |
+| `activities` | Up to 64 scheduled activities. Give each a stable lowercase ID, name, zero-based weekday, place index, adult index and usual HH:mm pickup. |
+| `notes` | Up to 16 ordered pairs like `["club","Pickup at 16:40."]`. Only the final `club` message is authoritative. A `group` message is context for a person. An empty editor field removes club notes from that snapshot. |
+
+One time zone and one pickup per activity are assumed. A message does not change the date, location, club or responsible person. The uncertainty rules catch some changes and proposals, but they are incomplete. Check the original notice and the actual route. The CSV is the original unreviewed proposal. The calendar is a separate local snapshot of approved times with floating local timestamps and five-minute markers. Use a new calendar to avoid duplicates.
+
+## 4. Reproduce both measured runs
+
+Choose unused output paths. A run never overwrites an existing directory.
+
+```sh
+shasum -a 256 -c tests/fixtures.sha256
+node run.mjs examples/week.json runs/week
+node build.mjs runs/week
+node run.mjs examples/challenge.json runs/pairs
+"$AC_PYTHON" tests/evaluate.py runs/week runs/pairs
+```
+
+Open `runs/week/index.html`. The [saved reference](data/week/) includes the input, individual completions, check receipt, CSV and plan. The [scores](data/scores.json) include each mismatch before and after the review skill. Each published elapsed time starts after input validation and includes the local model round trips, the short pause after each call and the skill and delivery work. It excludes model loading, HTML assembly and manual review.
+
+To reuse unchanged readings in a single process, pass multiple input/output pairs, e.g. `node run.mjs first.json runs/one amended.json runs/two`. Only the latest valid readings for each ID are retained in memory. A change to an underlying prompt, permitted output choices or configured model settings invalidates the entry. The project does not fingerprint a running server's weights on every request. Restart the editor if changing the model or server.
+
+## 5. Targeted checks
+
+```sh
+node --test tests/gates.mjs
+"$AC_PYTHON" tests/test_skill.py
+"$AC_PYTHON" -m pip install playwright==1.66.1 icalendar==7.3.3
+"$AC_PYTHON" tests/browser.py runs/week runs/screens
+"$AC_PYTHON" tests/site.py runs/site-check
+```
+
+The two browser checks use a local Chrome installation on macOS. Elsewhere set `AC_BROWSER` to the executable path or install the corresponding Playwright Chromium. The first checks six viewport widths, revocation after reassignment, deferred questions, offline operation, export gating, and a calendar readback with a separate parser. The second serves the static files on loopback, including media byte ranges, and tests chapter seeking and all nine trace views.
+
+To repeat the screen recording, run `"$AC_PYTHON" -m playwright install ffmpeg` once, start the editor, then run `"$AC_PYTHON" tests/walkthrough.py runs/movie`. It saves a WebM, caption timing, selected frames, a downloaded calendar and a readback. The published MP4 uses H.264 with English and Chinese WebVTT tracks. The local demonstration and Sentry comparison are independent live runs.
+
+See [the trace experiment](tracing/README.md) for the optional SDK path and its data boundaries.

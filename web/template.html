@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>After Class — Pickup planner</title>
+<style>/* ASSETS */</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><svg class="mark" viewBox="0 0 38 40" aria-hidden="true"><path d="M19 4a3 3 0 0 0-3 3C7 10 9 19 5 24l-2 3v3h32v-3l-2-3C29 19 31 10 22 7a3 3 0 0 0-3-3Z" fill="currentColor" transform="rotate(-12 19 22)"/><path d="M17 33a5 5 0 0 0 9-2" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><path d="m25 3 1-2m5 8 4-3m-3 9h4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="m10 25 15-3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>After Class</div>
+  <nav><button id="trace"></button><button id="lang"></button><button id="print"></button></nav>
+</div></header>
+<main>
+  <section class="top"><div><h1 id="question"></h1><p id="scope"></p></div><div class="meter" id="meter"></div></section>
+  <div class="desk">
+    <section class="book" aria-label="Week">
+      <div class="topline"><h2 id="range"></h2><div id="key"></div></div>
+      <div class="week" id="week"></div>
+      <div id="route"></div>
+    </section>
+    <aside id="detail" aria-label="Selected activity"></aside>
+  </div>
+  <section id="handoff"></section>
+  <section id="questions"></section>
+  <section id="printout"></section>
+  <footer><span id="privacy"></span><button id="reset"></button></footer>
+</main>
+<dialog id="proof"><button id="close" aria-label="Close">×</button><div id="traceData"></div></dialog>
+<div id="live" role="status" class="sr"></div>
+<script id="payload" type="application/json">__DATA__</script>
+<script>/* CLIENT */</script>
+</body>
+</html>

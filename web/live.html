@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>After Class · Local planner</title>
+    <link rel="stylesheet" href="/live.css" />
+    <script defer src="/live.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="frame row">
+        <strong class="logo"
+          ><svg width="32" height="34" viewBox="0 0 38 40" aria-hidden="true">
+            <path
+              d="M19 4a3 3 0 0 0-3 3C7 10 9 19 5 24l-2 3v3h32v-3l-2-3C29 19 31 10 22 7a3 3 0 0 0-3-3Z"
+              fill="currentColor"
+              transform="rotate(-12 19 22)"
+            />
+            <path
+              d="M17 33a5 5 0 0 0 9-2m5-25 1-2m4 9 2-1"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <path d="m10 25 15-3" stroke="white" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+          After Class</strong
+        >
+        <div class="switch">
+          <button id="monday">Monday</button><button id="full">Full week</button
+          ><button id="load">Open JSON</button
+          ><input type="file" id="file" accept="application/json,.json" hidden />
+        </div>
+      </div>
+    </header>
+    <main class="frame">
+      <section class="intro row">
+        <div>
+          <h1>Can one person make both stops?</h1>
+          <p id="scope">
+            Edit a club notice or change the pickup plan. Run the check again to see what changes.
+          </p>
+        </div>
+        <div class="chip">On this device</div>
+      </section>
+      <div class="pair">
+        <section id="input">
+          <div class="row top">
+            <h2>Club notices</h2>
+            <span id="week"></span>
+          </div>
+          <div id="cards"></div>
+          <div class="launch row">
+            <button id="run" class="primary" disabled>Check pickups <span>→</span></button
+            ><label class="fresh"><input id="fresh" type="checkbox" /> Read all again</label>
+          </div>
+        </section>
+        <section class="result">
+          <div class="row top">
+            <h2>Run log</h2>
+            <span id="state">Ready</span>
+          </div>
+          <div class="identity">
+            <span>Local model</span><b>Spark-X2.6-1.7B-Q4_K_M</b><span>Harness</span
+            ><b>SparkACEHarness</b>
+          </div>
+          <div id="progress" aria-live="polite"></div>
+          <div id="out"></div>
+        </section>
+      </div>
+      <footer class="row">
+        <span
+          >Inputs and results stay in the local runs folder. No automatic messages or calendar
+          edits.</span
+        ><button id="save">Save input JSON</button>
+      </footer>
+    </main>
+  </body>
+</html>

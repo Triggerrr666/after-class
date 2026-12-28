@@ -1,0 +1,96 @@
+// Check the published artifacts using only Node and files in this checkout.
+import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import assert from 'node:assert/strict';
+const file = (path) => readFile(new URL('../' + path, import.meta.url));
+const load = async (path) => JSON.parse(await file(path));
+const digest = (buf) => createHash('sha256').update(buf).digest('hex');
+for (const [set, name] of [
+  ['week', 'week'],
+  ['pairs', 'challenge'],
+]) {
+  const dir = 'data/' + set + '/';
+  const proof = await load(dir + 'proof.json');
+  assert.equal(proof.mode, 'local');
+  assert.ok(Object.values(proof.checks).every((v) => v === null));
+  for (const r of [...proof.inputs, ...proof.outputs]) {
+    assert.equal(digest(await file(dir + r.name)), r.sha256, 'Digest mismatch in ' + dir + r.name);
+  }
+  for (const r of proof.executor.filter((r) => ['review.py', 'operations.json'].includes(r.name))) {
+    assert.equal(digest(await file('skill/' + r.name)), r.sha256, 'The published skill has changed.');
+  }
+  assert.deepEqual(await load(dir + 'input.json'), await load('examples/' + name + '.json'));
+  const plan = await load(dir + 'week.json');
+  const votes = await load(dir + 'votes.json');
+  const expected = (await load('tests/answers.json'))[name];
+  assert.deepEqual(
+    plan.rows.map((r) => r.id),
+    votes.map((r) => r.id),
+  );
+  assert.deepEqual(
+    plan.rows.map((r) => [r.id, r.decision]),
+    Object.entries(expected),
+  );
+  if (set === 'week') {
+    assert.deepEqual(plan.counts, { clock: 7, ask: 3, off: 2, conflictPairs: 1 });
+    assert.deepEqual(plan.conflicts, [
+      { first: 'jazz', next: 'swim', required: 25, available: 10, short: 15 },
+    ]);
+    const doc = (await file('docs/index.html')).toString();
+    const payload = JSON.parse(
+      doc.match(/<script id="payload" type="application\/json">([^<]+)<\/script>/)[1],
+    );
+    assert.deepEqual(payload, { proof, votes, plan });
+  }
+  console.log(
+    set,
+    plan.rows.length,
+    'rows verified ·',
+    votes.flatMap((x) => x.passes).length,
+    'model calls',
+  );
+}
+const { spans, deliveries } = await load('docs/traces/spans.json');
+assert.equal(spans.length, 59);
+assert.equal(
+  deliveries.reduce((n, s) => n + (s.received === 200 ? s.batch : 0), 0),
+  59,
+);
+const operations = ['invoke_agent', 'chat', 'execute_tool'];
+assert.deepEqual(
+  operations.map((op) => spans.filter((s) => s.attributes['gen_ai.operation.name'] === op).length),
+  [9, 11, 39],
+);
+const policy = (mode) => spans.filter((s) => s.attributes['pickup.policy'] === mode);
+for (const [mode, tokens, calls, gaps] of [
+  ['id-only', 193, [2, 0, 0], [0, 0, 0]],
+  ['refresh-all', 595, [2, 2, 2], [0, 15, 0]],
+  ['evidence', 296, [2, 1, 0], [0, 15, 0]],
+]) {
+  const set = policy(mode);
+  const messages = set.filter((s) => s.attributes['gen_ai.operation.name'] === 'chat');
+  const roots = set
+    .filter((s) => s.attributes['gen_ai.operation.name'] === 'invoke_agent')
+    .sort((a, b) => a.start_timestamp - b.start_timestamp);
+  assert.deepEqual(
+    roots.map((s) => messages.filter((m) => m.parent_span_id === s.span_id).length),
+    calls,
+  );
+  assert.deepEqual(
+    roots.map((s) => s.attributes['pickup.short_minutes']),
+    gaps,
+  );
+  assert.deepEqual(
+    roots.map((s) => s.attributes['pickup.correct']),
+    mode === 'id-only' ? [true, false, false] : [true, true, true],
+  );
+  assert.equal(
+    messages.reduce(
+      (n, s) =>
+        n + s.attributes['gen_ai.usage.input_tokens'] + s.attributes['gen_ai.usage.output_tokens'],
+      0,
+    ),
+    tokens,
+  );
+  console.log(mode, '·', tokens, 'tokens · gaps', gaps);
+}

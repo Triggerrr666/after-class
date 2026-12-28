@@ -1,0 +1,249 @@
+[
+  {
+    "id": "jazz",
+    "source": 2,
+    "choices": [
+      "16:40",
+      "16:00",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:40",
+        "raw": "16:40",
+        "finish": "stop",
+        "ms": 704,
+        "promptTokens": 97,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "swim",
+    "source": 0,
+    "choices": [
+      "16:50",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:50",
+        "raw": "16:50",
+        "finish": "stop",
+        "ms": 427,
+        "promptTokens": 92,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "ceramics",
+    "source": 0,
+    "choices": [
+      "16:15",
+      "17:00",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "17:00",
+        "raw": "17:00",
+        "finish": "stop",
+        "ms": 415,
+        "promptTokens": 99,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "stage",
+    "source": 0,
+    "choices": [
+      "17:30",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "ask",
+        "raw": "ask",
+        "finish": "stop",
+        "ms": 278,
+        "promptTokens": 85,
+        "completionTokens": 2
+      },
+      {
+        "choice": "off",
+        "raw": "off",
+        "finish": "stop",
+        "ms": 364,
+        "promptTokens": 67,
+        "completionTokens": 2
+      }
+    ]
+  },
+  {
+    "id": "drums",
+    "source": 0,
+    "choices": [
+      "16:30",
+      "15:45",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:30",
+        "raw": "16:30",
+        "finish": "stop",
+        "ms": 407,
+        "promptTokens": 90,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "tennis",
+    "source": 0,
+    "choices": [
+      "16:55",
+      "17:30",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:55",
+        "raw": "16:55",
+        "finish": "stop",
+        "ms": 409,
+        "promptTokens": 97,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "art",
+    "source": 0,
+    "choices": [
+      "15:10",
+      "16:15",
+      "16:30",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:15",
+        "raw": "16:15",
+        "finish": "stop",
+        "ms": 393,
+        "promptTokens": 94,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "soccer",
+    "source": 1,
+    "choices": [
+      "17:15",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "ask",
+        "raw": "ask",
+        "finish": "stop",
+        "ms": 280,
+        "promptTokens": 86,
+        "completionTokens": 2
+      },
+      {
+        "choice": "ask",
+        "raw": "ask",
+        "finish": "stop",
+        "ms": 214,
+        "promptTokens": 68,
+        "completionTokens": 2
+      }
+    ]
+  },
+  {
+    "id": "choir",
+    "source": 0,
+    "choices": [
+      "16:30",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:30",
+        "raw": "16:30",
+        "finish": "stop",
+        "ms": 421,
+        "promptTokens": 93,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "chess",
+    "source": 0,
+    "choices": [
+      "17:00",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "off",
+        "raw": "off",
+        "finish": "stop",
+        "ms": 214,
+        "promptTokens": 84,
+        "completionTokens": 2
+      },
+      {
+        "choice": "off",
+        "raw": "off",
+        "finish": "stop",
+        "ms": 204,
+        "promptTokens": 66,
+        "completionTokens": 2
+      }
+    ]
+  },
+  {
+    "id": "dance",
+    "source": 1,
+    "choices": [
+      "11:30",
+      "11:45",
+      "11:15",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "11:30",
+        "raw": "11:30",
+        "finish": "stop",
+        "ms": 438,
+        "promptTokens": 93,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "hike",
+    "source": null,
+    "choices": [],
+    "passes": []
+  }
+]

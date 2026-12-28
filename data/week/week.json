@@ -1,0 +1,341 @@
+{
+  "weekOf": "2027-01-04",
+  "adults": [
+    "Alex",
+    "Jo"
+  ],
+  "places": [
+    "Maple Hall",
+    "East Gym",
+    "Theatre",
+    "West Field"
+  ],
+  "minutes": [
+    [
+      5,
+      25,
+      15,
+      15
+    ],
+    [
+      25,
+      5,
+      20,
+      10
+    ],
+    [
+      15,
+      20,
+      5,
+      25
+    ],
+    [
+      15,
+      10,
+      25,
+      5
+    ]
+  ],
+  "rows": [
+    {
+      "id": "jazz",
+      "name": "Jazz band",
+      "day": 0,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "The original finish is 16:00. Bring your folder."
+        ],
+        [
+          "group",
+          "Can anyone do 16:15 instead?"
+        ],
+        [
+          "club",
+          "Pickup is now 16:40, not 16:00. The concert ran long."
+        ]
+      ],
+      "date": "2027-01-04",
+      "time": "16:40",
+      "reason": "changed",
+      "decision": "16:40",
+      "source": 2,
+      "votes": [
+        "16:40"
+      ]
+    },
+    {
+      "id": "swim",
+      "name": "Swim club",
+      "day": 0,
+      "place": 1,
+      "adult": 0,
+      "usual": "16:50",
+      "notes": [
+        [
+          "club",
+          "Pool exit at 16:50 as usual. Please check the lost and found."
+        ]
+      ],
+      "date": "2027-01-04",
+      "time": "16:50",
+      "reason": "same",
+      "decision": "16:50",
+      "source": 0,
+      "votes": [
+        "16:50"
+      ]
+    },
+    {
+      "id": "ceramics",
+      "name": "Ceramics",
+      "day": 1,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:15",
+      "notes": [
+        [
+          "club",
+          "原定 16:15 下课，今天改到 17:00，请准时来接。"
+        ],
+        [
+          "group",
+          "我听说又改回 16:15 了？"
+        ]
+      ],
+      "date": "2027-01-05",
+      "time": "17:00",
+      "reason": "changed",
+      "decision": "17:00",
+      "source": 0,
+      "votes": [
+        "17:00"
+      ]
+    },
+    {
+      "id": "stage",
+      "name": "Stage crew",
+      "day": 1,
+      "place": 2,
+      "adult": 0,
+      "usual": "17:30",
+      "notes": [
+        [
+          "club",
+          "No rehearsal this week. We have cancelled the session."
+        ]
+      ],
+      "date": "2027-01-05",
+      "time": null,
+      "reason": "cancelled",
+      "decision": "off",
+      "source": 0,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "drums",
+      "name": "Drum line",
+      "day": 2,
+      "place": 2,
+      "adult": 0,
+      "usual": "15:45",
+      "notes": [
+        [
+          "club",
+          "Could we change pickup to 16:30? We still need approval."
+        ]
+      ],
+      "date": "2027-01-06",
+      "time": null,
+      "reason": "pending",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:30"
+      ]
+    },
+    {
+      "id": "tennis",
+      "name": "Tennis",
+      "day": 2,
+      "place": 3,
+      "adult": 1,
+      "usual": "17:30",
+      "notes": [
+        [
+          "club",
+          "请在 16:55 来接，原来通知的 17:30 作废。"
+        ]
+      ],
+      "date": "2027-01-06",
+      "time": "16:55",
+      "reason": "changed",
+      "decision": "16:55",
+      "source": 0,
+      "votes": [
+        "16:55"
+      ]
+    },
+    {
+      "id": "art",
+      "name": "Art studio",
+      "day": 3,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:30",
+      "notes": [
+        [
+          "club",
+          "We start at 15:10. Please collect everyone at 16:15."
+        ]
+      ],
+      "date": "2027-01-07",
+      "time": "16:15",
+      "reason": "changed",
+      "decision": "16:15",
+      "source": 0,
+      "votes": [
+        "16:15"
+      ]
+    },
+    {
+      "id": "soccer",
+      "name": "Football",
+      "day": 3,
+      "place": 3,
+      "adult": 0,
+      "usual": "17:15",
+      "notes": [
+        [
+          "club",
+          "Our last note said 17:15."
+        ],
+        [
+          "club",
+          "训练延后，几点接还没定，等教练确认。"
+        ]
+      ],
+      "date": "2027-01-07",
+      "time": null,
+      "reason": "pending",
+      "decision": "ask",
+      "source": 1,
+      "votes": [
+        "ask",
+        "ask"
+      ]
+    },
+    {
+      "id": "choir",
+      "name": "Choir",
+      "day": 4,
+      "place": 2,
+      "adult": 1,
+      "usual": "16:30",
+      "notes": [
+        [
+          "club",
+          "The early finish was a suggestion only. Normal pickup at 16:30 is confirmed."
+        ]
+      ],
+      "date": "2027-01-08",
+      "time": "16:30",
+      "reason": "same",
+      "decision": "16:30",
+      "source": 0,
+      "votes": [
+        "16:30"
+      ]
+    },
+    {
+      "id": "chess",
+      "name": "Chess",
+      "day": 4,
+      "place": 0,
+      "adult": 0,
+      "usual": "17:00",
+      "notes": [
+        [
+          "club",
+          "今天的棋社活动取消，不用来接了。"
+        ]
+      ],
+      "date": "2027-01-08",
+      "time": null,
+      "reason": "cancelled",
+      "decision": "off",
+      "source": 0,
+      "votes": [
+        "off",
+        "off"
+      ]
+    },
+    {
+      "id": "dance",
+      "name": "Dance class",
+      "day": 5,
+      "place": 1,
+      "adult": 0,
+      "usual": "11:15",
+      "notes": [
+        [
+          "club",
+          "Pickup moved to 11:45."
+        ],
+        [
+          "club",
+          "Correction. Meet at 11:30 instead of 11:45."
+        ]
+      ],
+      "date": "2027-01-09",
+      "time": "11:30",
+      "reason": "changed",
+      "decision": "11:30",
+      "source": 1,
+      "votes": [
+        "11:30"
+      ]
+    },
+    {
+      "id": "hike",
+      "name": "Nature club",
+      "day": 6,
+      "place": 3,
+      "adult": 1,
+      "usual": "12:00",
+      "notes": [
+        [
+          "group",
+          "I think we're done at 11:30. Has anyone heard?"
+        ]
+      ],
+      "date": "2027-01-10",
+      "time": null,
+      "reason": "no_club",
+      "decision": "ask",
+      "source": null,
+      "votes": []
+    }
+  ],
+  "conflicts": [
+    {
+      "first": "jazz",
+      "next": "swim",
+      "required": 25,
+      "available": 10,
+      "short": 15
+    }
+  ],
+  "counts": {
+    "clock": 7,
+    "ask": 3,
+    "off": 2,
+    "conflictPairs": 1
+  }
+}

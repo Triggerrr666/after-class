@@ -1,0 +1,25 @@
+Activity ID,Activity,Date,Usual,Proposal,Evidence note,Reason,Pair conflict,Approval
+p01,Print,2027-01-04,16:00,16:20,1,changed,no,unreviewed
+p02,Print B,2027-01-04,16:00,16:50,1,changed,no,unreviewed
+p03,Viola,2027-01-04,15:30,15:20,1,changed,no,unreviewed
+p04,Viola B,2027-01-04,15:30,15:30,1,same,no,unreviewed
+p05,Weaving,2027-01-05,16:20,17:10,1,changed,no,unreviewed
+p06,Weaving B,2027-01-05,16:20,16:20,1,same,no,unreviewed
+p07,Mosaic,2027-01-05,15:00,15:30,1,changed,no,unreviewed
+p08,Mosaic B,2027-01-05,15:00,16:10,1,changed,no,unreviewed
+p09,Relay,2027-01-06,15:00,ask,1,pending,no,unreviewed
+p10,Relay B,2027-01-06,15:00,15:30,1,changed,no,unreviewed
+p11,Chess,2027-01-06,17:00,off,1,cancelled,no,unreviewed
+p12,Chess B,2027-01-06,17:00,17:00,1,same,no,unreviewed
+p13,Silk,2027-01-07,17:15,ask,2,pending,no,unreviewed
+p14,Silk B,2027-01-07,17:15,17:40,1,changed,no,unreviewed
+p15,Paper,2027-01-07,15:30,ask,1,outside,no,unreviewed
+p16,Paper B,2027-01-07,15:30,15:15,1,changed,no,unreviewed
+p17,Press,2027-01-08,17:10,ask,1,bad_clock,no,unreviewed
+p18,Press B,2027-01-08,17:10,18:15,1,changed,no,unreviewed
+p19,Oak,2027-01-08,15:10,ask,1,outside,no,unreviewed
+p20,Oak B,2027-01-08,15:10,16:30,1,changed,no,unreviewed
+p21,Dye,2027-01-09,11:00,off,1,cancelled,no,unreviewed
+p22,Dye B,2027-01-09,11:00,11:00,1,same,no,unreviewed
+p23,Tap,2027-01-10,11:30,ask,,no_club,no,unreviewed
+p24,Tap B,2027-01-10,11:30,11:20,1,changed,no,unreviewed

@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.211 --> 00:00:04.207
+Monday. Alex has two pickups, a 25-minute trip apart.
+
+00:00:04.217 --> 00:00:14.170
+Spark reads the latest club notices locally. The times are proposals.
+
+00:00:14.180 --> 00:00:19.011
+The club corrects the time. Both 16:40 and the old 16:00 appear in the note.
+
+00:00:19.021 --> 00:00:26.959
+One new model call. The swim notice is unchanged.
+
+00:00:26.969 --> 00:00:31.973
+Ten minutes between stops. Alex needs 25. The route is short by 15 minutes.
+
+00:00:31.983 --> 00:00:37.535
+Jo can take swim club. Only the caregiver changes.
+
+00:00:37.545 --> 00:00:42.541
+The scheduler checks the new route with two cached reads and zero new tokens.
+
+00:00:42.551 --> 00:00:46.708
+Now start fresh with twelve fictional activities in English and Chinese.
+
+00:00:46.718 --> 00:00:54.990
+A local Spark model proposes times. A second reading can help when an answer is unclear.
+
+00:00:55.000 --> 00:01:05.109
+SparkACEHarness runs the review skill and checks the two files.
+
+00:01:05.119 --> 00:01:09.963
+Open the generated review. Select an activity to read its source.
+
+00:01:09.973 --> 00:01:13.967
+The two yellow markers flag Monday. The export starts empty.
+
+00:01:13.977 --> 00:01:20.549
+The evidence view shows the raw Spark output and the Harness revision.
+
+00:01:20.559 --> 00:01:26.401
+Check the two locations and assign the second pickup to Jo.
+
+00:01:26.411 --> 00:01:31.366
+Confirm each pickup separately. The app never contacts a caregiver.
+
+00:01:31.376 --> 00:01:36.818
+A group message questions the ceramics time. The club notice takes priority.
+
+00:01:36.828 --> 00:01:40.945
+A cancelled rehearsal stays out of the calendar.
+
+00:01:40.955 --> 00:01:44.834
+A tentative pickup needs a reply. Keep it on the follow-up list.
+
+00:01:44.844 --> 00:01:52.651
+Review the remaining proposals against their notices.
+
+00:01:52.661 --> 00:01:58.848
+A reviewed item may still need follow-up. Only confirmed times are exported.
+
+00:01:58.858 --> 00:02:02.838
+Three questions remain for the organizers. All three stay out of the file.
+
+00:02:02.848 --> 00:02:06.419
+Download the approved calendar and read the actual file back.
+
+00:02:06.429 --> 00:02:12.424
+Seven events match the checked plan, including Jo at East Gym at 16:50.

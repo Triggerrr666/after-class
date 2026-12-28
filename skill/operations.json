@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "script": "review.py",
+  "operations": {
+    "review": {
+      "description": "Reconcile local Spark choices with dated pickup notes, verify travel buffers and write the review ledger.",
+      "function":"review",
+      "parameters":{
+        "type":"object",
+        "required":["week","votes","ledger","plan"],
+        "properties":{
+          "week":{"const":"input.json"},
+          "votes":{"const":"votes.json"},
+          "ledger":{"const":"review.csv"},
+          "plan":{"const":"week.json"}
+        },
+        "additionalProperties":false
+      },
+      "reads":["week","votes"],"writes":["ledger","plan"],
+      "args":[{"parameter":"week","read":"json"},{"parameter":"votes","read":"json"},{"parameter":"ledger","read":"inline"}],
+      "summary_fields":["counts"],"result_file":"plan"
+    }
+  }
+}

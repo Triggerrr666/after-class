@@ -1,0 +1,229 @@
+{
+  "weekOf": "2027-01-04",
+  "adults": [
+    "Alex",
+    "Jo"
+  ],
+  "places": [
+    "Maple Hall",
+    "East Gym",
+    "Theatre",
+    "West Field"
+  ],
+  "minutes": [
+    [
+      5,
+      25,
+      15,
+      15
+    ],
+    [
+      25,
+      5,
+      20,
+      10
+    ],
+    [
+      15,
+      20,
+      5,
+      25
+    ],
+    [
+      15,
+      10,
+      25,
+      5
+    ]
+  ],
+  "activities": [
+    {
+      "id": "jazz",
+      "name": "Jazz band",
+      "day": 0,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "The original finish is 16:00. Bring your folder."
+        ],
+        [
+          "group",
+          "Can anyone do 16:15 instead?"
+        ],
+        [
+          "club",
+          "Pickup is now 16:40, not 16:00. The concert ran long."
+        ]
+      ]
+    },
+    {
+      "id": "swim",
+      "name": "Swim club",
+      "day": 0,
+      "place": 1,
+      "adult": 0,
+      "usual": "16:50",
+      "notes": [
+        [
+          "club",
+          "Pool exit at 16:50 as usual. Please check the lost and found."
+        ]
+      ]
+    },
+    {
+      "id": "ceramics",
+      "name": "Ceramics",
+      "day": 1,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:15",
+      "notes": [
+        [
+          "club",
+          "原定 16:15 下课，今天改到 17:00，请准时来接。"
+        ],
+        [
+          "group",
+          "我听说又改回 16:15 了？"
+        ]
+      ]
+    },
+    {
+      "id": "stage",
+      "name": "Stage crew",
+      "day": 1,
+      "place": 2,
+      "adult": 0,
+      "usual": "17:30",
+      "notes": [
+        [
+          "club",
+          "No rehearsal this week. We have cancelled the session."
+        ]
+      ]
+    },
+    {
+      "id": "drums",
+      "name": "Drum line",
+      "day": 2,
+      "place": 2,
+      "adult": 0,
+      "usual": "15:45",
+      "notes": [
+        [
+          "club",
+          "Could we change pickup to 16:30? We still need approval."
+        ]
+      ]
+    },
+    {
+      "id": "tennis",
+      "name": "Tennis",
+      "day": 2,
+      "place": 3,
+      "adult": 1,
+      "usual": "17:30",
+      "notes": [
+        [
+          "club",
+          "请在 16:55 来接，原来通知的 17:30 作废。"
+        ]
+      ]
+    },
+    {
+      "id": "art",
+      "name": "Art studio",
+      "day": 3,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:30",
+      "notes": [
+        [
+          "club",
+          "We start at 15:10. Please collect everyone at 16:15."
+        ]
+      ]
+    },
+    {
+      "id": "soccer",
+      "name": "Football",
+      "day": 3,
+      "place": 3,
+      "adult": 0,
+      "usual": "17:15",
+      "notes": [
+        [
+          "club",
+          "Our last note said 17:15."
+        ],
+        [
+          "club",
+          "训练延后，几点接还没定，等教练确认。"
+        ]
+      ]
+    },
+    {
+      "id": "choir",
+      "name": "Choir",
+      "day": 4,
+      "place": 2,
+      "adult": 1,
+      "usual": "16:30",
+      "notes": [
+        [
+          "club",
+          "The early finish was a suggestion only. Normal pickup at 16:30 is confirmed."
+        ]
+      ]
+    },
+    {
+      "id": "chess",
+      "name": "Chess",
+      "day": 4,
+      "place": 0,
+      "adult": 0,
+      "usual": "17:00",
+      "notes": [
+        [
+          "club",
+          "今天的棋社活动取消，不用来接了。"
+        ]
+      ]
+    },
+    {
+      "id": "dance",
+      "name": "Dance class",
+      "day": 5,
+      "place": 1,
+      "adult": 0,
+      "usual": "11:15",
+      "notes": [
+        [
+          "club",
+          "Pickup moved to 11:45."
+        ],
+        [
+          "club",
+          "Correction. Meet at 11:30 instead of 11:45."
+        ]
+      ]
+    },
+    {
+      "id": "hike",
+      "name": "Nature club",
+      "day": 6,
+      "place": 3,
+      "adult": 1,
+      "usual": "12:00",
+      "notes": [
+        [
+          "group",
+          "I think we're done at 11:30. Has anyone heard?"
+        ]
+      ]
+    }
+  ]
+}
