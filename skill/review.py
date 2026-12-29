@@ -142,10 +142,10 @@ LANDMARK = re.compile(
 SUBSET = re.compile(
     r"\b(?:groups?|teams?|grades?|cohorts?|squads?|juniors?|seniors?|beginners?|"
     r"advanced|varsity|kindergarten|under[- ]?\d+|u[- ]?\d{1,2}|years? \d+|"
-    r"(?:class|section|lane|bus|route) (?:[a-z]|\d{1,2})|except|only for)\b"
+    r"(?:class|section|lane|bus|route) (?:[a-z]|\d{1,2})|except|only for|all others|everyone else|other families|children with|students with|those (?:with|who)|walkers|riders|bus riders|remaining children)\b"
     r"|(?:[甲乙丙丁一二三四五六七八九十上下大小高中低初高红橙黄绿蓝紫黑白单双快慢新老\dA-Z]|"
     r"基础|进阶|提高|竞赛|新手|初级|高级|周末|启蒙|实验|校)(?:年级|班|组|队|段)"
-    r"|分组|分批|年级|仅限|只限|除外|其余|其他同学|其他孩子|留校生|走读生",
+    r"|分组|分批|分场|分别接|分时段|分年级|走读|寄宿生|其余家长|其他家长|年级|仅限|只限|除外|其余|其他同学|其他孩子|留校生|走读生",
     re.I,
 )
 ALL_GROUPS = re.compile(
@@ -159,7 +159,7 @@ CONDITION = re.compile(
     r"rain plan|in (?:wet|dry|fine|bad|good) weather|should it rain|otherwise|"
     r"undecided|to be decided|assuming|tentative|on standby)\b"
     r"|如果|若|假如|除非|视.{0,10}而定|取决于|才(?:会|能|可)|方可|允许的话|"
-    r"雨天|晴天|下雨则|天气允许|天气好就|否则|另发|后续通知|等消息|再定|未敲定",
+    r"雨天|晴天|下雨则|天气允许|天气好就|否则|另发|后续通知|等消息|再定|未敲定|审核中|还在审|待审核|候补|审批后|才生效",
     re.I,
 )
 OTHER_TARGET = re.compile(
@@ -169,7 +169,7 @@ OTHER_TARGET = re.compile(
     r"certificates?|instruments?|school bags?|merchandise|lunch(?:es)?|snacks?|snack break|"
     r"photos?|pictures?|supplies|books?|gear|deliveries|pre[- ]?orders?)\b"
     r"|家长会|家长培训|家长讲座|家长说明会|家长座谈|教师会议|颁奖|合影|拍照|"
-    r"领取|领队服|取物|取件|校服|队服|球衣|器材|装备|道具|奖状|证书|餐点|点心|报名费|缴费|交费",
+    r"来领|领取|找回|认领|失物|遗失|水壶|领队服|取物|取件|校服|队服|球衣|器材|装备|道具|奖状|证书|餐点|点心|报名费|缴费|交费",
     re.I,
 )
 CONTINUES = re.compile(
@@ -181,7 +181,7 @@ CONTINUES = re.compile(
 RETRACTED = re.compile(
     r"\b(?:withdrawn|revoked|retracted|invalid|void|on hold|no longer valid|do not use|"
     r"ignore (?:this|that) (?:time|notice)|disregard (?:this|that) time)\b"
-    r"|撤销|撤回|作废|无效|请勿按|不要按|忽略(?:该|这个)时间|等新通知",
+    r"|撤销|撤回|作废|误发|已过期|无效|请勿按|不要按|忽略(?:该|这个)时间|等新通知",
     re.I,
 )
 CANCELLABLE = re.compile(
@@ -197,14 +197,15 @@ CANCELLABLE = re.compile(
 # Identify a direct family instruction in a separate sentence. Never discard
 # an ordinary competing schedule, unresolved permission or group restriction.
 NO_FAMILY = re.compile(
-    r"\bno (?:(?:family|parent|parental|guardian) )?pick[- ]?up"
+    r"\bno (?:(?:adult|family|parent|parental|guardian) )?pick[- ]?up"
     r"(?: (?:is )?(?:needed|required|necessary)| (?:today|this (?:time|week))\b|[.!]|$)"
     r"|\b(?:parents?|families|guardians?) (?:do not|don['’]t|won['’]t) need to (?:collect|pick up)\b"
-    r"|(?:家长)?(?:不用|不必|无需|不需要)(?:家长)?(?:过来|来|去)?接(?:送|孩子|人|学生|走)?(?=[了啦哦。！；，,\s]|$)",
+    r"|(?:家长)?(?:不用|不必|无需|不需要)(?:家长)?(?:过来|来|去|到学校|到校|到场|到校门口)?接(?:送|孩子|人|学生|走)?(?=[了啦哦。！；，,\s]|$)",
     re.I,
 )
 CALLED_OFF = re.compile(
-    r"\b(?:called off|(?:club|workshop|lesson|rehearsal|practice|class|session|training) (?:is |has been )?(?:called off|cancell?ed|off today)|"
+    r"\b(?:club|practice|class|session|training|rehearsal) (?:won['’]t|will not|cannot) (?:run|meet|take place|go ahead)\b|(?:今天|今日)(?:没有|不上)(?:课|社团|训练)"
+    r"|\b(?:called off|(?:club|workshop|lesson|rehearsal|practice|class|session|training) (?:is |has been )?(?:called off|cancell?ed|off today)|"
     r"no (?:after[- ]school )?(?:club|activity|training|lesson|workshop|meeting|game|match)(?: today| this week|[.!]|$))\b"
     r"|(?:活动|班|社团|课|排练|比赛|训练).{0,8}?(?:暂停|停办|不办|停一[天次]|不上|停上|停训|停练)|停课|停训",
     re.I,
@@ -214,11 +215,18 @@ PICKUP_USUAL = re.compile(
     r"|\b(?:usual|regular|normal) (?:time for )?pick[- ]?up\b"
     r"|(?:按|还是|照|与)(?:照)?(?:原来?|平时|以往|往常)(?:的)?(?:时间|时刻|安排)?(?:来)?接"
     r"|(?:接送?|接孩子|接人|放学)(?:的)?(?:时间|地点|和|都|与|平时|保持|安排){1,6}(?:不变|照旧|一样)"
-    r"|(?:照常|照旧)(?:来)?接",
+    r"|(?:照常|照旧)(?:来)?接|(?:接娃|接人|接孩子|接送).{0,10}(?:照常|平时|老时间|照旧)"
+    r"|(?:按|照)(?:平常|惯例|往常)(?:的)?(?:时间)?(?:来)?接",
     re.I,
 )
 INCIDENTAL = re.compile(
-    r"^(?:staff|volunteers?|teachers?|coaches?)\b.*\b(?:use|enter|arrive|meet|report)\b"
+    r"^(?:please )?(?:pack|bring|return|submit|hand in|drop off|remember) .{0,35}\b(?:forms?|slips?|snack|lunch|equipment|books?|fees?|permission|kit|bags?)\b"
+    r"|^(?:please )?(?:let us know|reply|rsvp|respond|sign up|send (?:us )?(?:your |the )?(?:form|repl|answer))\b"
+    r"|^(?:we['’]ll|we will|they will|the staff will) (?:unload|collect|put away) (?:the |their )?(?:kit|equipment|props?)\b"
+    r"|^(?:the )?(?:coach|staff|volunteers?|teachers?) (?:gets? back|returns?|arrives?)\b"
+    r"|^(?:来取|归还|缴纳|领取|领取或归还)(?:道具|图书|队服|物品|装备|费用)"
+    r"|^(?:遗失|失物|丢失|水壶|领取失物)|^(?:请|烦请)?.{0,9}(?:回复名单|交费|缴费|交回执|交报名表)"
+    r"|^(?:staff|volunteers?|teachers?|coaches?)\b.*\b(?:use|enter|arrive|meet|report)\b"
     r"|^(?:team |class |club )?(?:photo|portrait|uniform distribution|staff meeting)\b"
     r"|^if you (?:can|cannot|can['’]t|do not|don['’]t) (?:stay|attend|watch)\b"
     r"|^(?:今天|本次)?(?:帮忙|负责|布置|参观|志愿|工作人员|教师|老师|教练|拍照|集体照|合影|上课改到|上课地点)"
@@ -227,13 +235,13 @@ INCIDENTAL = re.compile(
 )
 NON_PICKUP = re.compile(
     r"\b(?:setup|set[- ]?up|briefing|volunteers?|delivery|presentation|lunch|breakfast|rehearsal begins|"
-    r"sign[- ]?in|photo|portrait|ticket|sign[- ]?up|parent meeting|doors? open|drop[- ]?off|arrival)\b"
-    r"|布展|布置|帮忙|志愿者|集合|签到|家长会|拍照|领用|上课|取票|进场|进校|送到|报到|开始|入场",
+    r"(?:call|take) (?:the )?(?:register|roll)|sign[- ]?in|photo|portrait|ticket|sign[- ]?up|parent meeting|doors? open|drop[- ]?off|arrival)\b"
+    r"|通知发出|回执|答疑|报平安|来领|缴费|截止|布展|布置|帮忙|志愿者|集合|签到|家长会|拍照|领用|上课|取票|进场|进校|送到|报到|开始|入场",
     re.I,
 )
 CHILD_ACTION = re.compile(
     r"\b(?:pick[- ]?up|pick (?:the |your )?(?:kids|children|child|students) up|collect|collection|"
-    r"dismissal|finish(?:es)?|end(?:s)?|let out)\b|来接|接孩子|接人|接走|接送|放学|离校|结束|散场|家长.{0,15}接",
+    r"get (?:the |your )?(?:kids|child|children)|dismissal|finish(?:es)?|end(?:s)?|let out)\b|接娃|接回|来接|接孩子|接人|接走|接送|放学|离校|结束|散场|家长.{0,15}接",
     re.I,
 )
 
@@ -276,6 +284,8 @@ def relevant_notice(text):
             or NO_FAMILY.search(sentence)
             or UNSUPPORTED.search(sentence)
             or APPROVAL.search(sentence)
+            or PROVISIONAL.search(sentence)
+            or VEHICLE.search(sentence)
             or PICKUP_LATER.search(sentence)
             or OTHER_DAY.search(sentence)
             or RETRACTED.search(sentence)
@@ -321,7 +331,12 @@ def scope_issue(text, slots, place):
     if (
         not collective
         and SUBSET.search(group_text)
-        and not (VEHICLE.search(text) and not slots and not OTHER_TARGET.search(text))
+        and not (
+            VEHICLE.search(text)
+            and not slots
+            and not OTHER_TARGET.search(text)
+            and not NO_FAMILY.search(text)
+        )
     ):
         return "group"
     if OTHER_TARGET.search(text):
@@ -386,10 +401,10 @@ TRIP = re.compile(
     re.I,
 )
 RELEASE = re.compile(
-    r"\b(?:pick[- ]?up|collect(?:ion)?|dismiss(?:ed|al)?|meet at|finish(?:es)?|"
+    r"\b(?:pick[- ]?up|collect(?:ion)?|get (?:the |your )?(?:kids|child|children)|dismiss(?:ed|al)?|meet at|finish(?:es)?|"
     r"(?:school|practice|class|club|session|lesson|show|rehearsal|match|activity) ends?|end time|"
     r"(?:kids|children|students) (?:are|will be) out|let out|pick (?:the |your )?(?:kids|children|students|child) up)\b"
-    r"|接人|接孩子|接走|来接|接送|离校|下课|放学|结束|散场|准时接|门接|家长.{0,12}接"
+    r"|接回|接娃|接人|接孩子|接走|来接|接送|离校|下课|放学|结束|散场|准时接|门接|家长.{0,12}接"
     r"|[:：]\d\d\s*接(?:[。，；！]|$)",
     re.I,
 )
@@ -558,12 +573,52 @@ def evaluate(activity, record, place, raw_text, text, slots):
     no_family = NO_FAMILY.search(text)
     cancel = CANCEL.search(text) or CALLED_OFF.search(text) or no_family
     if cancel and VEHICLE.search(text):
+        if (
+            not slots
+            and no_family
+            and not negative
+            and re.search(
+                r"\b(?:all|every) (?:families|parents?|guardians?|students?|children)\b|所有家长|全体家长",
+                text,
+                re.I,
+            )
+            and not re.search(
+                r"\b(?:except|instead|but|not|unless)\b|除外|但是|不过|改由|仍需|还要",
+                text,
+                re.I,
+            )
+            and "off" in votes
+            and all(v in ("ask", "off") for v in votes)
+        ):
+            return "off", "cancelled"
+        # A cancelled ride is distinct from a direct family release. Keep a
+        # usual time only with an explicit family instruction and a model vote.
+        if (
+            not slots
+            and SERVICE_OFF.search(text)
+            and not negative
+            and not re.search(
+                r"\b(?:except|never|not|no|ignore|disregard|do not|unless)\b|不按|不再|别|勿|取消接|不用|无需|禁止",
+                text,
+                re.I,
+            )
+        ):
+            if (
+                PICKUP_USUAL.search(text)
+                and re.search(r"\b(?:parents?|families|guardians?)\b|家长", text, re.I)
+                and all(v == activity["usual"] for v in votes)
+            ):
+                return activity["usual"], "family"
         # Never turn a cancelled vehicle into a cancelled appointment. Require
         # one explicit family instruction plus the same time in every reading.
         remainder, removed = SERVICE_OFF.subn("", text)
         if (
             removed == 1
-            and not CANCEL.search(remainder)
+            and not (
+                CANCEL.search(remainder)
+                or NO_FAMILY.search(remainder)
+                or CALLED_OFF.search(remainder)
+            )
             and not re.search(
                 r"\b(?:not|never|no|unless|except|ignore|disregard|invalid|wrong)\b"
                 r"|不|别|无需|禁止|勿|作废|忽略|有误",
@@ -586,9 +641,17 @@ def evaluate(activity, record, place, raw_text, text, slots):
             PICKUP_USUAL.search(text)
             or NORMAL.search(text)
             or (
+                no_family
+                and re.search(
+                    r"\b(?:but|except|instead|except for)\b|但是|改由|仍需|还要|除外",
+                    text,
+                    re.I,
+                )
+            )
+            or (
                 not no_family
                 and re.search(
-                    r"\b(?:extra|additional|optional|only)\b|加练|加课|仅取消|只取消",
+                    r"\b(?:extra|additional|optional)\b|\bonly (?:the )?(?:early|late|extra|morning|afternoon|first|last)\b|加练|加课|仅取消|只取消",
                     text,
                     re.I,
                 )
@@ -599,7 +662,7 @@ def evaluate(activity, record, place, raw_text, text, slots):
             return "ask", "subject"
         if slots and CHILD_ACTION.search(text) and not no_family:
             return "ask", "subject"
-        if "off" in votes and all(v in ("off", "ask", None) for v in votes):
+        if "off" in votes and all(v in ("off", "ask") for v in votes):
             return "off", "cancelled"
         return "ask", "unclear"
     # A clock in a discarded staff-only sentence can induce a retry. Keep

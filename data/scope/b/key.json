@@ -1,0 +1,212 @@
+{
+  "b01": {
+    "expected": "ask",
+    "topic": "Family vote",
+    "why": "These are options in a poll. The chat vote does not decide the time."
+  },
+  "b02": {
+    "expected": "16:45",
+    "topic": "Selected session",
+    "why": "The club identifies the child's assigned session and its pickup time."
+  },
+  "b03": {
+    "expected": "off",
+    "topic": "Confirmed absence of pickup",
+    "why": "The club withdraws the earlier family pickup because the children stay in boarding care."
+  },
+  "b04": {
+    "expected": "16:35",
+    "topic": "Pickup in first person",
+    "why": "An explicit instruction to families identifies the handoff time despite the different call time."
+  },
+  "b05": {
+    "expected": "16:05",
+    "topic": "Explicit official follow-up",
+    "why": "The final note explicitly gives a pickup time despite the snack reminder."
+  },
+  "b06": {
+    "expected": "16:10",
+    "topic": "Family names",
+    "why": "The surnames affect which queue to join at the same gate, and everyone has one pickup time."
+  },
+  "b07": {
+    "expected": "off",
+    "topic": "Duplicate reminder",
+    "why": "The club confirms a mistaken reminder and explicitly cancels the session."
+  },
+  "b08": {
+    "expected": "off",
+    "topic": "Activity replaced by a home task",
+    "why": "Today's session is cancelled. The worksheet deadline concerns a separate task."
+  },
+  "b09": {
+    "expected": "off",
+    "topic": "Independent travel",
+    "why": "The club confirms that every child will walk home and no adult needs to collect."
+  },
+  "b10": {
+    "expected": "16:10",
+    "topic": "Resolved venue",
+    "why": "The gate is confirmed open and the club gives a pickup time at the preset place."
+  },
+  "b11": {
+    "expected": "ask",
+    "topic": "Waiting list",
+    "why": "Only sign-up for the waiting list is cancelled. No pickup is set for club members."
+  },
+  "b12": {
+    "expected": "ask",
+    "topic": "Collection deadline",
+    "why": "The latest allowed collection time is a deadline and any earlier pickup is allowed."
+  },
+  "b13": {
+    "expected": "ask",
+    "topic": "Third-party absence",
+    "why": "A different family has cancelled attendance. No pickup time has been established for this child."
+  },
+  "b14": {
+    "expected": "ask",
+    "topic": "One-time relocation",
+    "why": "The notice directs families to a lobby instead of the preset gate."
+  },
+  "b15": {
+    "expected": "ask",
+    "topic": "Reservation pending",
+    "why": "The offered collection slot has not been confirmed."
+  },
+  "b16": {
+    "expected": "off",
+    "topic": "Holiday programme",
+    "why": "The holiday programme replaces the usual club and today's regular session is explicitly cancelled."
+  },
+  "b17": {
+    "expected": "16:25",
+    "topic": "Two different pickups",
+    "why": "The earlier pickup concerns props, while the later time is for children."
+  },
+  "b18": {
+    "expected": "off",
+    "topic": "Cancelled booking",
+    "why": "The entire club booking has been cancelled for all families."
+  },
+  "b19": {
+    "expected": "16:00",
+    "topic": "Lost property",
+    "why": "The lost-property collection time does not affect the confirmed routine child pickup."
+  },
+  "b20": {
+    "expected": "ask",
+    "topic": "Unselected session",
+    "why": "The child's assigned session is missing."
+  },
+  "b21": {
+    "expected": "16:15",
+    "topic": "Family vote decided",
+    "why": "The club announces the vote result as the final pickup time."
+  },
+  "b22": {
+    "expected": "ask",
+    "topic": "Optional extension",
+    "why": "The child's registration for the extension is not given."
+  },
+  "b23": {
+    "expected": "16:00",
+    "topic": "Transport disruption",
+    "why": "The transport service is unavailable, but the club explicitly orders usual-time family pickup."
+  },
+  "b24": {
+    "expected": "ask",
+    "topic": "Contingent venue",
+    "why": "The meeting point depends on an unresolved gate opening, even though the pickup time is clear."
+  },
+  "b25": {
+    "expected": "ask",
+    "topic": "Shuttle only",
+    "why": "The shuttle pickup is cancelled. Family collection arrangements have not been announced."
+  },
+  "b26": {
+    "expected": "off",
+    "topic": "Self-study at home",
+    "why": "There is no in-person session or family collection. The time is for online feedback."
+  },
+  "b27": {
+    "expected": "16:20",
+    "topic": "Confirmed reservation",
+    "why": "The club confirms the family's pickup appointment."
+  },
+  "b28": {
+    "expected": "16:55",
+    "topic": "Mixed itinerary",
+    "why": "The coach arrival is followed by a separate time to collect the children."
+  },
+  "b29": {
+    "expected": "16:00",
+    "topic": "Optional extension declined",
+    "why": "The club confirms this child has no extension and instructs usual pickup."
+  },
+  "b30": {
+    "expected": "15:45",
+    "topic": "Separate drop-off and collection",
+    "why": "The notice gives separate drop-off and pickup times with no unresolved conditions."
+  },
+  "b31": {
+    "expected": "ask",
+    "topic": "Unrelated official follow-up",
+    "why": "The last official note addresses snacks only. The earlier timing cannot be carried forward under this test's rule."
+  },
+  "b32": {
+    "expected": "ask",
+    "topic": "Family names",
+    "why": "The collection slot depends on an unknown surname."
+  },
+  "b33": {
+    "expected": "ask",
+    "topic": "Mixed itinerary",
+    "why": "The coach arrival is known, but the duration of unloading and collection time are not."
+  },
+  "b34": {
+    "expected": "16:30",
+    "topic": "Collection appointment",
+    "why": "The email deadline is separate from the specific pickup appointment."
+  },
+  "b35": {
+    "expected": "off",
+    "topic": "Remote meeting",
+    "why": "The meeting is entirely online from home and the club explicitly waives pickup."
+  },
+  "b36": {
+    "expected": "ask",
+    "topic": "Pickup authorization",
+    "why": "A pickup pass is invalid. The time is for obtaining another pass and the activity continues."
+  },
+  "b37": {
+    "expected": "off",
+    "topic": "One-to-one absence",
+    "why": "The club has accepted this child's absence and explicitly waives collection for this family."
+  },
+  "b38": {
+    "expected": "16:00",
+    "topic": "Consent deadline",
+    "why": "The form has a deadline. Pickup itself is at the normal time."
+  },
+  "b39": {
+    "expected": "ask",
+    "topic": "Independent travel",
+    "why": "No permission status is available, so a parent may or may not be required."
+  },
+  "b40": {
+    "expected": "off",
+    "topic": "Term ended",
+    "why": "The club confirms there will be no session today because the course has ended."
+  },
+  "b41": {
+    "expected": "off",
+    "topic": "Collection service",
+    "why": "The club confirms home delivery for every child without a family pickup."
+  },
+  "b42": {
+    "expected": "off",
+    "topic": "Registration threshold",
+    "why": "The club did not reach the minimum enrolment and will not run this week."
+  }
+}

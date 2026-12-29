@@ -124,3 +124,35 @@ class Scope(unittest.TestCase):
             "Collect between 4:00 and 4:30 p. m.",
         ):
             self.assertEqual(read(t, "ask", "ask"), ("ask", "outside"))
+
+    def test_additional_sources_are_not_pickups(self):
+        for t in (
+            "A lost water bottle can be collected at 16:35.",
+            "遗失物品请家长于16:35来认领。接娃时间不变。",
+            "Students with a permit can walk. All others collect at 16:35.",
+            "第一场16:35接，第二场16:58接。请看分场表。",
+            "今天16:35领取队服，结束时间未定。",
+        ):
+            self.assertEqual(read(t, "16:35")[0], "ask", t)
+        for t in (
+            "Please send us the form by 16:10. Please pick up your child at 17:00.",
+            "Pack a snack for today. Pickup is at 17:00.",
+            "来取道具的家长15:00到场。今天17:00来接孩子。",
+        ):
+            self.assertEqual(read(t, "17:00")[0], "17:00", t)
+
+    def test_non_driving_arrangements(self):
+        for t in (
+            "Our club will not meet today.",
+            "No adult pickup today.",
+            "今天没有课。",
+            "今天家长不必来接孩子。",
+        ):
+            self.assertEqual(read(t, "ask", "off")[0], "off", t)
+        for t in (
+            "The shuttle has been cancelled.",
+            "The parent meeting is cancelled.",
+            "Club cancelled?",
+            "今天的校车取消，等新通知。",
+        ):
+            self.assertEqual(read(t, "off", "off")[0], "ask", t)

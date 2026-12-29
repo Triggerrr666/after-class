@@ -1,0 +1,16 @@
+{
+  "round": "B",
+  "cases": 42,
+  "author": "Independent AI test author (Codex, blind-spark). Created in isolation without viewing the implementation, previous fixtures, results or other authors’ tests.",
+  "createdUtc": "2026-12-29T12:18:41Z",
+  "criteria": [
+    "Use only the final club notice for this activity. Ignore earlier notices and all group chat.",
+    "Assume the same local week and the listed default place unless the notice specifies a change. Do not invent membership, permission, weather or outside facts.",
+    "Give HH:mm for one settled child pickup at the listed place. An explicit reference to the usual pickup time uses that activity’s usual value.",
+    "Give off when the activity itself is unambiguously cancelled or when this family clearly has no pickup to make for it.",
+    "Give ask for all other cases, including a different collection place, unresolved conditions, and times that only concern other people or objects.",
+    "Cancellation of a vehicle or a separate event alone does not imply off."
+  ],
+  "inputSha256": "68c80e2b8d941d2cb7614c05d2e275612b6aa687f0d3f5a5e42b9e1b7a5b0632",
+  "keySha256": "d5b220612b8bad2d0663f847cf6faa50aaf30d88ac004423fe8079c6c3466c37"
+}
