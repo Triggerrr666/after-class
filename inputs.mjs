@@ -12,6 +12,9 @@ const distinct = (a, cap) =>
   a.length <= cap &&
   a.every((s) => name(s) && !/[\u200b\u200e\u200f\u2060\ufeff]/u.test(s)) &&
   new Set(a.map(displayKey)).size === a.length;
+// Preserve the line breaks that separate notices, corrections and reminders.
+const noteBody = (text) =>
+  typeof text === 'string' && text.length <= 500 && name(text.replace(/[\r\n\t]/g, ' '), 500);
 const index = (n, len) => Number.isInteger(n) && n >= 0 && n < len;
 function check(ok, msg) {
   if (!ok) throw Error(msg);
@@ -68,7 +71,7 @@ export function validate(input) {
             Array.isArray(n) &&
             n.length === 2 &&
             ['club', 'group'].includes(n[0]) &&
-            name(n[1], 500),
+            noteBody(n[1]),
         ),
       'Invalid messages for ' + a.id,
     );

@@ -135,7 +135,7 @@ function currentWeek() {
   const week = structuredClone(source);
   week.activities.forEach((a, i) => {
     const field = $('note' + i);
-    const text = field.value.trim().replace(/[\r\t\n]+/g, ' ');
+    const text = field.value.trim();
     field.removeAttribute('aria-invalid');
     if (text.length > 500) {
       field.setAttribute('aria-invalid', 'true');

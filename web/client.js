@@ -84,6 +84,10 @@ const label = (r) =>
 const initials = (i) =>
   '<span class="person" style="' + tone(i) + '"><i></i>' + esc(adults[i]) + '</span>';
 const guide = {
+  urgent: [
+    'This may need a response now. Read the whole notice and contact the club directly before using this plan.',
+    '这条消息可能需要立即处理。请先读完通知，直接联系社团核实。',
+  ],
   focused: [
     'The highlighted time comes from the family pickup instruction. Check the other details in this note before confirming.',
     '标出的时刻出自家长接送安排。确认前，再核对一下这条通知的其他内容。',
@@ -191,6 +195,10 @@ const guide = {
 function followUp(r) {
   const day = mday(r.day) + ' (' + weekDay(r.day) + ')';
   const questions = {
+    urgent: [
+      'do you need someone there right now? Where should we meet?',
+      '现在就需要家长到场吗？请确认碰面地点。',
+    ],
     group: [
       'which group should we follow, and when and where should we collect?',
       '请问我们按哪一组的安排，几点、在哪里接？',

@@ -532,3 +532,53 @@ class Scope(unittest.TestCase):
                 " Please collect your child at 18:10 instead.",
             ):
                 self.assertEqual(read(clear + caution, time)[0], "ask", clear + caution)
+
+    def test_short_context_lines(self):
+        for note in (
+            "Soloists: pickup at 16:30.",
+            "Only soloists should be collected at 16:30.",
+            "Please collect your child at 16:30. The older kids stay.",
+            "Pickup at 16:30. Only if we get approval.",
+            "Pick up at 16:30. We cannot confirm the arrangements.",
+            "Please wait until our next message. Pickup 16:30.",
+            "Pickup at 16:30\nNever mind. Time uncertain.",
+            "Pickup is at 16:30. Your child is on a waiting list.",
+            "Pickup could be 16:30, replacing 17:00.",
+            "Please collect your child at 16:30. Soloists 17:30.",
+            "Please collect your child at 16:30. This could change.",
+            "Children will be released to their families at 16:30 if approved.",
+            "家长16:30来接。独唱的同学17:30。",
+            "今天16:30家长来接。还不一定。",
+            "今天16:30来接。只针对演出的孩子。",
+            "参加试训的孩子16:30来接。",
+            "今天16:30接。\n还在排队，有名额就不必来了。",
+            "请周五前交回执。家长16:30来接孩子。老师改时间了。",
+        ):
+            self.assertEqual(read(note, "16:30")[0], "ask", note)
+        for note in (
+            "Please return costume forms by Friday. Pick your child up at 16:30. Teachers meet at 15:00.",
+            "请周五前交回执。\n家长16:30来接孩子。\n老师15:00开会。",
+            "Hi all!\nPick your child up at 16:30.",
+            "Parents may come to watch at 15:30. Please pick up at 16:30.",
+            "All children can be picked up at 16:30.",
+            "Children will be released to their families at 16:30.",
+            "Doors open at 15:45. Meet your child at 16:30.",
+            "Parents can come in to watch at 15:30. Children will be released to their families at 16:30.",
+        ):
+            self.assertEqual(read(note, "16:30")[0], "16:30", note)
+            self.assertEqual(read(note, "15:30")[0], "ask", note)
+
+    def test_immediate_and_optional_rides(self):
+        for note in (
+            "Practice is cancelled. Come to the school now.",
+            "Practice cancelled. Collect your child right away.",
+            "训练取消，请尽快赶到学校。",
+            "训练取消，立即来接。",
+        ):
+            self.assertEqual(read(note, "off", "off"), ("ask", "urgent"), note)
+        for note in (
+            "Please collect at 16:30. You can also put your child on the bus.",
+            "16:30来接。今天也可坐校车。",
+            "Pick up at 16:30. It changed.",
+        ):
+            self.assertEqual(read(note, "16:30")[0], "ask", note)

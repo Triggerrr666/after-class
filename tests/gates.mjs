@@ -56,3 +56,21 @@ test('Block an empty file, a source-free date and an unfilled template, then acc
     rmSync(dir, { recursive: true, force: true });
   }
 });
+test('Keep message lines without allowing control characters in labels or direction overrides', () => {
+  const copy = structuredClone(week);
+  const a = copy.activities[0];
+  const message = 'Hi all!\nPickup at 16:30.\r\n老师\t15:00开会。';
+  a.notes = [['club', message]];
+  assert.equal(noteOf(validate(copy).activities[0]).text, message);
+  for (const bad of [
+    '\n\t ',
+    'x\u202e03:71',
+    'a\0b',
+    'a\x1eb',
+    'x\u2067y',
+    'x'.repeat(500) + '\n',
+  ]) {
+    a.notes[0][1] = bad;
+    assert.throws(() => validate(copy));
+  }
+});
