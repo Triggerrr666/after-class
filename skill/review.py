@@ -39,9 +39,12 @@ PICKUP_LATER = re.compile(
 )
 SPAN = r"[0-9]{1,2}[:：][0-9]{2}"
 WINDOW = re.compile(
-    rf"\bbetween\s+{SPAN}\s+and\s+{SPAN}|{SPAN}\s*(?:[-–—~～至]|to|through|到)\s*{SPAN}", re.I
+    rf"\bbetween\s+{SPAN}\s+and\s+{SPAN}|{SPAN}\s*(?:[-–—~～至]|to|through|到)\s*{SPAN}",
+    re.I,
 )
-PICKUP_WORD = re.compile(r"\b(?:pick[- ]?up|collect|collection)\b|接人|接走|来接|接孩子|接送", re.I)
+PICKUP_WORD = re.compile(
+    r"\b(?:pick[- ]?up|collect|collection)\b|接人|接走|来接|接孩子|接送", re.I
+)
 
 # These are evidence checks on the latest notice. They cannot supply a time.
 OTHER_OCCURRENCE = re.compile(
@@ -73,7 +76,9 @@ LIMIT = re.compile(
     r"|最早|最晚|不早于|不晚于|不迟于|不超过|截至|起可",
     re.I,
 )
-GATE = re.compile(r"\b(north|east|south|west|side|main)\s+gate\b|([北东南西侧正])大?门", re.I)
+GATE = re.compile(
+    r"\b(north|east|south|west|side|main)\s+gate\b|([北东南西侧正])大?门", re.I
+)
 GATE_NAMES = dict(zip("北东南西侧正", "north east south west side main".split()))
 PLACE_CONTRAST = re.compile(
     r"\b(?:not|instead of|rather than|no longer at)\s+(?:at\s+)?(?:the\s+)?"
@@ -97,7 +102,9 @@ def place_mismatch(text, place):
     )
 
 
-VEHICLE = re.compile(r"\b(?:bus|shuttle|van|transport|coach service)\b|班车|接驳车|校车|巴士", re.I)
+VEHICLE = re.compile(
+    r"\b(?:bus|shuttle|van|transport|coach service)\b|班车|接驳车|校车|巴士", re.I
+)
 SERVICE_OFF = re.compile(
     r"(?:^|[.!,:，。！：;；])\s*(?:(?:the )?(?:school )?(?:bus|shuttle|van|transport)"
     r"(?: service)? (?:is |was |has been )?cancel(?:led|ed)\b"
@@ -113,15 +120,114 @@ FAMILY_CLOCK = re.compile(
 )
 CANCEL = re.compile(
     r"\bcancel(?:led|ed)\b|\bno (?:pickup|pick-up|rehearsal|practice|session|class)\b"
-    r"|\b(?:meeting|practice|class|session) is off\b|取消|不用来接|停课|停运|停开",
+    r"|\b(?:meeting|practice|class|session) is off\b|取消|不用(?:来)?接|无需(?:家长)?(?:来)?接|停课|停运|停开",
     re.I,
 )
+
+
+# A visible clock or the word "cancelled" can belong to something else.
+# These checks veto a suggestion. None of them supplies a pickup time.
+LANDMARK = re.compile(
+    r"\b(?:library|cafeteria|canteen|reception(?: desk)?|parking (?:lot|area)|"
+    r"car park|pavilion|gym(?:nasium)?|office|foyer|lobby|auditorium|playground|"
+    r"stadium|sports (?:hall|centre|center)|theat(?:re|er)|front desk|"
+    r"(?:entrance|gate|room|door|exit|building)\s*[#-]?(?:[a-z]|\d{1,3}))\b"
+    r"|\b(?:at|by|outside|inside|from|in|near|to) (?:the )?(?:[a-z-]+ ){0,3}"
+    r"(?:hall|room|door|exit|gate|entrance|field|court|pool|building|campus)\b"
+    r"|图书馆|接待处|服务台|体育馆|游泳馆|大厅|门厅|大堂|礼堂|停车场|车库|"
+    r"食堂|餐厅|操场|球场|前台|办公室|教室|教学楼|校区|[一二三四五六七八九十\dA-Z]+号门",
+    re.I,
+)
+SUBSET = re.compile(
+    r"\b(?:groups?|teams?|grades?|cohorts?|squads?|juniors?|seniors?|beginners?|"
+    r"advanced|varsity|kindergarten|under[- ]?\d+|u[- ]?\d{1,2}|years? \d+|"
+    r"(?:class|section|lane|bus|route) (?:[a-z]|\d{1,2})|except|only for)\b"
+    r"|(?:[甲乙丙丁一二三四五六七八九十上下大小高中低初高红橙黄绿蓝紫黑白单双快慢新老\dA-Z]|"
+    r"基础|进阶|提高|竞赛|新手|初级|高级|周末|启蒙|实验|校)(?:年级|班|组|队|段)"
+    r"|分组|分批|年级|仅限|只限|除外|其余|其他同学|其他孩子|留校生|走读生",
+    re.I,
+)
+ALL_GROUPS = re.compile(
+    r"\b(?:all|both|every) (?:groups?|teams?|grades?|squads?|cohorts?)\b"
+    r"|(?:所有|全部|各|两|每)(?:个)?(?:组|班|队|年级)",
+    re.I,
+)
+CONDITION = re.compile(
+    r"\b(?:unless|weather permitting|permitting|depending on|depends on|conditional|"
+    r"provided(?: that)?|contingent|only (?:in|when|once|after|upon|with)|in case of|"
+    r"rain plan|in (?:wet|dry|fine|bad|good) weather|should it rain|otherwise|"
+    r"undecided|to be decided|assuming|tentative|on standby)\b"
+    r"|如果|若|假如|除非|视.{0,10}而定|取决于|才(?:会|能|可)|方可|允许的话|"
+    r"雨天|晴天|下雨则|天气允许|天气好就|否则|另发|后续通知|等消息|再定|未敲定",
+    re.I,
+)
+OTHER_TARGET = re.compile(
+    r"\b(?:parent(?:s['’]?)?[- ](?:teacher|meeting|night|conference|briefing|session|workshop)|"
+    r"staff meeting|photo (?:day|session)|award ceremony|fundraiser|ticket sales?|"
+    r"uniforms?|equipment|kits?|jerseys?|orders?|costumes?|forms?|permission slips?|"
+    r"certificates?|instruments?|school bags?|merchandise|lunch(?:es)?|snacks?|snack break|"
+    r"photos?|pictures?|supplies|books?|gear|deliveries|pre[- ]?orders?)\b"
+    r"|家长会|家长培训|家长讲座|家长说明会|家长座谈|教师会议|颁奖|合影|拍照|"
+    r"领取|领队服|取物|取件|校服|队服|球衣|器材|装备|道具|奖状|证书|餐点|点心|报名费|缴费|交费",
+    re.I,
+)
+CONTINUES = re.compile(
+    r"\b(?:still (?:have|has|on|meet|held|attend|go|running)|goes ahead|will go ahead|"
+    r"continues?|as planned|remains on|back on|will take place|will be held)\b"
+    r"|仍(?:然)?(?:要|有|需|上|在|正常|进行)|继续|照常|正常(?:举行|开展|进行|上课)|恢复",
+    re.I,
+)
+RETRACTED = re.compile(
+    r"\b(?:withdrawn|revoked|retracted|invalid|void|on hold|no longer valid|do not use|"
+    r"ignore (?:this|that) (?:time|notice)|disregard (?:this|that) time)\b"
+    r"|撤销|撤回|作废|无效|请勿按|不要按|忽略(?:该|这个)时间|等新通知",
+    re.I,
+)
+CANCELLABLE = re.compile(
+    r"\b(?:rehearsal|practice|class|lesson|session|training|activity|activities|club|camp|"
+    r"workshop|match|game|trip|outing|event|choir|concert|drama|swimming|performance|"
+    r"tournament|competition|band|meeting|no (?:family )?pick[- ]?up|stay home)\b"
+    r"|活动|社团|排练|彩排|训练|练习|课程?|比赛|演出|集训|兴趣班|合唱|球赛|课后班|"
+    r"不用(?:来)?接|无需(?:家长)?(?:来)?接|无需到校|不用到校|不用出门|社(?:今天)?取消",
+    re.I,
+)
+
+
+def scope_issue(text, slots, place):
+    """Ask who and what a clock applies to before offering even a manual time window."""
+    # Seeing just one group is not enough. The input has no membership field.
+    # Remove collective phrases before testing for restrictions.
+    group_text = ALL_GROUPS.sub("", text)
+    if SUBSET.search(group_text) and not (
+        VEHICLE.search(text) and not slots and not OTHER_TARGET.search(text)
+    ):
+        return "group"
+    if OTHER_TARGET.search(text):
+        return "subject"
+    if CONDITION.search(text):
+        return "condition"
+    if len(slots) <= 1 and RETRACTED.search(text):
+        return "withdrawn"
+    if place:
+        # Remove the saved label and its supported gate translations. Treat an
+        # additional landmark as a reason to ask, never silently replace the stop.
+        remaining = re.sub(re.escape(place.strip()), "", text, flags=re.I)
+        if GATE.search(place):
+            remaining = GATE.sub("", remaining)
+        if LANDMARK.search(remaining):
+            return "place"
+    return None
 
 
 def explicit_window(text, slots):
     # Only allow the human chooser for a single, ordered, same-day pickup window.
     # Ranges describing the duration of a class or a time change are ambiguous.
-    if not slots or len(slots) != 2 or slots[0] >= slots[1] or hm(slots[1]) - hm(slots[0]) > 180:
+    if (
+        not slots
+        or len(slots) != 2
+        or slots[0] >= slots[1]
+        or hm(slots[1]) - hm(slots[0]) > 180
+    ):
         return False
     if len(re.findall(CLOCK, text)) != 2 or not PICKUP_WORD.search(text):
         return False
@@ -144,7 +250,7 @@ def ruled_out(text, value):
 
 
 UNSUPPORTED = re.compile(
-    r"\b(?:\d{1,2}(?::\d{2})?\s*(?:a\.?m|p\.?m)\.?|earlier|later|minutes?|hour[s]?|different venue|new venue|moved to room)\b|提前\s*[零一二三四五六七八九十两半\d]|延后\s*[零一二三四五六七八九十两半\d]|换场|改地点|改地址|分钟|半小时|点半|一刻钟",
+    r"\b(?:\d{1,2}(?::\d{2})?\s*(?:a\.?m|p\.?m)\.?|earlier|later|minutes?|hour[s]?|different venue|new venue|moved to room)\b|提前\s*[零一二三四五六七八九十两半\d]|延后\s*[零一二三四五六七八九十两半\d]|换场|改地点|改地址|分钟|半小时|点半|一刻钟|凌晨|早上|上午|中午|下午|傍晚|晚上|今晚|明早|明晚",
     re.I,
 )
 
@@ -166,7 +272,11 @@ def clocks(text):
 
 def decide(activity, record, place=""):
     idx = next(
-        (i for i in reversed(range(len(activity["notes"]))) if activity["notes"][i][0] == "club"),
+        (
+            i
+            for i in reversed(range(len(activity["notes"])))
+            if activity["notes"][i][0] == "club"
+        ),
         None,
     )
     if idx is None:
@@ -185,12 +295,18 @@ def decide(activity, record, place=""):
         return "ask", "approval"
     if UNCERTAIN.search(text) or PICKUP_LATER.search(text) or PROVISIONAL.search(text):
         return "ask", "pending"
-    if WINDOW.search(text) and not re.search(r"改|调整|moved|changed|rescheduled", text, re.I):
+    issue = scope_issue(text, slots, place)
+    if issue:
+        return "ask", issue
+    # A 12-hour window should never produce a 24-hour manual time selector.
+    if UNSUPPORTED.search(text):
+        return "ask", "outside"
+    if WINDOW.search(text) and not re.search(
+        r"改|调整|moved|changed|rescheduled", text, re.I
+    ):
         return "ask", "window" if explicit_window(text, slots) else "interval"
     if LIMIT.search(text):
         return "ask", "limit"
-    if UNSUPPORTED.search(text):
-        return "ask", "outside"
     if len(slots) == 1 and START_ONLY.search(text):
         return "ask", "start_only"
     votes = [r.get("choice") for r in record["passes"]]
@@ -212,7 +328,9 @@ def decide(activity, record, place=""):
             and not CANCEL.search(remainder)
             and not re.search(
                 r"\b(?:not|never|no|unless|except|ignore|disregard|invalid|wrong)\b"
-                r"|不|别|无需|禁止|勿|作废|忽略|有误", text, re.I
+                r"|不|别|无需|禁止|勿|作废|忽略|有误",
+                text,
+                re.I,
             )
             and len(re.findall(CLOCK, text)) == 1
             and FAMILY_CLOCK.search(text)
@@ -226,6 +344,8 @@ def decide(activity, record, place=""):
         and not negative
         and not re.search(r"\bno pick[- ]?up\s+(?:at\s+)?" + SPAN, text, re.I)
     ):
+        if CONTINUES.search(text) or not CANCELLABLE.search(text):
+            return "ask", "subject"
         if "off" in votes and all(v in ("off", "ask", None) for v in votes):
             return "off", "cancelled"
         return "ask", "unclear"
@@ -254,6 +374,25 @@ def decide(activity, record, place=""):
         return "ask", "unclear"
     if v not in slots and not (v == activity["usual"] and NORMAL.search(text)):
         return "ask", "unsupported"
+    if len(slots) > 1:
+        # With multiple clocks reject a bare list and a selected opening time.
+        if not re.search(
+            r"\b(?:instead|not|replac\w*|changed|revised|moved|rescheduled|typo|old|"
+            r"disregard|correct\w*|now|from|to|finish\w*|end\w*|starts?|sign in|begins?)\b"
+            r"|改|调整|作废|更正|旧|原|不是|不要|结束|开始|开场|散场|签到",
+            text,
+            re.I,
+        ):
+            return "ask", "multiple"
+        chosen = r"0?" + str(int(v[:2])) + r"[:：]" + v[3:]
+        if re.search(
+            rf"(?:\b(?:starts?|begins?|kick[- ]?off|sign[- ]?in|check[- ]?in|registration|opens?)"
+            rf"(?: (?:is|at|for)){{0,2}}|开场|签到|集合|开始|从|\bfrom)\s*{chosen}(?!\d)"
+            rf"|{chosen}\s*(?:开场|签到|集合|开始|只是开始|改为|改到|调整为|作废|是旧)",
+            text,
+            re.I,
+        ):
+            return "ask", "start_only"
     if ruled_out(text, v):
         return "ask", "rejected"
     return (v, "same" if v == activity["usual"] else "changed")
@@ -267,13 +406,14 @@ def neutral(s):
 def gaps(rows, minutes):
     result = []
     active = sorted(
-        (a for a in rows if a["time"]), key=lambda a: (a["day"], a["adult"], a["time"], a["id"])
+        (a for a in rows if a["time"]),
+        key=lambda a: (a["adult"], a["day"], a["time"], a["id"]),
     )
     for a, b in zip(active, active[1:]):
-        if (a["day"], a["adult"]) != (b["day"], b["adult"]):
+        if a["adult"] != b["adult"]:
             continue
         need = minutes[a["place"]][b["place"]]
-        have = hm(b["time"]) - hm(a["time"])
+        have = (b["day"] - a["day"]) * 1440 + hm(b["time"]) - hm(a["time"])
         if have < need:
             result.append(
                 {
@@ -291,7 +431,9 @@ def review(week, votes, ledger):
     monday = date.fromisoformat(week["weekOf"])
     rows = []
     if [v["id"] for v in votes] != [a["id"] for a in week["activities"]]:
-        raise ValueError("Each activity needs exactly one corresponding record, in order")
+        raise ValueError(
+            "Each activity needs exactly one corresponding record, in order"
+        )
     for a, v in zip(week["activities"], votes):
         decision, reason = decide(a, v, week["places"][a["place"]])
         rows.append(

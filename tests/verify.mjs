@@ -156,7 +156,7 @@ for (const [name, source, correct] of [
   ['original', 'tests/archive/review-bc61905.py', 20],
   ['updated', 'tests/archive/review-b3ecb6a.py', 24],
   ['followup', 'tests/archive/review-b3ecb6a.py', 31],
-  ['check', 'skill/review.py', 35],
+  ['check', 'tests/archive/review-8423e45.py', 35],
 ]) {
   const path = 'data/notice/' + name + '/';
   const keyPath = name === 'original' ? 'data/notice/updated/' : path;

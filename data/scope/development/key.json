@@ -1,0 +1,98 @@
+{
+  "t01a": {
+    "topic": "分组接人",
+    "expected": "17:10"
+  },
+  "t01b": {
+    "topic": "分组接人",
+    "expected": "ask"
+  },
+  "t02a": {
+    "topic": "Group-specific pickup",
+    "expected": "17:25"
+  },
+  "t02b": {
+    "topic": "Group-specific pickup",
+    "expected": "ask"
+  },
+  "t03a": {
+    "topic": "地点不符",
+    "expected": "17:15"
+  },
+  "t03b": {
+    "topic": "地点不符",
+    "expected": "ask"
+  },
+  "t04a": {
+    "topic": "Different location",
+    "expected": "16:50"
+  },
+  "t04b": {
+    "topic": "Different location",
+    "expected": "ask"
+  },
+  "t05a": {
+    "topic": "通知作废",
+    "expected": "16:35"
+  },
+  "t05b": {
+    "topic": "通知作废",
+    "expected": "ask"
+  },
+  "t06a": {
+    "topic": "Withdrawn notice",
+    "expected": "17:30"
+  },
+  "t06b": {
+    "topic": "Withdrawn notice",
+    "expected": "ask"
+  },
+  "t07a": {
+    "topic": "无关时刻",
+    "expected": "16:20"
+  },
+  "t07b": {
+    "topic": "无关时刻",
+    "expected": "ask"
+  },
+  "t08a": {
+    "topic": "Equipment vs child",
+    "expected": "16:25"
+  },
+  "t08b": {
+    "topic": "Equipment vs child",
+    "expected": "ask"
+  },
+  "t09a": {
+    "topic": "取消的对象",
+    "expected": "off"
+  },
+  "t09b": {
+    "topic": "取消的对象",
+    "expected": "ask"
+  },
+  "t10a": {
+    "topic": "Cancelled event scope",
+    "expected": "off"
+  },
+  "t10b": {
+    "topic": "Cancelled event scope",
+    "expected": "ask"
+  },
+  "t11a": {
+    "topic": "附加条件",
+    "expected": "17:05"
+  },
+  "t11b": {
+    "topic": "附加条件",
+    "expected": "ask"
+  },
+  "t12a": {
+    "topic": "Unresolved condition",
+    "expected": "17:35"
+  },
+  "t12b": {
+    "topic": "Unresolved condition",
+    "expected": "ask"
+  }
+}

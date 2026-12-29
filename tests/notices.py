@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/notice"
 OLD = ROOT / "tests/archive/review-bc61905.py"
 FIRST = ROOT / "tests/archive/review-b3ecb6a.py"
-FINAL = ROOT / "skill/review.py"
+FINAL = ROOT / "tests/archive/review-8423e45.py"
 PAGE = ROOT / "docs/notices/index.html"
 SETTINGS = {
     "model": "Spark-X2.6-1.7B-Q4_K_M",

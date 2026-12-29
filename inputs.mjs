@@ -4,12 +4,14 @@ const name = (v, n = 48) =>
   v.trim().length > 0 &&
   v.length <= n &&
   !/[\p{Cc}\u202a-\u202e\u2066-\u2069]/u.test(v);
+// The browser collapses whitespace in a caregiver or place label.
+const displayKey = (s) => s.normalize('NFC').trim().replace(/\s+/gu, ' ');
 const distinct = (a, cap) =>
   Array.isArray(a) &&
   a.length > 0 &&
   a.length <= cap &&
-  new Set(a).size === a.length &&
-  a.every((s) => name(s));
+  a.every((s) => name(s) && !/[\u200b\u200e\u200f\u2060\ufeff]/u.test(s)) &&
+  new Set(a.map(displayKey)).size === a.length;
 const index = (n, len) => Number.isInteger(n) && n >= 0 && n < len;
 function check(ok, msg) {
   if (!ok) throw Error(msg);
@@ -23,7 +25,10 @@ export function validate(input) {
       monday.toISOString().startsWith(weekOf),
     'Use the Monday date in YYYY-MM-DD form',
   );
-  check(distinct(adults, 6) && distinct(places, 24), 'Use unique caregiver and place labels');
+  check(
+    distinct(adults, 6) && distinct(places, 24),
+    'Use distinct caregiver and place labels, including after trimming spaces',
+  );
   check(
     Array.isArray(minutes) &&
       minutes.length === places.length &&
@@ -60,7 +65,10 @@ export function validate(input) {
         a.notes.length <= 16 &&
         a.notes.every(
           (n) =>
-            Array.isArray(n) && n.length === 2 && ['club', 'group'].includes(n[0]) && name(n[1], 500),
+            Array.isArray(n) &&
+            n.length === 2 &&
+            ['club', 'group'].includes(n[0]) &&
+            name(n[1], 500),
         ),
       'Invalid messages for ' + a.id,
     );
@@ -86,7 +94,8 @@ export function prompts(a, note) {
       user: '平时接送时间 ' + a.usual + '。今天的通知：' + text + '\n家长应几点接？',
     },
     {
-      system: '提取家长来接的最终时间（24小时制），仅输出时间 HH:mm。取消则输出 off，未定则输出 ask。',
+      system:
+        '提取家长来接的最终时间（24小时制），仅输出时间 HH:mm。取消则输出 off，未定则输出 ask。',
       user: '社团通知：' + text + '\n请提取时间。',
     },
   ];
