@@ -29,7 +29,9 @@ Each published review is an interactive **saved result**. Download [the five-clu
 | Reconciliation | Compare the model result with the source, flag uncertainty and unsupported changes, and check travel buffers between consecutive stops for the same person. Run Harness file and date checks plus an application-specific field check. | [Unreviewed CSV](data/week/review.csv) · [schedule](data/week/week.json) |
 | Human review | Check the file digests before building the page. Recompute conflicts on reassignment and clear affected approvals. Only a deliberate download creates a calendar snapshot. | [Page builder](build.mjs) · [browser logic](web/client.js) · [independent readback](docs/walkthrough/09-calendar.png) |
 
-The planner assumes a single local week, a fixed place per activity and messages supplied in chronological order. It cannot verify senders, reach a caregiver, guarantee travel times or decide who is available. A reviewed plan is a snapshot. Reimporting after changes may create duplicates. Use a separate test calendar. Keep real input files and generated pages private. The offline HTML contains the messages you provided.
+**If the club calls back after export**, discard that entry, enter the correction and confirm the revised plan. Before the next download, the page compares the selected pickups with the last export request in this tab. It shows the old and new times and drivers. A missing trip may still need attention. The page cannot tell if a file was saved or imported. Check older files and calendar events separately. Importing the same week twice can create duplicates. Use a separate test calendar.
+
+The planner assumes a single local week, a fixed place per activity and messages supplied in chronological order. It cannot verify senders, reach a caregiver, guarantee travel times or decide who is available. Resetting the week, reloading or closing the page clears edits and comparisons. Keep real input files and generated pages private. The offline HTML contains the messages you provided.
 
 ## What failed
 

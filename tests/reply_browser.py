@@ -61,6 +61,7 @@ def exercise(page, language, mobile, folder):
             return
         with page.expect_download() as download:
             press("#export")
+        assert not loc("#changes li").count()
         path = folder / "checked.ics"
         download.value.save_as(path)
         raw = path.read_bytes()
@@ -154,6 +155,12 @@ def exercise(page, language, mobile, folder):
     page.emulate_media(media="screen")
     press("#removeReply")
     assert loc("#draft").is_visible() and loc("#questions li").count() == 2
+    gone = loc('#changes li[data-change="removed"]')
+    assert gone.count() == 1
+    assert "16:55 · Alex" in gone.inner_text()
+    assert "Theatre" in gone.inner_text() and "North Gate" in gone.inner_text()
+    assert "parent meeting" not in loc("#changes").inner_text()
+    layout()
     assert evidence() == before
     calendar(swim, choir)
 
@@ -182,6 +189,7 @@ def exercise(page, language, mobile, folder):
     assert evidence() == old
     calendar(choir)
     press("#confirm")
+    assert "Art studio" in loc('#changes li[data-change="added"]').inner_text()
     calendar(choir, drawing)
     press("#removeReply")
     press("#hold")
@@ -193,6 +201,7 @@ def exercise(page, language, mobile, folder):
     layout()
     page.reload()
     assert loc("#questions li").count() == 3 and not loc(".slot.approved").count()
+    assert not loc("#changes li").count()
     select("choir")
     assert loc("#draft").count() and not loc("#removeReply").count()
     calendar()
@@ -270,9 +279,73 @@ def exercise(page, language, mobile, folder):
     page.once("dialog", lambda dialog: dialog.accept())
     press("#reset")
     calendar()
+    assert not loc("#changes li").count()
     assert loc("#draft").count() and not loc("#removeReply").count()
     assert loc("#payload").text_content() == original
     layout()
+
+
+def keyboard_recheck(page):
+    """A shorter button is replaced with the (longer) club-reply form."""
+    loc = page.locator
+    for width, height, language in ((1280, 720, "zh"), (1366, 820, "en")):
+        page.goto("about:blank")
+        page.set_viewport_size({"width": width, "height": height})
+        page.goto(f"{PAGE}#{language}/stage/reply")
+        loc("#replyAt").fill("16:55")
+        loc("#replyChecked").check()
+        for action in ("recordReply", "reassign", "confirm", "next", "confirm"):
+            loc("#" + action).press("Enter")
+        assert loc("#detailName").inner_text() == "Theatre"
+        assert loc("#printout tbody tr").count() == 2
+        assert not loc("#changes li").count()
+        with page.expect_download() as original:
+            loc("#export").click()
+        original_bytes = original.value.path().read_bytes()
+        loc("#removeReply").focus()
+        page.keyboard.press("Enter")
+        assert loc("#printout tbody tr").count() == 1
+        summary = loc("#reply summary")
+        assert summary.evaluate("el => el === document.activeElement")
+        area = summary.bounding_box()
+        assert 0 <= area["y"] <= height - area["height"], (language, area, height)
+        page.keyboard.press("Enter")
+        assert loc("#reply").evaluate("el => el.open")
+        assert loc("#replyAt").input_value() == ""
+        assert not loc("#replyChecked").is_checked()
+        # A revised trip is initially absent, then replaces the old selection.
+        assert "16:55" in loc('#changes li[data-change="removed"]').inner_text()
+        loc("#replyAt").fill("16:35")
+        loc("#replyChecked").check()
+        loc("#recordReply").press("Enter")
+        loc("#adult").select_option("1")
+        assert loc('#changes li[data-change="removed"]').count() == 1
+        loc("#confirm").press("Enter")
+        diff = loc('#changes li[data-change="changed"]')
+        for _ in range(2):
+            assert (
+                "16:55 · Alex" in diff.inner_text()
+                and "16:35 · Jo" in diff.inner_text()
+            )
+            assert loc("#changes li").count() == 1
+            loc("#lang").click()
+        page.emulate_media(media="print")
+        assert loc("#changes").is_hidden()
+        assert "16:55" not in loc("#printout").inner_text()
+        page.emulate_media(media="screen")
+        with page.expect_download() as revised:
+            loc("#export").click()
+        assert not loc("#changes li").count()
+        assert original.value.path().read_bytes() == original_bytes
+        for raw, clock, adult in [
+            (original_bytes, "16:55", "Alex"),
+            (revised.value.path().read_bytes(), "16:35", "Jo"),
+        ]:
+            events = Calendar.from_ical(raw).walk("VEVENT")
+            assert len(events) == 2
+            assert str(events[0]["SUMMARY"]).endswith("Theatre · " + adult)
+            assert events[0].decoded("DTSTART").strftime("%H:%M") == clock
+            assert "parent meeting" not in raw.decode()
 
 
 def main():
@@ -309,6 +382,8 @@ def main():
                     try:
                         with TemporaryDirectory() as folder:
                             exercise(page, lang, mobile, Path(folder))
+                            if not mobile:
+                                keyboard_recheck(page)
                             print(
                                 engine, width, lang, "reply handoff passed", flush=True
                             )

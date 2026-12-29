@@ -20,10 +20,14 @@ const tone = (i) => '--tint:' + people[i] + ';--wash:' + paper[i];
 const [preferredLanguage, initialId, initialView] = location.hash.slice(1).split('/');
 let zh = preferredLanguage === 'zh' || (!preferredLanguage && navigator.language.startsWith('zh'));
 let rows, active;
+// One comparison point, kept in memory only. A browser can request a
+// download but cannot tell us whether a family saved or imported it.
+let previousRequest = null;
 const sampleLink = $('studyLink');
 const replySample = sampleLink?.dataset.replySample === 'yes';
 const T = (en, cn) => (zh ? cn : en);
 function reset() {
+  previousRequest = null;
   rows = plan.rows.map((r) => {
     const row = { ...r, approved: false, held: false, reply: false, replyFromHold: false };
     if (
@@ -183,6 +187,64 @@ function followUp(r) {
     '请问几点、在哪里接？',
   ];
   return T('For ' + day + ', ' + q[0], '您好，关于' + day + '的活动，' + q[1]);
+}
+function selectedChanges() {
+  if (!previousRequest) return '';
+  const line = (r) =>
+    r.time + ' · ' + adults[r.adult] + (r.reply ? T(' (your entry)', '（手动录入）') : '');
+  const changes = [];
+  let removed = false;
+  for (const row of byDay(rows)) {
+    const prior = previousRequest.get(row.id);
+    const picked = row.approved && row.time;
+    if (!prior && !picked) continue;
+    if (
+      prior &&
+      picked &&
+      prior.time === row.time &&
+      prior.adult === row.adult &&
+      prior.reply === row.reply
+    )
+      continue;
+    const unselected = T('Not selected', '未选中');
+    const before = prior ? line(prior) : unselected;
+    const after = picked ? line(row) : unselected;
+    if (!picked) removed = true;
+    const changed = prior ? (picked ? 'changed' : 'removed') : 'added';
+    changes.push(
+      '<li data-change="' +
+        changed +
+        '"><strong>' +
+        esc(mday(row.day) + ' · ' + row.name + ' · ' + places[row.place]) +
+        '</strong><span><small>' +
+        T('Before', '上次') +
+        '</small>' +
+        esc(before) +
+        '</span><span><small>' +
+        T('Now', '本次') +
+        '</small>' +
+        esc(after) +
+        '</span></li>',
+    );
+  }
+  if (!changes.length) return '';
+  return (
+    '<details' +
+    (changes.length <= 3 ? ' open' : '') +
+    '><summary>' +
+    T('Changes since the last export request', '与上次点导出时相比') +
+    ' · ' +
+    changes.length +
+    T('', ' 项变动') +
+    '</summary><ul>' +
+    changes.join('') +
+    '</ul><p>' +
+    T('Check older files and imported events separately.', '请单独核对旧文件和已导入的日程。') +
+    (removed
+      ? T(' An unselected trip may still need a driver.', '未选中的行程也可能仍需接送。')
+      : '') +
+    '</p></details>'
+  );
 }
 function render() {
   document.documentElement.lang = zh ? 'zh-CN' : 'en';
@@ -352,7 +414,9 @@ function render() {
       '</h3><p class="meta">' +
       summary +
       (explanation ? '</p><p class="blocked-note" role="alert">' + esc(explanation) : '') +
-      '</p></div><div class="buttons"><button id="next" class="secondary" ' +
+      '</p><div id="changes">' +
+      selectedChanges() +
+      '</div></div><div class="buttons"><button id="next" class="secondary" ' +
       (!waiting ? 'disabled' : '') +
       '>' +
       T('Next to review', '下一条') +
@@ -363,8 +427,8 @@ function render() {
       '</button></div>',
   );
   $('privacy').textContent = T(
-    'Local times. Use a new calendar for this snapshot. Edits last until you close or reload this page.',
-    '采用本地时间。请将快照导入新日历，刷新或关闭页面后本次选择将丢失。',
+    'Local times. Use a new calendar. Older files and imported events stay unchanged. Reloading clears edits and comparisons.',
+    '采用本地时间。请导入新日历，旧文件和已导入的日程不会自动更新。刷新会清空改动和对比记录。',
   );
   paint(
     'printout',
@@ -976,6 +1040,10 @@ function calendar() {
   a.href = url;
   a.download = 'pickups-' + weekOf + '.ics';
   a.click();
+  previousRequest = new Map(
+    ready.map(({ id, time, adult, reply }) => [id, { time, adult, reply }]),
+  );
+  paint('changes', '');
   setTimeout(() => URL.revokeObjectURL(url), 5000);
   say(T('Calendar download requested', '已请求下载日历文件'));
 }
@@ -1125,7 +1193,9 @@ document.addEventListener('click', (e) => {
         active.approved = true;
         render();
       }
-      focus('#reply summary');
+      // Restoring the longer question can put the summary below the viewport.
+      // Let the browser bring the new keyboard target into view.
+      document.querySelector('#reply summary')?.focus();
       say(T('Back on the follow-up list.', '已恢复至联系清单。'));
       break;
     }

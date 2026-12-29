@@ -593,6 +593,48 @@ select {
   font-size: 17px;
   margin-bottom: 3px;
 }
+#handoff > div,
+#changes {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#changes details {
+  margin-top: 12px;
+  padding: 10px 13px;
+  border-left: 3px solid #c08424;
+  border-radius: 4px;
+  background: #fff6e1;
+  color: #694015;
+  font-size: 14px;
+}
+#changes summary {
+  color: inherit;
+  font-weight: 700;
+}
+#changes ul {
+  list-style: none;
+  padding: 0;
+}
+#changes li {
+  margin: 10px 0;
+}
+#changes li span {
+  display: grid;
+  grid-template-columns: 3.6em minmax(0, 1fr);
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+#changes li small {
+  font-size: 13px;
+  font-weight: 600;
+}
+#changes li span:last-child {
+  color: #26374c;
+  font-weight: 650;
+}
+#changes p {
+  font-size: 13px;
+}
 #handoff .buttons {
   gap: 9px;
   flex-wrap: wrap;
