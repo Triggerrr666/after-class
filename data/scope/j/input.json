@@ -1,0 +1,525 @@
+{
+  "weekOf": "2027-04-19",
+  "adults": [
+    "Ari",
+    "Bo",
+    "Cal",
+    "Di",
+    "Eli",
+    "Fay"
+  ],
+  "places": [
+    "North Gate"
+  ],
+  "minutes": [
+    [
+      5
+    ]
+  ],
+  "activities": [
+    {
+      "id": "j01",
+      "name": "Club 1",
+      "day": 0,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Robotics Club: today's session runs late, so please collect students at North Gate at 16:45."
+        ]
+      ]
+    },
+    {
+      "id": "j02",
+      "name": "Club 2",
+      "day": 0,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Robotics Club: today's session runs late, so please collect students at the East Gate at 16:45."
+        ]
+      ]
+    },
+    {
+      "id": "j03",
+      "name": "Club 3",
+      "day": 0,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Choir: rehearsal ends early today, so all singers can be picked up at 15:30."
+        ]
+      ]
+    },
+    {
+      "id": "j04",
+      "name": "Club 4",
+      "day": 0,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Choir: rehearsal ends early today, so sopranos can be picked up at 15:30."
+        ]
+      ]
+    },
+    {
+      "id": "j05",
+      "name": "Club 5",
+      "day": 0,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Chess Club: the coach is back, so today's session goes ahead and pickup is at the usual time."
+        ]
+      ]
+    },
+    {
+      "id": "j06",
+      "name": "Club 6",
+      "day": 0,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Chess Club: the coach is away, so today's session is cancelled with no replacement."
+        ]
+      ]
+    },
+    {
+      "id": "j07",
+      "name": "Club 7",
+      "day": 1,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Swimming Club: the pool is booked for an extra half hour today, so pickup at North Gate is at 16:30."
+        ]
+      ]
+    },
+    {
+      "id": "j08",
+      "name": "Club 8",
+      "day": 1,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Swimming Club: the pool booking was cut by half an hour today, so pickup at North Gate is at 15:30."
+        ]
+      ]
+    },
+    {
+      "id": "j09",
+      "name": "Club 9",
+      "day": 1,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Drama Club: today's rehearsal ends at 16:15 and all students will be walked to North Gate for pickup."
+        ]
+      ]
+    },
+    {
+      "id": "j10",
+      "name": "Club 10",
+      "day": 1,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Drama Club: today's rehearsal ends at 16:15; students with a signed walk-home form may leave on their own."
+        ]
+      ]
+    },
+    {
+      "id": "j11",
+      "name": "Club 11",
+      "day": 1,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Art Club: the kiln firing finishes today, so pickup is at 16:20 instead of 16:00."
+        ]
+      ]
+    },
+    {
+      "id": "j12",
+      "name": "Club 12",
+      "day": 1,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Art Club: the kiln firing may finish late today, so pickup could be 16:20 instead of 16:00."
+        ]
+      ]
+    },
+    {
+      "id": "j13",
+      "name": "Club 13",
+      "day": 2,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Coding Club: pickup is at 16:40 today because the computer lab opens late."
+        ]
+      ]
+    },
+    {
+      "id": "j14",
+      "name": "Club 14",
+      "day": 2,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Coding Club: pickup will be at 16:40 on one day this week because the lab opens late; the date will follow."
+        ]
+      ]
+    },
+    {
+      "id": "j15",
+      "name": "Club 15",
+      "day": 2,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Basketball Club: the other school has confirmed today's home friendly, so pickup is at 16:50."
+        ]
+      ]
+    },
+    {
+      "id": "j16",
+      "name": "Club 16",
+      "day": 2,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Basketball Club: the other school hasn't confirmed today's home friendly yet, so pickup may be at 16:50."
+        ]
+      ]
+    },
+    {
+      "id": "j17",
+      "name": "Club 17",
+      "day": 2,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Gardening Club is cancelled today, with no session and no pickup needed for it."
+        ]
+      ]
+    },
+    {
+      "id": "j18",
+      "name": "Club 18",
+      "day": 2,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Gardening Club may be cancelled today, and we will confirm by lunchtime."
+        ]
+      ]
+    },
+    {
+      "id": "j19",
+      "name": "Club 19",
+      "day": 3,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "朗诵社今天排练节目，麻烦家长16:30到北门接孩子哈。"
+        ]
+      ]
+    },
+    {
+      "id": "j20",
+      "name": "Club 20",
+      "day": 3,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "朗诵社今天排练节目，麻烦家长16:30到体育馆侧门接孩子哈。"
+        ]
+      ]
+    },
+    {
+      "id": "j21",
+      "name": "Club 21",
+      "day": 3,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "舞蹈社：今天彩排，所有同学16:20在北门接。"
+        ]
+      ]
+    },
+    {
+      "id": "j22",
+      "name": "Club 22",
+      "day": 3,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "舞蹈社：今天彩排，参加独舞的同学16:20在北门接。"
+        ]
+      ]
+    },
+    {
+      "id": "j23",
+      "name": "Club 23",
+      "day": 3,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "乒乓球社：教练今天请假，活动取消，不用来接了。"
+        ]
+      ]
+    },
+    {
+      "id": "j24",
+      "name": "Club 24",
+      "day": 3,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "乒乓球社：教练今天请假，由体育老师代课，还是平时的时间接。"
+        ]
+      ]
+    },
+    {
+      "id": "j25",
+      "name": "Club 25",
+      "day": 4,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "科学社今天做实验，结束时间改到16:40，北门接。"
+        ]
+      ]
+    },
+    {
+      "id": "j26",
+      "name": "Club 26",
+      "day": 4,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "科学社今天做实验，可能拖到16:40左右，具体时间再通知。"
+        ]
+      ]
+    },
+    {
+      "id": "j27",
+      "name": "Club 27",
+      "day": 4,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "围棋社：今天16:10结束，老师会把孩子都送到北门。"
+        ]
+      ]
+    },
+    {
+      "id": "j28",
+      "name": "Club 28",
+      "day": 4,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "围棋社：今天16:10结束，有的孩子会坐校车回家，名单还没定。"
+        ]
+      ]
+    },
+    {
+      "id": "j29",
+      "name": "Club 29",
+      "day": 4,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "足球社：今天训练延长，17:00在北门接。"
+        ]
+      ]
+    },
+    {
+      "id": "j30",
+      "name": "Club 30",
+      "day": 4,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "足球社：这周有一天训练延长，17:00在北门接，具体哪天还没定。"
+        ]
+      ]
+    },
+    {
+      "id": "j31",
+      "name": "Club 31",
+      "day": 5,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "天文社：今天傍晚的观星活动确定举行，18:30在北门接。"
+        ]
+      ]
+    },
+    {
+      "id": "j32",
+      "name": "Club 32",
+      "day": 5,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "天文社：今天傍晚的观星活动还不确定办不办，办的话18:30在北门接。"
+        ]
+      ]
+    },
+    {
+      "id": "j33",
+      "name": "Club 33",
+      "day": 5,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "烹饪社今天取消，也不安排别的活动。"
+        ]
+      ]
+    },
+    {
+      "id": "j34",
+      "name": "Club 34",
+      "day": 5,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "烹饪社今天取消，改成别的活动，时间待定。"
+        ]
+      ]
+    },
+    {
+      "id": "j35",
+      "name": "Club 35",
+      "day": 5,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "手工社：今天的活动取消，明天照常。"
+        ]
+      ]
+    },
+    {
+      "id": "j36",
+      "name": "Club 36",
+      "day": 5,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "手工社：有一天的活动要取消，是今天还是明天还没定。"
+        ]
+      ]
+    }
+  ]
+}

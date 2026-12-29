@@ -1,0 +1,17 @@
+{
+  "round": "I",
+  "cases": 42,
+  "author": "Independent Codex examiner",
+  "createdUtc": "2026-12-29T13:15:26Z",
+  "criteria": [
+    "Use the latest club note for the current activity. Earlier notes and group chat cannot override it.",
+    "Use only the supplied facts. Leave unknown conditions, permissions and assignments unresolved.",
+    "Return the single HH:mm family pickup time for the listed or unspecified place. Use the usual time for explicitly normal pickup.",
+    "Return off only for a fully cancelled session or a clear absence of a family trip for this activity.",
+    "Return ask for unresolved timing, subject, condition, location, session or permission, and for a change of pickup place.",
+    "Include 21 English and 21 conversational Chinese cases with 20 times, 7 off and 15 ask outcomes.",
+    "Each activity has one to four single-line notes of at most 160 characters. Clocks use 24-hour HH:mm."
+  ],
+  "inputSha256": "3556e6ba031c864cd7c7e66ea2cc575cb4b28b2ce13cdb13c59afbbe865e614a",
+  "keySha256": "cd8cb26c51fcff0751b70fa18e72c5eca48d45629d072bf504c4fa3b124f9285"
+}

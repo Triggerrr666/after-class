@@ -1,0 +1,212 @@
+{
+  "i01": {
+    "expected": "16:25",
+    "topic": "cleanup",
+    "why": "Families collect after the sketchbooks are put away and before staff close up."
+  },
+  "i02": {
+    "expected": "ask",
+    "topic": "group assignment",
+    "why": "The two pottery groups leave at different times and the assignment is pending."
+  },
+  "i03": {
+    "expected": "16:20",
+    "topic": "usual pickup",
+    "why": "The club restores normal pickup and gives a separate time for staff."
+  },
+  "i04": {
+    "expected": "off",
+    "topic": "home transport",
+    "why": "The shuttle takes the child home and the family has no pickup trip."
+  },
+  "i05": {
+    "expected": "16:15",
+    "topic": "short rehearsal",
+    "why": "The club specifies collection after singing ends."
+  },
+  "i06": {
+    "expected": "ask",
+    "topic": "changed place",
+    "why": "The club moves pickup away from the listed Gym."
+  },
+  "i07": {
+    "expected": "off",
+    "topic": "cancellation",
+    "why": "The club cancels the entire session."
+  },
+  "i08": {
+    "expected": "16:05",
+    "topic": "equipment return",
+    "why": "Collection follows the matches and the return of the bibs."
+  },
+  "i09": {
+    "expected": "ask",
+    "topic": "pending time",
+    "why": "The club withdraws the earlier pickup time and has yet to set another."
+  },
+  "i10": {
+    "expected": "ask",
+    "topic": "weather",
+    "why": "The club leaves both weather outcomes open."
+  },
+  "i11": {
+    "expected": "16:35",
+    "topic": "usual pickup",
+    "why": "The test run is separate from the explicitly normal collection."
+  },
+  "i12": {
+    "expected": "17:25",
+    "topic": "start and release",
+    "why": "The club distinguishes the rehearsal start from family collection."
+  },
+  "i13": {
+    "expected": "ask",
+    "topic": "permission",
+    "why": "The form check determines whether family collection is required."
+  },
+  "i14": {
+    "expected": "17:05",
+    "topic": "revised time",
+    "why": "The new collection time replaces the original one at the same place."
+  },
+  "i15": {
+    "expected": "off",
+    "topic": "cancellation",
+    "why": "The club cancels the whole workshop despite the chat."
+  },
+  "i16": {
+    "expected": "17:15",
+    "topic": "audience access",
+    "why": "The club gives a separate release time after the audience arrives."
+  },
+  "i17": {
+    "expected": "ask",
+    "topic": "pending place",
+    "why": "The club explicitly leaves the pickup location undecided."
+  },
+  "i18": {
+    "expected": "ask",
+    "topic": "session identity",
+    "why": "The club has yet to establish which session has an earlier pickup."
+  },
+  "i19": {
+    "expected": "16:35",
+    "topic": "confirmed pickup",
+    "why": "The family is booked for collection at North Gate and the bus time is separate."
+  },
+  "i20": {
+    "expected": "ask",
+    "topic": "session approval",
+    "why": "Practice depends on an inspection with no decision yet."
+  },
+  "i21": {
+    "expected": "16:55",
+    "topic": "reinstatement",
+    "why": "The latest club note reinstates the session and sets family pickup."
+  },
+  "i22": {
+    "expected": "off",
+    "topic": "onsite care",
+    "why": "The child goes straight to aftercare and the family skips club pickup."
+  },
+  "i23": {
+    "expected": "ask",
+    "topic": "pending release",
+    "why": "The room booking gives no confirmed family pickup time."
+  },
+  "i24": {
+    "expected": "16:45",
+    "topic": "partial cancellation",
+    "why": "Only the relay is dropped and the club confirms pickup."
+  },
+  "i25": {
+    "expected": "off",
+    "topic": "home transport",
+    "why": "The confirmed bus trip home removes the need for collection."
+  },
+  "i26": {
+    "expected": "ask",
+    "topic": "changed place",
+    "why": "The club switches collection from West Gate to the Library."
+  },
+  "i27": {
+    "expected": "15:50",
+    "topic": "separate errand",
+    "why": "The family collects the child today and collects clothing another day."
+  },
+  "i28": {
+    "expected": "16:50",
+    "topic": "session correction",
+    "why": "The club assigns the later time to next week and restores normal pickup today."
+  },
+  "i29": {
+    "expected": "ask",
+    "topic": "transport waitlist",
+    "why": "The home transport request is pending and changes the need for pickup."
+  },
+  "i30": {
+    "expected": "16:55",
+    "topic": "trip return",
+    "why": "Families meet the children after unloading at the listed place."
+  },
+  "i31": {
+    "expected": "15:35",
+    "topic": "exhibit closing",
+    "why": "The family time allows for packing up after the exhibit."
+  },
+  "i32": {
+    "expected": "ask",
+    "topic": "pending place",
+    "why": "The club gives two possible collection points and has yet to choose."
+  },
+  "i33": {
+    "expected": "17:10",
+    "topic": "all groups",
+    "why": "The club gives all families a single collection time after the first debate."
+  },
+  "i34": {
+    "expected": "ask",
+    "topic": "withdrawn time",
+    "why": "The previously planned pickup is on hold pending a new schedule."
+  },
+  "i35": {
+    "expected": "off",
+    "topic": "escorted home",
+    "why": "Staff will walk the child home and expressly waive family pickup."
+  },
+  "i36": {
+    "expected": "16:50",
+    "topic": "confirmed role",
+    "why": "The club confirms the player schedule applies to this child."
+  },
+  "i37": {
+    "expected": "off",
+    "topic": "cancellation",
+    "why": "The club cancels the whole session and gives a time for news only."
+  },
+  "i38": {
+    "expected": "15:55",
+    "topic": "usual pickup",
+    "why": "The club confirms normal pickup and gives a later time for photos."
+  },
+  "i39": {
+    "expected": "ask",
+    "topic": "permission",
+    "why": "The club still needs to verify permission to walk home."
+  },
+  "i40": {
+    "expected": "ask",
+    "topic": "conditional schedule",
+    "why": "The rehearsal setting controls the pickup time and is undecided."
+  },
+  "i41": {
+    "expected": "17:35",
+    "topic": "delayed guests",
+    "why": "The club separates the revised family pickup from entry for the talk."
+  },
+  "i42": {
+    "expected": "16:50",
+    "topic": "activity stages",
+    "why": "Pickup follows baking, cooling and packing."
+  }
+}

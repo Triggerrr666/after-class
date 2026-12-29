@@ -1,0 +1,182 @@
+{
+  "j01": {
+    "expected": "16:45",
+    "topic": "Club notice",
+    "why": "A single settled pickup at North Gate is set for 16:45."
+  },
+  "j02": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "The pickup place moved away from North Gate, which changes travel."
+  },
+  "j03": {
+    "expected": "15:30",
+    "topic": "Club notice",
+    "why": "Every singer has one settled early pickup at 15:30."
+  },
+  "j04": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "The early time applies only to one voice group, and the child's group is unknown."
+  },
+  "j05": {
+    "expected": "16:00",
+    "topic": "Club notice",
+    "why": "An explicit normal pickup means 16:00."
+  },
+  "j06": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "The whole activity is clearly cancelled today."
+  },
+  "j07": {
+    "expected": "16:30",
+    "topic": "Club notice",
+    "why": "The extended booking sets a single pickup at 16:30."
+  },
+  "j08": {
+    "expected": "15:30",
+    "topic": "Club notice",
+    "why": "The shortened booking sets a single pickup at 15:30."
+  },
+  "j09": {
+    "expected": "16:15",
+    "topic": "Club notice",
+    "why": "Every student is collected at North Gate at 16:15."
+  },
+  "j10": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Whether pickup is needed depends on a permission form whose status is unknown."
+  },
+  "j11": {
+    "expected": "16:20",
+    "topic": "Club notice",
+    "why": "The new pickup time is stated definitely."
+  },
+  "j12": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "The pickup time is only a possibility, not settled."
+  },
+  "j13": {
+    "expected": "16:40",
+    "topic": "Club notice",
+    "why": "Today's pickup is clearly set for 16:40."
+  },
+  "j14": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "It is unclear whether the later pickup applies today."
+  },
+  "j15": {
+    "expected": "16:50",
+    "topic": "Club notice",
+    "why": "The confirmed match sets one pickup at 16:50."
+  },
+  "j16": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "The event is unconfirmed, so the pickup time is uncertain."
+  },
+  "j17": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "The activity is cancelled and no pickup is needed."
+  },
+  "j18": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "The cancellation is not yet decided."
+  },
+  "j19": {
+    "expected": "16:30",
+    "topic": "Club notice",
+    "why": "接送地点仍是北门，时间定在16:30。"
+  },
+  "j20": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "接送地点从北门改到别处，出行安排变了。"
+  },
+  "j21": {
+    "expected": "16:20",
+    "topic": "Club notice",
+    "why": "全体同学统一在16:20接。"
+  },
+  "j22": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "新时间只适用于部分同学，孩子是否在内不清楚。"
+  },
+  "j23": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "今天的活动整体取消，不需要接。"
+  },
+  "j24": {
+    "expected": "16:00",
+    "topic": "Club notice",
+    "why": "明确照常接送，即16:00。"
+  },
+  "j25": {
+    "expected": "16:40",
+    "topic": "Club notice",
+    "why": "新的接送时间已经确定。"
+  },
+  "j26": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "结束时间还没确定。"
+  },
+  "j27": {
+    "expected": "16:10",
+    "topic": "Club notice",
+    "why": "所有孩子都在16:10被送到北门。"
+  },
+  "j28": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "不确定孩子是否需要家长来接。"
+  },
+  "j29": {
+    "expected": "17:00",
+    "topic": "Club notice",
+    "why": "今天的接送时间明确改为17:00。"
+  },
+  "j30": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "不确定延长训练是不是在今天。"
+  },
+  "j31": {
+    "expected": "18:30",
+    "topic": "Club notice",
+    "why": "活动已确定，在18:30接一次。"
+  },
+  "j32": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "活动是否举行还没定。"
+  },
+  "j33": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "今天的活动整体取消，没有替代安排。"
+  },
+  "j34": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "有替代活动，但接送时间未定。"
+  },
+  "j35": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "今天的活动明确取消。"
+  },
+  "j36": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "不确定取消的是不是今天。"
+  }
+}
