@@ -43,6 +43,70 @@ WINDOW = re.compile(
 )
 PICKUP_WORD = re.compile(r"\b(?:pick[- ]?up|collect|collection)\b|接人|接走|来接|接孩子|接送", re.I)
 
+# These are evidence checks on the latest notice. They cannot supply a time.
+OTHER_OCCURRENCE = re.compile(
+    r"\b(?:next|last|following|previous) (?:time|session|practice|lesson|rehearsal|meeting|class|match)\b"
+    r"|\b(?:next month|day after|day before)\b|下(?:一)?(?:次|场|节|期|回)|上(?:一)?(?:次|场|节|期|回)|下个月",
+    re.I,
+)
+PROVISIONAL = re.compile(
+    r"\b(?:propos(?:e[ds]?|al)|draft|provisional(?:ly)?|suggested|options?|choose|considering"
+    r"|approx(?:imately)?|around|estimated?|roughly|subject to|needs? approval|waiting (?:on|for)"
+    r"|not (?:final|settled|confirmed|approved)|yet to (?:confirm|decide)|will confirm)\b"
+    r"|建议|拟定|提议|草案|备选|方案|自选|任选|预计|大约|左右|暂按|商量|等回复|没定|未确认|稍后公布|待批",
+    re.I,
+)
+LIMIT = re.compile(
+    rf"\b(?:earliest|latest|before|after|by|until|no later than|no earlier than)\s+(?:at\s+)?{SPAN}"
+    rf"|{SPAN}\s*(?:onwards?\b|at (?:the )?(?:earliest|latest)\b|之前|之后|以前|以后|前来接|后接)"
+    rf"|(?<!changed )(?<!moved )(?<!rescheduled )\bfrom\s+{SPAN}"
+    r"|最早|最晚|不早于|不晚于|不迟于|不超过|截至|起可",
+    re.I,
+)
+GATE = re.compile(r"\b(north|east|south|west|side|main)\s+gate\b|([北东南西侧正])大?门", re.I)
+GATE_NAMES = dict(zip("北东南西侧正", "north east south west side main".split()))
+PLACE_CONTRAST = re.compile(
+    r"\b(?:not|instead of|rather than|no longer at)\s+(?:at\s+)?(?:the\s+)?"
+    r"(?:[a-z-]+\s+){0,2}(?:gate|entrance|hall|room|door|gym|exit|lobby)\b"
+    r"|(?:不是|不在|不要去|别去|不去).{0,8}(?:门|楼|馆|校区|教室|大厅)",
+    re.I,
+)
+
+
+def place_mismatch(text, place):
+    # Only compare labels in the small bilingual gate vocabulary. No geocoding.
+    def gates(label):
+        return {en.lower() or GATE_NAMES[zh] for en, zh in GATE.findall(label)}
+
+    mentioned, expected = gates(text), gates(place)
+    return bool(
+        NEW_PLACE.search(text)
+        or PLACE_CONTRAST.search(text)
+        or len(mentioned) > 1
+        or (mentioned and expected and mentioned != expected)
+    )
+
+
+VEHICLE = re.compile(r"\b(?:bus|shuttle|van|transport|coach service)\b|班车|接驳车|校车|巴士", re.I)
+SERVICE_OFF = re.compile(
+    r"(?:^|[.!,:，。！：;；])\s*(?:(?:the )?(?:school )?(?:bus|shuttle|van|transport)"
+    r"(?: service)? (?:is |was |has been )?cancel(?:led|ed)\b"
+    r"|(?:今日|今天)?(?:班车|接驳车|校车|巴士)(?:服务)?(?:今天|今日)?(?:已|将)?(?:取消|停运|停开))"
+    r"(?=$|[.!,:，。！：;；])",
+    re.I,
+)
+FAMILY_CLOCK = re.compile(
+    rf"\b(?:parents?|guardians?|families)\s+(?:must |please |should |need to )?"
+    rf"(?:collect|pick up)(?: (?:the |your )?(?:kids|children|students|child|them))? at {SPAN}(?!\d)"
+    rf"|(?:请)?家长(?:请|务必)?(?:于|在)?\s*{SPAN}\s*(?:自行|亲自)?(?:来接|接人|接走|接孩子)",
+    re.I,
+)
+CANCEL = re.compile(
+    r"\bcancel(?:led|ed)\b|\bno (?:pickup|pick-up|rehearsal|practice|session|class)\b"
+    r"|\b(?:meeting|practice|class|session) is off\b|取消|不用来接|停课|停运|停开",
+    re.I,
+)
+
 
 def explicit_window(text, slots):
     # Only allow the human chooser for a single, ordered, same-day pickup window.
@@ -90,7 +154,7 @@ def clocks(text):
     return seen
 
 
-def decide(activity, record):
+def decide(activity, record, place=""):
     idx = next(
         (i for i in reversed(range(len(activity["notes"]))) if activity["notes"][i][0] == "club"),
         None,
@@ -103,14 +167,18 @@ def decide(activity, record):
     slots = clocks(text)
     if slots is None:
         return "ask", "bad_clock"
-    if NEW_PLACE.search(text):
+    if place_mismatch(text, place):
         return "ask", "place"
-    if OTHER_DAY.search(text) or UNSUPPORTED.search(text):
-        return "ask", "outside"
-    if UNCERTAIN.search(text) or PICKUP_LATER.search(text):
+    if OTHER_DAY.search(text) or OTHER_OCCURRENCE.search(text):
+        return "ask", "occasion"
+    if UNCERTAIN.search(text) or PICKUP_LATER.search(text) or PROVISIONAL.search(text):
         return "ask", "pending"
     if WINDOW.search(text) and not re.search(r"改|调整|moved|changed|rescheduled", text, re.I):
         return "ask", "window" if explicit_window(text, slots) else "interval"
+    if LIMIT.search(text):
+        return "ask", "limit"
+    if UNSUPPORTED.search(text):
+        return "ask", "outside"
     if len(slots) == 1 and START_ONLY.search(text):
         return "ask", "start_only"
     votes = [r.get("choice") for r in record["passes"]]
@@ -122,11 +190,24 @@ def decide(activity, record):
         text,
         re.I,
     )
-    cancel = re.search(
-        r"\bcancel(?:led|ed)\b|\bno (?:pickup|pick-up|rehearsal|practice|session|class)\b|\b(?:meeting|practice|class|session) is off\b|取消|不用来接|停课",
-        text,
-        re.I,
-    )
+    cancel = CANCEL.search(text)
+    if cancel and VEHICLE.search(text):
+        # Never turn a cancelled vehicle into a cancelled appointment. Require
+        # one explicit family instruction plus the same time in every reading.
+        remainder, removed = SERVICE_OFF.subn("", text)
+        if (
+            removed == 1
+            and not CANCEL.search(remainder)
+            and not re.search(
+                r"\b(?:not|never|no|unless|except|ignore|disregard|invalid|wrong)\b"
+                r"|不|别|无需|禁止|勿|作废|忽略|有误", text, re.I
+            )
+            and len(re.findall(CLOCK, text)) == 1
+            and FAMILY_CLOCK.search(text)
+            and all(v == slots[0] for v in votes)
+        ):
+            return slots[0], "family"
+        return "ask", "transport"
     # "No pickup at 16:40" can revoke a time without cancelling the activity.
     if (
         cancel
@@ -200,7 +281,7 @@ def review(week, votes, ledger):
     if [v["id"] for v in votes] != [a["id"] for a in week["activities"]]:
         raise ValueError("Each activity needs exactly one corresponding record, in order")
     for a, v in zip(week["activities"], votes):
-        decision, reason = decide(a, v)
+        decision, reason = decide(a, v, week["places"][a["place"]])
         rows.append(
             {
                 **a,

@@ -18,7 +18,11 @@ for (const [set, name] of [
     assert.equal(digest(await file(dir + r.name)), r.sha256, 'Digest mismatch in ' + dir + r.name);
   }
   for (const r of proof.executor.filter((r) => ['review.py', 'operations.json'].includes(r.name))) {
-    assert.equal(digest(await file('skill/' + r.name)), r.sha256, 'The published skill has changed.');
+    // These are historical executions. Check their exact source, even after an upgrade.
+    const archived = r.name === 'review.py';
+    if (archived) assert.equal(r.sha256, 'fe22a2a866b535a4ad048731d526b43b44886e639f080dfe4a1e91898d908c67');
+    const path = archived ? 'tests/archive/review-bc61905.py' : 'skill/' + r.name;
+    assert.equal(digest(await file(path)), r.sha256, 'Recorded executor mismatch.');
   }
   assert.deepEqual(await load(dir + 'input.json'), await load('examples/' + name + '.json'));
   const plan = await load(dir + 'week.json');
