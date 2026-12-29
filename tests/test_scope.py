@@ -261,3 +261,49 @@ class Scope(unittest.TestCase):
             ),
         ):
             self.assertEqual(read(t, "16:10")[0], expected, t)
+
+    def test_place_still_unsettled_beats_a_clear_time(self):
+        for notice in (
+            "The North Gate is still closed.",
+            "We're checking where to meet.",
+            "Roadworks by the gate today.",
+            "北门修路，在哪儿碰面我再问问。",
+            "现在不知道哪个门接人。",
+            "校门口施工，接送点还在问。",
+        ):
+            for release in ("Pickup at 16:45.", "Collect between 16:30 and 17:00."):
+                self.assertEqual(
+                    read(release + " " + notice, "16:45"), ("ask", "place"), notice
+                )
+        self.assertEqual(
+            read("Pickup 16:45 at North Gate. Staff use East Gate.", "16:45")[0],
+            "16:45",
+        )
+
+    def test_activity_and_meeting_are_separate(self):
+        for t in (
+            "家长会取消，社团照常，请16:45来接。",
+            "We won't have a snack break today. Collect your child at 16:45.",
+        ):
+            self.assertEqual(read(t, "16:45")[0], "16:45", t)
+            self.assertEqual(read(t, "ask", "off")[0], "ask", t)
+        for t in (
+            "We've had to cancel our whole rehearsal.",
+            "The van is bringing your child home. You can skip pickup.",
+        ):
+            self.assertEqual(read(t, "ask", "off")[0], "off", t)
+        for t in (
+            "The van can take your child home. You can skip pickup.",
+            "You can skip pickup if the bus comes.",
+            "You don't need to come to the parent meeting.",
+        ):
+            self.assertEqual(read(t, "ask", "off")[0], "ask", t)
+
+    def test_an_off_vote_does_not_erase_a_competing_release(self):
+        for t in (
+            "No family pickup required. Update, please collect at 16:40.",
+            "今天不用来接。更正，现在需要家长来。",
+            "No pickup needed today. However, you must collect after the ceremony.",
+        ):
+            for votes in (("off", "off"), ("ask", "off")):
+                self.assertEqual(read(t, *votes)[0], "ask", t)

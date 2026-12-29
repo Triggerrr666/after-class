@@ -26,6 +26,18 @@ NEW_PLACE = re.compile(
     r"|(?:改到|换到|改去|移至|改在|变更为).{0,10}(?:门|馆|楼|广场|中心|校区|校外|教室)",
     re.I,
 )
+# A scheduled clock cannot resolve an unavailable or unsettled meeting point.
+# Check before dropping any staff instructions, even for a familiar gate.
+PLACE_PENDING = re.compile(
+    r"\b(?:gate|entrance|exit|lobby|park(?:ing)?|access|door|road|path|building|street|driveway|location|venue)"
+    r"\b[^.?!;]{0,30}\b(?:closed|blocked|cancelled|unavailable|under repair|shut|construction|inaccessible|pending|unknown|still checking|to follow|to be confirmed|out of use)\b"
+    r"|\b(?:where to (?:meet|go|collect|pick)|which (?:door|gate|entrance|exit)|roadworks?|detour|closures?|construction work|new location|new spot)\b"
+    r"|(?:校门|门口|大门|[东西南北正侧]门|出口|入口|门厅|路口|道路|接送点|场地|位置|地点|地方).{0,12}"
+    r"(?:修路|施工|封闭?|封锁|封路|维修|检修|改造|暂时关闭|关了|无法通行|不开放|另选|待定|不确定|再问|还在问|要问|待通知|未定)"
+    r"|(?:哪儿|哪里|哪个门|何处|哪接|另找地方|碰面地点|接送位置|接人地点).{0,24}(?:碰面|接人|接娃|集合|接孩子|问|通知|再说|确认|找)"
+    r"|修路|道路施工|道路封闭|围挡|封路|禁止通行|不能通行|不能走|绕行",
+    re.I,
+)
 START_ONLY = re.compile(
     r"\b(?:doors? open|registration|arrival|drop[- ]?off|kick[- ]?off|starts?|begins?|check[- ]?in|warm[- ]?up)\b"
     r"|(?:开门|集合|开场|签到|报到|上课|开始|入场|开赛|热身)",
@@ -200,13 +212,16 @@ CANCELLABLE = re.compile(
 # Identify a direct family instruction in a separate sentence. Never discard
 # an ordinary competing schedule, unresolved permission or group restriction.
 NO_FAMILY = re.compile(
-    r"\bno (?:(?:adult|family|parent|parental|guardian) )?pick[- ]?up"
+    r"\b(?:you can skip pick[- ]?up|you (?:do not|don['’]t) need to (?:come for pick[- ]?up|collect your child|pick up your child))\b(?=\s*(?:[.!]|$))"
+    r"|(?:您|你)家孩子.{0,20}(?:已经?|刚刚).{0,16}接走了?[，,。]\s*(?:您|你)(?:不用|无需)再来"
+    r"|\bno (?:(?:adult|family|parent|parental|guardian) )?pick[- ]?up"
     r"(?: (?:is )?(?:needed|required|necessary)| (?:today|this (?:time|week))\b|[.!]|$)"
     r"|\b(?:parents?|families|guardians?) (?:do not|don['’]t|won['’]t) need to (?:collect|pick up)\b"
-    r"|(?:家长)?(?:不用|不必|无需|不需要)(?:家长)?(?:过来|来|去|到学校|到校|到场|到校门口)?接(?:送|孩子|人|学生|走)?(?=[了啦哦。！；，,\s]|$)",
+    r"|(?:家长)?(?:不用|不必|无需|不需要)(?:家长)?(?:过来|来|去|到学校|到校|到场|到校门口|来学校|到社团)?接(?:送|孩子|人|学生|走)?(?=[了啦哦。！；，,\s]|$)",
     re.I,
 )
 CALLED_OFF = re.compile(
+    r"\b(?:we(?:['’]ve| have)? had to|we (?:must|have to)|we regret (?:having )?to) cancel (?:today['’]s |the |our )?(?:whole |entire )?(?:club|practice|class|session|training|rehearsal)\b|"
     r"\b(?:club|practice|class|session|training|rehearsal) (?:won['’]t|will not|cannot) (?:run|meet|take place|go ahead)\b|(?:今天|今日)(?:没有|不上)(?:课|社团|训练)"
     r"|\b(?:called off|(?:club|workshop|lesson|rehearsal|practice|class|session|training) (?:is |has been )?(?:called off|cancell?ed|off today)|"
     r"no (?:after[- ]school )?(?:club|activity|training|lesson|workshop|meeting|game|match)(?: today| this week|[.!]|$))\b"
@@ -258,6 +273,11 @@ def relevant_notice(text):
         "",
         text,
     )
+    text = re.sub(
+        rf"^(?:今天|今日|本次)?(?:取消的是家长会|家长会取消)[，,](?=(?:社团|训练|课|排练|活动)照常[，,]\s*(?:请|麻烦|请家长)?\s*{SPAN}\s*(?:来接|接人|接孩子))",
+        "",
+        text,
+    )
     parts = [
         s.strip() for s in re.split(r"(?<=[。！？!；;])|(?<=\.)\s+", text) if s.strip()
     ]
@@ -284,6 +304,16 @@ def relevant_notice(text):
             re.I,
         )
         if staff_gate:
+            continue
+        if (
+            re.fullmatch(
+                r"(?:we (?:won['’]t|will not) have (?:(?:the|a) )?(?:usual )?|no )(?:snack|lunch) break(?: today)?[.!;]?",
+                sentence,
+                re.I,
+            )
+            and clocks(focus[0])
+            and RELEASE.search(focus[0])
+        ):
             continue
         if (
             sentence == focus[0]
@@ -605,7 +635,7 @@ def inspect_notice(activity, record, place):
 
 
 def evaluate(activity, record, place, raw_text, text, slots):
-    if place_mismatch(text, place):
+    if PLACE_PENDING.search(raw_text) or place_mismatch(text, place):
         return "ask", "place"
     if (OTHER_DAY.search(text) or OTHER_OCCURRENCE.search(text)) and not (
         not slots and cancellation_only_today(text)
@@ -653,6 +683,16 @@ def evaluate(activity, record, place, raw_text, text, slots):
     )
     no_family = NO_FAMILY.search(text)
     cancel = CANCEL.search(text) or CALLED_OFF.search(text) or no_family
+    if no_family and (
+        slots
+        or re.search(
+            r"\b(?:however|update|actually|change of plan|correction|still need|do need|must collect)\b"
+            r"|更正|补充|实际|变动|仍需|需要接|还得|还是要|现在要|现在需要|请务必",
+            text,
+            re.I,
+        )
+    ):
+        return "ask", "subject"
     if cancel and VEHICLE.search(text):
         if (
             not slots
@@ -662,12 +702,13 @@ def evaluate(activity, record, place, raw_text, text, slots):
             and not SUBSET.search(ALL_GROUPS.sub("", text))
             and re.search(
                 r"\b(?:all|every) (?:families|parents?|guardians?|students?|children)\b|所有家长|全体家长"
-                r"|\bwill (?:travel|go|ride|be taken|be brought|be driven|take (?:the )?(?:children|students|kids)) (?:directly )?home\b|(?:孩子|学生|统一|直接|校车).{0,5}送(?:回|到)家",
+                r"|\b(?:is|will be) (?:bringing|taking) your child (?:all the way )?home\b"
+                r"|\bwill (?:travel|go|ride|be taken|be brought|be driven|take (?:the |your )?(?:child|children|students|kids)) (?:directly )?home\b|(?:孩子|学生|统一|直接|校车).{0,5}送(?:回|到)家",
                 text,
                 re.I,
             )
             and not re.search(
-                r"\b(?:except|instead|but|not|unless|some|only|can|may|could|optional|failed|unable|ignore|disregard|previous|used to|excluding)\b|除外|但是|不过|改由|仍需|还要|部分|仅|可以|可选|自愿|不能|无法|未能|忽略|原计划|原定",
+                r"\b(?:except|instead|but|not|unless|some|only|can(?! skip pick[- ]?up)|may|could|optional|failed|unable|ignore|disregard|previous|used to|excluding)\b|除外|但是|不过|改由|仍需|还要|部分|仅|可以|可选|自愿|不能|无法|未能|忽略|原计划|原定",
                 text,
                 re.I,
             )

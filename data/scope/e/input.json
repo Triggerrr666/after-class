@@ -1,0 +1,677 @@
+{
+  "weekOf": "2027-03-08",
+  "adults": [
+    "Ari",
+    "Bo",
+    "Cal",
+    "Di",
+    "Eli",
+    "Fay"
+  ],
+  "places": [
+    "North Gate"
+  ],
+  "minutes": [
+    [
+      5
+    ]
+  ],
+  "activities": [
+    {
+      "id": "e01",
+      "name": "Club 1",
+      "day": 0,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "The recital starts at 16:20. We’ll bring the kids out for pickup after the last song."
+        ]
+      ]
+    },
+    {
+      "id": "e02",
+      "name": "Club 2",
+      "day": 0,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "The school van is bringing your child all the way home today, so you can skip pickup."
+        ]
+      ]
+    },
+    {
+      "id": "e03",
+      "name": "Club 3",
+      "day": 0,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "We finished the mural early. Please come at 15:35 for pickup today. Thanks!"
+        ]
+      ]
+    },
+    {
+      "id": "e04",
+      "name": "Club 4",
+      "day": 0,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天的接送安排还在商量。"
+        ],
+        [
+          "group",
+          "他们家说今天15:45接，你们收到通知了吗？"
+        ],
+        [
+          "group",
+          "我这边还没看到老师的消息。"
+        ]
+      ]
+    },
+    {
+      "id": "e05",
+      "name": "Club 5",
+      "day": 0,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Pickup is at 16:25 today. Please come to the library steps while the gate is being painted."
+        ]
+      ]
+    },
+    {
+      "id": "e06",
+      "name": "Club 6",
+      "day": 0,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "记得带袋子装作品呀，今天还是老时间来接。"
+        ]
+      ]
+    },
+    {
+      "id": "e07",
+      "name": "Club 7",
+      "day": 1,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "A quick heads-up for next week. Pickup moves to 15:45 then. We’ll send today’s time separately."
+        ]
+      ]
+    },
+    {
+      "id": "e08",
+      "name": "Club 8",
+      "day": 1,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "We won’t have the usual snack break. Meet the kids at the North Gate for pickup at 15:55."
+        ]
+      ]
+    },
+    {
+      "id": "e09",
+      "name": "Club 9",
+      "day": 1,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "16:00是志愿者到场帮忙的时间，几点来接孩子稍后发。"
+        ]
+      ]
+    },
+    {
+      "id": "e10",
+      "name": "Club 10",
+      "day": 1,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "We’ll finish at 15:30, then the children will help pack up. Pickup depends on when the hall is clear."
+        ]
+      ]
+    },
+    {
+      "id": "e11",
+      "name": "Club 11",
+      "day": 1,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "The coach is out sick, so there’s no practice today."
+        ]
+      ]
+    },
+    {
+      "id": "e12",
+      "name": "Club 12",
+      "day": 1,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "We may need to cancel robotics today."
+        ],
+        [
+          "club",
+          "We have a replacement tutor. The session is on and pickup is at 16:40."
+        ]
+      ]
+    },
+    {
+      "id": "e13",
+      "name": "Club 13",
+      "day": 2,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "只有交过自行回家申请并获批的孩子才能自己走，其他孩子16:20来接。"
+        ]
+      ]
+    },
+    {
+      "id": "e14",
+      "name": "Club 14",
+      "day": 2,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "您家孩子已经由您指定的家人接走了，您不用再来。"
+        ]
+      ]
+    },
+    {
+      "id": "e15",
+      "name": "Club 15",
+      "day": 2,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "We’ll need a late pickup at 17:10 today."
+        ],
+        [
+          "club",
+          "We got the room earlier, so pickup’s back to its usual time."
+        ],
+        [
+          "group",
+          "Are we still going at 17:10?"
+        ]
+      ]
+    },
+    {
+      "id": "e16",
+      "name": "Club 16",
+      "day": 2,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "场馆那边还没回话，今天先别按平时的点来，等我发接人的时间。"
+        ]
+      ]
+    },
+    {
+      "id": "e17",
+      "name": "Club 17",
+      "day": 2,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天取消的是家长会，社团照常，麻烦15:45来接。"
+        ]
+      ]
+    },
+    {
+      "id": "e18",
+      "name": "Club 18",
+      "day": 2,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Meet us at the side entrance for pickup at 16:35."
+        ],
+        [
+          "club",
+          "The North Gate has reopened. Please pick up there at 16:35 instead."
+        ]
+      ]
+    },
+    {
+      "id": "e19",
+      "name": "Club 19",
+      "day": 3,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天16:00来接。北门修路，在哪儿碰面我再问问。"
+        ]
+      ]
+    },
+    {
+      "id": "e20",
+      "name": "Club 20",
+      "day": 3,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Pickup at 16:10 after rehearsal today."
+        ],
+        [
+          "club",
+          "The room’s flooded. We’ve had to cancel the whole session."
+        ],
+        [
+          "group",
+          "Anyone still going to the gate?"
+        ]
+      ]
+    },
+    {
+      "id": "e21",
+      "name": "Club 21",
+      "day": 3,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "午点换成了水果，今天16:10来接就行。"
+        ]
+      ]
+    },
+    {
+      "id": "e22",
+      "name": "Club 22",
+      "day": 3,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Our driver just called. We’re going to be a little late for pickup. I’ll send a better estimate soon."
+        ]
+      ]
+    },
+    {
+      "id": "e23",
+      "name": "Club 23",
+      "day": 3,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "孩子们今天16:25在北门等家长来接。"
+        ],
+        [
+          "group",
+          "别的班都改到西门了。"
+        ]
+      ]
+    },
+    {
+      "id": "e24",
+      "name": "Club 24",
+      "day": 3,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天16:30到北门接。"
+        ],
+        [
+          "club",
+          "接孩子的时间不变，地点改到体育馆前。"
+        ],
+        [
+          "group",
+          "我就在北门等着吧。"
+        ]
+      ]
+    },
+    {
+      "id": "e25",
+      "name": "Club 25",
+      "day": 4,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天请16:30来接。"
+        ],
+        [
+          "club",
+          "抱歉看错了表，接孩子改成16:05。"
+        ]
+      ]
+    },
+    {
+      "id": "e26",
+      "name": "Club 26",
+      "day": 4,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Our driver is on standby. We’ll confirm whether we can drop your child at home or need you at 16:35 for pickup."
+        ]
+      ]
+    },
+    {
+      "id": "e27",
+      "name": "Club 27",
+      "day": 4,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天16:10接孩子。北门还是南门，保安还在确认。"
+        ]
+      ]
+    },
+    {
+      "id": "e28",
+      "name": "Club 28",
+      "day": 4,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天社团停一次，下周再见！"
+        ]
+      ]
+    },
+    {
+      "id": "e29",
+      "name": "Club 29",
+      "day": 4,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Did your child stay for the extra workshop? Pickup is 17:00 for those who stayed and 16:00 for the rest."
+        ]
+      ]
+    },
+    {
+      "id": "e30",
+      "name": "Club 30",
+      "day": 4,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天排球班和手工班接孩子的时间分别是16:15和16:40。"
+        ]
+      ]
+    },
+    {
+      "id": "e31",
+      "name": "Club 31",
+      "day": 5,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "还有一组要拍照，所有家庭今天都请16:50来接。"
+        ]
+      ]
+    },
+    {
+      "id": "e32",
+      "name": "Club 32",
+      "day": 5,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Collection is at 16:10 today."
+        ],
+        [
+          "club",
+          "Hold on, please. That time was for the other class. I’ll send yours shortly."
+        ]
+      ]
+    },
+    {
+      "id": "e33",
+      "name": "Club 33",
+      "day": 5,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "画展16:10才开始，大家17:00到北门接孩子吧。"
+        ]
+      ]
+    },
+    {
+      "id": "e34",
+      "name": "Club 34",
+      "day": 5,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "If the trail dries out, pickup is at 16:45. If it stays muddy, make that 15:50."
+        ]
+      ]
+    },
+    {
+      "id": "e35",
+      "name": "Club 35",
+      "day": 5,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Could you send a spare hanger for the costume?"
+        ],
+        [
+          "group",
+          "Do we need garment bags too?"
+        ],
+        [
+          "club",
+          "A hanger will do. See you at 16:30 for pickup!"
+        ]
+      ]
+    },
+    {
+      "id": "e36",
+      "name": "Club 36",
+      "day": 5,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Pickup at 16:25 as planned. Please bring a bag for the clay pots."
+        ]
+      ]
+    },
+    {
+      "id": "e37",
+      "name": "Club 37",
+      "day": 6,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天请16:40来接。"
+        ],
+        [
+          "group",
+          "我已经在路上啦。"
+        ],
+        [
+          "club",
+          "水管漏了，今天的课取消了，大家不用来接了。"
+        ]
+      ]
+    },
+    {
+      "id": "e38",
+      "name": "Club 38",
+      "day": 6,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "大家等我消息再出门。今天接孩子有两个备选时间，15:50和16:30，还没选好。"
+        ]
+      ]
+    },
+    {
+      "id": "e39",
+      "name": "Club 39",
+      "day": 6,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "We’re skipping the last game. Please come for pickup at 15:40."
+        ]
+      ]
+    },
+    {
+      "id": "e40",
+      "name": "Club 40",
+      "day": 6,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天我们会把孩子送到您家门口，您不用来学校接。"
+        ]
+      ]
+    },
+    {
+      "id": "e41",
+      "name": "Club 41",
+      "day": 6,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "The sign-in sheet lists 15:25 for volunteers. Family pickup is at 16:15."
+        ]
+      ]
+    },
+    {
+      "id": "e42",
+      "name": "Club 42",
+      "day": 6,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "车大概16:20能到，接孩子的准确时间要看路况。"
+        ]
+      ]
+    }
+  ]
+}

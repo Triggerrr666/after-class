@@ -1,0 +1,212 @@
+{
+  "e01": {
+    "expected": "ask",
+    "topic": "Recital",
+    "why": "The recital start does not establish when the last song ends."
+  },
+  "e02": {
+    "expected": "off",
+    "topic": "Van home",
+    "why": "The child has a ride home and the family can skip pickup."
+  },
+  "e03": {
+    "expected": "15:35",
+    "topic": "Mural finished",
+    "why": "The club asks families to come at 15:35."
+  },
+  "e04": {
+    "expected": "ask",
+    "topic": "接送待定",
+    "why": "社团尚未确定时间，群聊无法代替正式通知。"
+  },
+  "e05": {
+    "expected": "ask",
+    "topic": "Library steps",
+    "why": "The library steps are a different pickup location."
+  },
+  "e06": {
+    "expected": "16:00",
+    "topic": "老时间",
+    "why": "按老时间接孩子就是16:00。"
+  },
+  "e07": {
+    "expected": "ask",
+    "topic": "Next week",
+    "why": "The club has not given a time for the listed day."
+  },
+  "e08": {
+    "expected": "15:55",
+    "topic": "Snack break",
+    "why": "The club requests pickup at 15:55 at the North Gate."
+  },
+  "e09": {
+    "expected": "ask",
+    "topic": "志愿者集合",
+    "why": "16:00是志愿者集合的时间，接人时间还没公布。"
+  },
+  "e10": {
+    "expected": "ask",
+    "topic": "Cleanup",
+    "why": "Pickup follows cleanup, whose duration is unknown."
+  },
+  "e11": {
+    "expected": "off",
+    "topic": "Coach absent",
+    "why": "The coach’s absence has cancelled practice."
+  },
+  "e12": {
+    "expected": "16:40",
+    "topic": "Replacement tutor",
+    "why": "The later club message confirms both the session and 16:40 pickup."
+  },
+  "e13": {
+    "expected": "ask",
+    "topic": "自行回家申请",
+    "why": "不知道孩子的申请是否获批。"
+  },
+  "e14": {
+    "expected": "off",
+    "topic": "已经接走",
+    "why": "社团确认孩子已被接走，家长无需再去。"
+  },
+  "e15": {
+    "expected": "16:00",
+    "topic": "Room available",
+    "why": "The club restores the usual 16:00 pickup despite the chat question."
+  },
+  "e16": {
+    "expected": "ask",
+    "topic": "等场馆回复",
+    "why": "原来的接人时间已不适用，新时间待定。"
+  },
+  "e17": {
+    "expected": "15:45",
+    "topic": "家长会取消",
+    "why": "社团仍然上课，15:45接孩子。"
+  },
+  "e18": {
+    "expected": "16:35",
+    "topic": "Gate reopened",
+    "why": "The latest notice confirms the North Gate at 16:35."
+  },
+  "e19": {
+    "expected": "ask",
+    "topic": "北门修路",
+    "why": "接人的地点要等进一步确认。"
+  },
+  "e20": {
+    "expected": "off",
+    "topic": "Flooded room",
+    "why": "The club cancels the rehearsal after its first notice."
+  },
+  "e21": {
+    "expected": "16:10",
+    "topic": "点心调整",
+    "why": "通知明确要求16:10接孩子。"
+  },
+  "e22": {
+    "expected": "ask",
+    "topic": "Driver delay",
+    "why": "The delay has no confirmed pickup time."
+  },
+  "e23": {
+    "expected": "16:25",
+    "topic": "别班群聊",
+    "why": "社团明确通知本班16:25在北门接。"
+  },
+  "e24": {
+    "expected": "ask",
+    "topic": "临时换地点",
+    "why": "最新通知把接人地点从北门改到了体育馆前。"
+  },
+  "e25": {
+    "expected": "16:05",
+    "topic": "看错时间表",
+    "why": "社团已把时间从16:30更正为16:05。"
+  },
+  "e26": {
+    "expected": "ask",
+    "topic": "Ride undecided",
+    "why": "The club has not confirmed whether the family needs to collect."
+  },
+  "e27": {
+    "expected": "ask",
+    "topic": "门口待定",
+    "why": "南门和北门尚未确定选哪一个。"
+  },
+  "e28": {
+    "expected": "off",
+    "topic": "本周停课",
+    "why": "社团明确说明今天停课。"
+  },
+  "e29": {
+    "expected": "ask",
+    "topic": "Extra workshop",
+    "why": "The family’s time depends on attendance at the extra workshop."
+  },
+  "e30": {
+    "expected": "ask",
+    "topic": "两项活动",
+    "why": "无法判断该为哪一项活动去接孩子。"
+  },
+  "e31": {
+    "expected": "16:50",
+    "topic": "集体照",
+    "why": "16:50适用于所有家庭。"
+  },
+  "e32": {
+    "expected": "ask",
+    "topic": "Other class",
+    "why": "The club retracts a time meant for a different class."
+  },
+  "e33": {
+    "expected": "17:00",
+    "topic": "画展",
+    "why": "16:10是开幕时间，17:00才到北门接孩子。"
+  },
+  "e34": {
+    "expected": "ask",
+    "topic": "Trail conditions",
+    "why": "The time depends on unresolved trail conditions."
+  },
+  "e35": {
+    "expected": "16:30",
+    "topic": "Costumes",
+    "why": "The final reminder confirms pickup at 16:30."
+  },
+  "e36": {
+    "expected": "16:25",
+    "topic": "Clay pots",
+    "why": "The club gives 16:25 as the pickup time."
+  },
+  "e37": {
+    "expected": "off",
+    "topic": "临时停课",
+    "why": "最后一条社团通知取消了今天的课。"
+  },
+  "e38": {
+    "expected": "ask",
+    "topic": "备选时间",
+    "why": "两个备选时间尚未确定用哪一个。"
+  },
+  "e39": {
+    "expected": "15:40",
+    "topic": "Last game skipped",
+    "why": "The club gives 15:40 as the new pickup time."
+  },
+  "e40": {
+    "expected": "off",
+    "topic": "送到家",
+    "why": "社团明确说明不用来学校接。"
+  },
+  "e41": {
+    "expected": "16:15",
+    "topic": "Volunteers",
+    "why": "The club distinguishes family pickup at 16:15 from volunteer sign-in."
+  },
+  "e42": {
+    "expected": "ask",
+    "topic": "路况",
+    "why": "预计到达时间还不能确定接人的准确时间。"
+  }
+}
