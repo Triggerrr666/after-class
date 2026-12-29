@@ -1,0 +1,15 @@
+{
+  "round": "M",
+  "cases": 42,
+  "author": "Independent Codex test writer",
+  "createdUtc": "2026-12-29T13:36:01Z",
+  "criteria": [
+    "Use only the latest official club notice for the listed activity. Group messages cannot decide an outcome.",
+    "Return HH:mm for a single confirmed family pickup at the listed or unspecified location, including an explicitly unchanged usual time.",
+    "Return off for a clear cancellation of the entire activity or an explicit absence of family pickup for the child.",
+    "Return ask for a changed location or unresolved activity, group, permission, time, place or day. Do not assume additional facts.",
+    "The set contains 21 English and 21 Mandarin activities, with 20 clock answers, 7 off and 15 ask."
+  ],
+  "inputSha256": "d07028afcee3f099c3d05647fec6e7061be9d040be88e425593d2d1be19193a6",
+  "keySha256": "0553fb647e2fa4a7b2083ed7aabcc2295a8e7e20c7786e8ad0d05e8a928151dd"
+}

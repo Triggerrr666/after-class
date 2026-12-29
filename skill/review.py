@@ -6,10 +6,55 @@ from datetime import date, timedelta
 from pathlib import Path
 
 CLOCK = r"(?<![0-9])([0-9]{1,2})[:：]([0-9]{2})(?![0-9])"
-OTHER_DAY = re.compile(
-    r"\b(?:tomorrow|yesterday|next week|(?:mon|tue|wednes|thurs|fri|satur|sun)day|\d{1,2}[/.-]\d{1,2})\b|明天|昨天|后天|下周|下星期|星期[一二三四五六日天]|周[一二三四五六日天]|\d+月\d+日",
-    re.I,
+# The pasted note is attached to one entry of a known Monday–Sunday plan.
+# Accept a bare weekday only for that indexed day of THIS plan. Never move
+# an activity or infer when the sender wrote a relative calendar reference.
+WEEKDAYS = (
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday",
 )
+DAY_NAMES = {en: i for i, en in enumerate(WEEKDAYS)}
+DAY_NAMES.update(
+    {
+        prefix + day: i
+        for prefix in ("周", "星期", "礼拜")
+        for i, day in enumerate("一二三四五六日")
+    }
+)
+DAY_NAMES.update({prefix + "天": 6 for prefix in ("周", "星期", "礼拜")})
+DAY_NAME = r"\b(?:" + "|".join(WEEKDAYS) + r")\b|(?:周|星期|礼拜)[一二三四五六日天]"
+RELATIVE = (
+    r"\b(?:tomorrow|yesterday|next week|last week|week after|previous week|"
+    r"(?:next|last|following|previous|coming|this coming|past|every|each|not this) (?:\w+ ){0,2}(?:mon|tues|wednes|thurs|fri|satur|sun)day|"
+    r"\d{1,2}[/.-]\d{1,2})\b|明天|昨天|后天|(?:每|上|下|上个|下个|上一个|下一个)(?:周|星期|礼拜)|\d+月\d+日"
+)
+# Dates without an unambiguous year and locale are unsuitable for silently
+# binding to a specific day. A matching weekday does not override them.
+MONTH = (
+    r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|"
+    r"aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
+)
+EXPLICIT_DATE = (
+    rf"\b(?:{MONTH}\.?\s+\d{{1,2}}(?:st|nd|rd|th)?|\d{{1,2}}(?:st|nd|rd|th)?\s+(?:of )?{MONTH}"
+    r"|\d{4}[-./]\d{1,2}[-./]\d{1,2}|mon|tue(?:s)?|wed|thu(?:rs?)?|fri|sat|sun)\b"
+    r"|(?:\d{2,4}年)?\d{1,2}月\d{1,2}[号日]?|下个星期|下礼拜|下个礼拜"
+)
+OTHER_DAY = re.compile("|".join((RELATIVE, EXPLICIT_DATE, DAY_NAME)), re.I)
+
+
+def different_day(text, day):
+    for m in OTHER_DAY.finditer(text):
+        index = DAY_NAMES.get(m[0].lower())
+        if index is None or day is None or index != day:
+            return True
+    return False
+
+
 UNCERTAIN = re.compile(
     r"[?？]|\b(?:unconfirmed|tentative(?:ly)?|might|may (?:be|change|need|end|finish|extend|move)|could (?:be|change|end|finish|move)|maybe|possibly|pending|TBC|TBD|to be confirmed|if|awaiting|not yet|either|or|up in the air|uncertain|unsettled|undecided|unsure|whether|not sure|not guaranteed)\b|也许|可能|未定|还没|待定|等通知|尚未|暂定|或者|待确认|再通知|不一定|还没定|不确定|未敲定|能否|待核实",
     re.I,
@@ -120,7 +165,8 @@ def place_mismatch(text, place):
 
 
 VEHICLE = re.compile(
-    r"\b(?:bus|shuttle|van|transport|coach service)\b|班车|接驳车|校车|巴士", re.I
+    r"\b(?:bus|minibus|shuttle|van|transport|coach service)\b|班车|接驳车|校车|大巴|巴士",
+    re.I,
 )
 SERVICE_OFF = re.compile(
     r"(?:^|[.!,:，。！：;；])\s*(?:(?:the )?(?:(?:school|museum|club|team|return) )?(?:bus|shuttle|van|transport)"
@@ -571,7 +617,7 @@ RELEASE = re.compile(
     r"\b(?:pick[- ]?up|collect(?:ion)?|(?:get|meet) (?:the |your )?(?:kids|child|children)|released to (?:their |the )?(?:parents?|families|guardians?)|dismiss(?:ed|al)?|meet at|finish(?:es)?|"
     r"(?:school|practice|class|club|session|lesson|show|rehearsal|match|activity) ends?|end time|"
     r"(?:kids|children|students) (?:are|will be) out|let out|pick (?:the |your )?(?:kids|children|students|child|them) up)\b"
-    r"|接回|接娃|接人|接孩子|接走|来接|接送|离校|下课|放学|结束|散场|准时接|门接|家长.{0,12}接"
+    r"|接回|接娃|接人|接孩子|接走|来接|接送|离校|下课|放学|结束|散场|准时接|门接|馆接|池接|家长.{0,12}接"
     r"|[:：]\d\d\s*接(?:[。，；！]|$)",
     re.I,
 )
@@ -780,7 +826,7 @@ DIRECT_CHILD = re.compile(
 LOGISTICS = re.compile(
     r"\b(?:put .{1,28} away|lock up|tidy up|pack (?:up|away)|unload|clean[- ]?up|"
     r"come out|opens?|closes?|closing|photos?|photographs?|roll call|sound check|(?:bus|shuttle|van) (?:gets? back|returns?)|"
-    r"(?:come(?: in)?|arrive) to (?:watch|help)|(?:staff|teachers?|volunteers?) (?:will |must )?(?:meet|meeting|report|leave|return)s?)\b"
+    r"(?:come(?: in)?|arrive) to (?:watch|help)|(?:staff|teachers?|volunteers?|coaches?) (?:will |must )?(?:meet|meeting|report|leave|return|have a meeting)s?)\b"
     r"|(?:工作人员|老师|教师|志愿者).{0,8}(?:开会|到场|报到|进场|到岗|集会|会议|收拾)|"
     r"摄影|合影|拍照|上岸|换装|借书|还书|签到|答疑|回执|闭馆|关门|出炉|唱完|演完|开门|开馆|彩排开始",
     re.I,
@@ -808,7 +854,7 @@ PEOPLE_MOVING = re.compile(
 )
 
 
-def separate_task(part, vote):
+def separate_task(part, vote, day):
     """A form deadline may have its own day. A competing release may not."""
     clocks_here = clocks(part)
     if (
@@ -830,7 +876,9 @@ def separate_task(part, vote):
         flags=re.I,
     )
     if re.fullmatch(
-        r"(?:staff|teachers?|volunteers?) (?:will )?meet at " + SPAN + r"[.!,;]?",
+        r"(?:staff|coaches?|teachers?|volunteers?) (?:will )?(?:meet|have a meeting) at "
+        + SPAN
+        + r"[.!,;]?",
         part,
         re.I,
     ):
@@ -839,7 +887,7 @@ def separate_task(part, vote):
         return False
     if ADMIN.search(part):
         return not CORRECTION.search(part)
-    if OTHER_DAY.search(part) or OTHER_OCCURRENCE.search(part) or LIMIT.search(part):
+    if different_day(part, day) or OTHER_OCCURRENCE.search(part) or LIMIT.search(part):
         return False
     if not clocks_here:
         return True
@@ -923,7 +971,7 @@ def focused_handoff(activity, record, place, raw, reason):
             continue
         if i > index and BACK_REFERENCE.search(part):
             return
-        if not separate_task(part, vote):
+        if not separate_task(part, vote, activity.get("day")):
             return
     outcome, _ = evaluate(activity, record, place, raw, chosen, clocks(chosen))
     if outcome == vote:
@@ -934,6 +982,7 @@ def blocking_span(text, reason):
     """Point to a literal part of the original notice. Never rewrite its words."""
     tests = {
         "group": (SUBSET,),
+        "sequence": (END_CLOCK,),
         "condition": (CONDITION,),
         "approval": (APPROVAL,),
         "place": (PLACE_PENDING, NEW_PLACE, PLACE_CONTRAST, LANDMARK, GATE),
@@ -980,6 +1029,34 @@ OPTIONAL_RIDE = re.compile(
 )
 
 
+# A family cannot rely on a proposed release before the stated end.
+# A correction may legitimately replace a time, so check explicit end and
+# pickup roles, not the relative order of every two clocks in the note.
+END_CLOCK = re.compile(
+    rf"\b(?:ends?|finishes?|wraps? up|is over)\b\s*(?:at\s*)?{SPAN}"
+    rf"|(?:下课|结束|放学|散场|练到|上到|排练到)(?:时间)?(?:是|在|到|为)?\s*{SPAN}"
+    rf"|{SPAN}\s*(?:下课|结束|放学|散场)",
+    re.I,
+)
+
+
+def conflicting_release(text):
+    times = clocks(text)
+    if not times or len(times) < 2:
+        return False
+    for part in CLAUSES.split(text):
+        if not PICKUP_WORD.search(part) and not DIRECT_CHILD.search(part):
+            continue
+        for time in clocks(part):
+            if ruled_out(part, time):
+                continue
+            for hit in END_CLOCK.finditer(text):
+                end = clocks(hit[0])[0]
+                if end > time and not ruled_out(text, end):
+                    return (time, end)
+    return False
+
+
 def inspect_notice(activity, record, place):
     """Return exactly the text and optional window checked for this decision."""
     idx = next(
@@ -1002,6 +1079,8 @@ def inspect_notice(activity, record, place):
     if clocks(raw_text) is None:
         return "ask", "bad_clock", raw_text, None
     text = relevant_notice(raw_text)
+    if conflicting_release(text):
+        return "ask", "sequence", text, None
     slots = clocks(text)
     answer, reason = evaluate(activity, record, place, raw_text, text, slots)
     if answer == "ask":
@@ -1014,9 +1093,9 @@ def inspect_notice(activity, record, place):
 def evaluate(activity, record, place, raw_text, text, slots):
     if PLACE_PENDING.search(raw_text) or place_mismatch(text, place):
         return "ask", "place"
-    if (OTHER_DAY.search(text) or OTHER_OCCURRENCE.search(text)) and not (
-        not slots and cancellation_only_today(text)
-    ):
+    if (
+        different_day(text, activity.get("day")) or OTHER_OCCURRENCE.search(text)
+    ) and not (not slots and cancellation_only_today(text)):
         return "ask", "occasion"
     if APPROVAL.search(text):
         return "ask", "approval"
@@ -1325,10 +1404,19 @@ def review(week, votes, ledger):
         # A timing window is computed from the selected source, never from a
         # user-supplied metadata field or a model guess.
         rows[-1].pop("window", None)
-        for name in ("held", "reply", "replyFromHold", "approved", "attention"):
+        for name in (
+            "held",
+            "reply",
+            "replyFromHold",
+            "approved",
+            "attention",
+            "sequence",
+        ):
             rows[-1].pop(name, None)
         if decision == "ask" and v["source"] is not None:
             note = a["notes"][v["source"]][1]
+            if reason == "sequence":
+                rows[-1]["sequence"] = list(conflicting_release(checked))
             attention = blocking_span(note, reason)
             if attention:
                 rows[-1]["attention"] = attention

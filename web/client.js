@@ -84,6 +84,10 @@ const label = (r) =>
 const initials = (i) =>
   '<span class="person" style="' + tone(i) + '"><i></i>' + esc(adults[i]) + '</span>';
 const guide = {
+  sequence: [
+    'A pickup appears to come before the activity ends. Check both times with the club.',
+    '接送时刻似乎早于活动结束时间。请向社团核对两个时刻。',
+  ],
   urgent: [
     'This may need a response now. Read the whole notice and contact the club directly before using this plan.',
     '这条消息可能需要立即处理。请先读完通知，直接联系社团核实。',
@@ -129,8 +133,8 @@ const guide = {
     '这条通知给的是时间界限，具体什么时候接还需核实。',
   ],
   transport: [
-    'Check whether the cancellation covers the ride, the activity or both.',
-    '请核对取消的是接送车、活动，还是两者都取消了。',
+    'Check whether your child has a ride or still needs to be collected.',
+    '请核对孩子是否已安排车辆，还需不需要家长接。',
   ],
   family: [
     'The ride was cancelled. The club still asks families to collect. Confirm who can go.',
@@ -195,6 +199,10 @@ const guide = {
 function followUp(r) {
   const day = mday(r.day) + ' (' + weekDay(r.day) + ')';
   const questions = {
+    sequence: [
+      'the pickup seems earlier than the end of the activity. When should we arrive?',
+      '通知里的接人时刻好像比活动结束时间早，请问该几点到？',
+    ],
     urgent: [
       'do you need someone there right now? Where should we meet?',
       '现在就需要家长到场吗？请确认碰面地点。',
@@ -256,6 +264,30 @@ function followUp(r) {
       '整个时段都可以接吗？请问在哪里接？',
     ],
   };
+  if (
+    r.reason === 'sequence' &&
+    Array.isArray(r.sequence) &&
+    r.sequence.length === 2 &&
+    r.sequence.every((x) => exactTime(x))
+  ) {
+    const [pickup, end] = r.sequence;
+    return T(
+      'For ' +
+        day +
+        ', I see ' +
+        pickup +
+        ' and an end time of ' +
+        end +
+        '. What time should we be there?',
+      '您好，关于' +
+        day +
+        '的活动，通知写了 ' +
+        pickup +
+        '，结束时间是 ' +
+        end +
+        '。请问该几点到？',
+    );
+  }
   const q = questions[r.reason] || [
     'could you confirm the pickup time and meeting place?',
     '请问几点、在哪里接？',

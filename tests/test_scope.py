@@ -489,6 +489,7 @@ class Scope(unittest.TestCase):
             approved=True,
             checkedText="Do not ask",
             attention="<b>fake</b>",
+            sequence=["13:00", "14:00"],
             window=["14:00", "15:00"],
         )
         week = dict(
@@ -510,8 +511,15 @@ class Scope(unittest.TestCase):
                 "approved",
                 "window",
                 "checkedText",
+                "sequence",
             ):
                 self.assertNotIn(name, row)
+            a["notes"][1][1] = (
+                "Practice ends at 17:15, pickup from North Gate at 17:00."
+            )
+            conflict = review(week, votes, Path(d) / "contrast.csv")["rows"][0]
+            self.assertEqual(conflict["decision"], "ask")
+            self.assertEqual(conflict["sequence"], ["17:00", "17:15"])
             a["notes"] = [["group", "Off."]]
             row = review(
                 week, [dict(id="x", source=None, passes=[])], Path(d) / "b.csv"
@@ -582,3 +590,69 @@ class Scope(unittest.TestCase):
             "Pick up at 16:30. It changed.",
         ):
             self.assertEqual(read(note, "16:30")[0], "ask", note)
+
+    def test_weekday_matrix(self):
+        en = "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split()
+        zh = list("一二三四五六日")
+        for day in range(7):
+            for mentioned in range(7):
+                for text in [
+                    en[mentioned] + " pickup at 16:30.",
+                    "本周" + zh[mentioned] + "家长16:30来接孩子。",
+                    "星期" + zh[mentioned] + "16:30来接。",
+                    "礼拜" + zh[mentioned] + "家长16:30来接。",
+                ]:
+                    result = decide(
+                        {"notes": [["club", text]], "day": day, "usual": "16:00"},
+                        {"source": 0, "passes": [{"choice": "16:30"}]},
+                        "North Gate",
+                    )
+                    self.assertEqual(
+                        result[0], "16:30" if day == mentioned else "ask", text
+                    )
+                for text in [
+                    f"Next {en[mentioned]} pickup at 16:30.",
+                    f"Last {en[mentioned]} pickup at 16:30.",
+                    f"{en[mentioned]}, April 19, pickup at 16:30.",
+                    f"19 April, {en[mentioned]} pickup at 16:30.",
+                    f"{en[mentioned]} 2027-05-24 pickup at 16:30.",
+                    "下周" + zh[mentioned] + "16:30来接。",
+                    "上个星期" + zh[mentioned] + "16:30来接。",
+                    "3月10号周" + zh[mentioned] + "16:30来接。",
+                ]:
+                    self.assertEqual(
+                        decide(
+                            {"notes": [["club", text]], "day": day, "usual": "16:00"},
+                            {"source": 0, "passes": [{"choice": "16:30"}]},
+                            "North Gate",
+                        )[0],
+                        "ask",
+                        text,
+                    )
+        self.assertEqual(read("Tuesday pickup at 16:30.", "16:30")[0], "ask")
+        for note in (
+            "Tuesday pickup at 16:30. Friday instead.",
+            "这周二16:30接。下周二也是。",
+        ):
+            self.assertEqual(
+                decide(
+                    {"notes": [["club", note]], "day": 1, "usual": "16:00"},
+                    {"source": 0, "passes": [{"choice": "16:30"}]},
+                    "North Gate",
+                )[0],
+                "ask",
+                note,
+            )
+
+    def test_earlier_release_is_ambiguous(self):
+        for n in (
+            "Robotics ends at 17:15. Pick up your child at 17:00.",
+            "今天17:15放学，家长17:00来接孩子。",
+            "Please collect at 17:00. Art finishes at 17:15.",
+        ):
+            self.assertEqual(read(n, "17:00"), ("ask", "sequence"), n)
+            self.assertEqual(read(n, "17:15")[0], "ask", n)
+        for time in ("16:45", "17:00"):
+            self.assertEqual(
+                read(f"Practice ends at {time}, pickup at 17:00.", "17:00")[0], "17:00"
+            )
