@@ -38,12 +38,30 @@ class Notices(unittest.TestCase):
         self.assertEqual(read("本场比赛 15:10 来接。")[0], "15:10")
 
     def test_unsettled(self):
-        for note in ["Proposed pickup", "Draft", "Waiting for approval", "Around", "暂按", "拟定", "也没定"]:
+        for note in ["Proposed pickup", "Draft", "Around", "暂按", "拟定", "也没定"]:
             self.assertEqual(read(note + " 15:10"), ("ask", "pending"))
         for text in ["Collect by 15:10", "15:10 at the earliest", "最晚 15:10", "请于 15:10 之后来接"]:
             self.assertEqual(read(text), ("ask", "limit"))
         self.assertEqual(read("Collect from 15:10 to 15:35."), ("ask", "window"))
         self.assertEqual(read("Pickup changed from 14:40 to 15:10.")[0], "15:10")
+
+    def test_approval_is_a_condition(self):
+        for note in [
+            "15:10 requires the head's approval.",
+            "15:10 still needs parental consent.",
+            "Waiting for approval of 15:10.",
+            "15:10 接，等学校同意。",
+            "15:10 接，还需值班老师确认。",
+            "打算改为 15:10 来接。",
+            "请 15:10 来接，教练未批准。",
+        ]:
+            self.assertEqual(read(note), ("ask", "approval"), note)
+        for note in [
+            "The new pickup at 15:10 has been approved.",
+            "校方已同意改为 15:10 接。",
+            "15:10 来接，已确认。",
+        ]:
+            self.assertEqual(read(note)[0], "15:10", note)
 
     def test_cancelled_transport_with_obligation(self):
         for note in [

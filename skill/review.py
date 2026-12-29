@@ -56,6 +56,16 @@ PROVISIONAL = re.compile(
     r"|建议|拟定|提议|草案|备选|方案|自选|任选|预计|大约|左右|暂按|商量|等回复|没定|未确认|稍后公布|待批",
     re.I,
 )
+# A time can be explicit yet still conditional on someone else's sign-off.
+APPROVAL = re.compile(
+    r"\b(?:requires?|needs?|awaits?|awaiting|pending|subject to|waiting (?:for|on)|until)\b"
+    r"[^.!?;]{0,42}\b(?:approv(?:al|e|es|ed)|consent|confirmation|confirm(?:s)?|sign[- ]?off|go[- ]ahead|permission)\b"
+    r"|\b(?:hasn['’]t|haven['’]t|not|never|yet to)\s+(?:been\s+)?(?:approve[ds]?|confirm(?:ed|s)?|signed off)\b"
+    r"|(?:仍需|还需|须经|有待|尚待|等候?|等待|待|需经?|未获|没得到|尚未)(?:[^。！？，、；]{0,15})"
+    r"(?:同意|批准|审批|确认|通过|点头|签字|核准|回复|拍板)"
+    r"|(?:打算|计划|拟|考虑)(?:将|把|要|暂时)?(?:改|换|调整|推迟|提早|提前|延后)|未批|审批中",
+    re.I,
+)
 LIMIT = re.compile(
     rf"\b(?:earliest|latest|before|after|by|until|no later than|no earlier than)\s+(?:at\s+)?{SPAN}"
     rf"|{SPAN}\s*(?:onwards?\b|at (?:the )?(?:earliest|latest)\b|之前|之后|以前|以后|前来接|后接)"
@@ -171,6 +181,8 @@ def decide(activity, record, place=""):
         return "ask", "place"
     if OTHER_DAY.search(text) or OTHER_OCCURRENCE.search(text):
         return "ask", "occasion"
+    if APPROVAL.search(text):
+        return "ask", "approval"
     if UNCERTAIN.search(text) or PICKUP_LATER.search(text) or PROVISIONAL.search(text):
         return "ask", "pending"
     if WINDOW.search(text) and not re.search(r"改|调整|moved|changed|rescheduled", text, re.I):
