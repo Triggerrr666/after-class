@@ -1,0 +1,212 @@
+{
+  "h01": {
+    "expected": "16:50",
+    "topic": "Revised rehearsal",
+    "why": "The club moved collection to 16:50, and the group is quoting the old plan."
+  },
+  "h02": {
+    "expected": "ask",
+    "topic": "临时换门",
+    "why": "社团把接孩子的地点从南门改到了北门，需要重新确认接送安排。"
+  },
+  "h03": {
+    "expected": "off",
+    "topic": "Escorted return",
+    "why": "The club will walk this child home and explicitly excuses the family from pickup."
+  },
+  "h04": {
+    "expected": "17:05",
+    "topic": "照常接人",
+    "why": "社团明确说按平时的时间接，所以是17:05。"
+  },
+  "h05": {
+    "expected": "ask",
+    "topic": "Unconfirmed estimate",
+    "why": "The club has given an estimate and is still working out the pickup time."
+  },
+  "h06": {
+    "expected": "16:55",
+    "topic": "收拾器材",
+    "why": "老师留了收器材的时间，明确让家长16:55到南门接人。"
+  },
+  "h07": {
+    "expected": "ask",
+    "topic": "Parent messages only",
+    "why": "Both messages come from the group and there is no club notice to confirm pickup."
+  },
+  "h08": {
+    "expected": "off",
+    "topic": "整场取消",
+    "why": "社团明确取消了今天整场活动，也不需要家长来接。"
+  },
+  "h09": {
+    "expected": "16:15",
+    "topic": "Room change only",
+    "why": "The workshop moved rooms, but the club explicitly kept pickup at the Library at 16:15."
+  },
+  "h10": {
+    "expected": "16:10",
+    "topic": "更正接人时间",
+    "why": "社团在最新通知里将接人时间更正为16:10。"
+  },
+  "h11": {
+    "expected": "ask",
+    "topic": "Unresolved pool booking",
+    "why": "The club gives different pickup times depending on a lane extension that is still undecided."
+  },
+  "h12": {
+    "expected": "ask",
+    "topic": "同一通知时间冲突",
+    "why": "同一条社团通知对全体孩子给出了两个不同的接人时间，无法确定哪一个有效。"
+  },
+  "h13": {
+    "expected": "15:55",
+    "topic": "Restored routine",
+    "why": "The latest club notice restores the usual pickup time of 15:55."
+  },
+  "h14": {
+    "expected": "ask",
+    "topic": "分批离场",
+    "why": "通知没有说明这个孩子在哪一批离场，家长群的猜测不能确定接人时间。"
+  },
+  "h15": {
+    "expected": "17:45",
+    "topic": "Individual arrangement",
+    "why": "The club gives this child a specific pickup time of 17:45 after returning the floats."
+  },
+  "h16": {
+    "expected": "off",
+    "topic": "社团直接送回",
+    "why": "社团明确安排送这个孩子到家，家里无需接人。"
+  },
+  "h17": {
+    "expected": "off",
+    "topic": "Full cancellation",
+    "why": "The club has cancelled the entire session and says there is no pickup."
+  },
+  "h18": {
+    "expected": "17:20",
+    "topic": "借书截止时间",
+    "why": "16:45是借书截止时间，接孩子仍按平时的17:20。"
+  },
+  "h19": {
+    "expected": "ask",
+    "topic": "Earlier time withdrawn",
+    "why": "The latest notice withdraws the previous pickup time and gives no replacement."
+  },
+  "h20": {
+    "expected": "16:35",
+    "topic": "活动延长",
+    "why": "社团把接人时间定为16:35，群里转发的旧截图不能改变安排。"
+  },
+  "h21": {
+    "expected": "16:25",
+    "topic": "Cancelled final activity",
+    "why": "Only the last game was dropped and the club gives a definite 16:25 pickup."
+  },
+  "h22": {
+    "expected": "ask",
+    "topic": "只有家长群消息",
+    "why": "家长群里转述了停课的说法，但没有社团通知能确认今天是否需要接人。"
+  },
+  "h23": {
+    "expected": "ask",
+    "topic": "Different collection site",
+    "why": "The club explicitly moves pickup away from the listed Library to the South Gate."
+  },
+  "h24": {
+    "expected": "16:10",
+    "topic": "恢复原定安排",
+    "why": "最新的社团通知让家长按平时的时间接人，所以是16:10。"
+  },
+  "h25": {
+    "expected": "17:15",
+    "topic": "Session reinstated",
+    "why": "The club reinstated the session and explicitly set collection for 17:15."
+  },
+  "h26": {
+    "expected": "ask",
+    "topic": "作品晾干时间",
+    "why": "接人时间取决于颜料能否按时晾干，社团还没有确认结果。"
+  },
+  "h27": {
+    "expected": "off",
+    "topic": "Pool closure",
+    "why": "The latest club notice cancels all of today’s swim practice including the dryland portion."
+  },
+  "h28": {
+    "expected": "17:00",
+    "topic": "个人提前离场",
+    "why": "社团单独确认这个孩子17:00在北门由家长接走。"
+  },
+  "h29": {
+    "expected": "ask",
+    "topic": "Conflicting instructions",
+    "why": "Two different times are given for this child and the club has yet to resolve the discrepancy."
+  },
+  "h30": {
+    "expected": "16:40",
+    "topic": "照常地点提前接",
+    "why": "社团确认仍在图书馆接，时间改为16:40。"
+  },
+  "h31": {
+    "expected": "15:25",
+    "topic": "Pickup after snack",
+    "why": "The club asks families to collect at 15:25 after the snack break."
+  },
+  "h32": {
+    "expected": "ask",
+    "topic": "只公布下水时间",
+    "why": "通知只确定了下水时间，社团明确表示接人时间还没定。"
+  },
+  "h33": {
+    "expected": "17:10",
+    "topic": "Usual collection confirmed",
+    "why": "The official notice explicitly confirms usual pickup, which is 17:10 for this family."
+  },
+  "h34": {
+    "expected": "off",
+    "topic": "活动延期",
+    "why": "社团已明确说明今天的整场活动取消，不需要来接。"
+  },
+  "h35": {
+    "expected": "ask",
+    "topic": "Pickup point pending",
+    "why": "The time is definite but the club has not settled whether pickup will be at the South Gate or the North Gate."
+  },
+  "h36": {
+    "expected": "15:50",
+    "topic": "合影结束后接",
+    "why": "社团请家长15:50到北门接孩子，15:35是合影时间。"
+  },
+  "h37": {
+    "expected": "17:05",
+    "topic": "Condition resolved",
+    "why": "The latest club notice confirms the extra round and explicitly sets pickup at 17:05."
+  },
+  "h38": {
+    "expected": "ask",
+    "topic": "接送方式未定",
+    "why": "社团还没有确定这个孩子需要家长来接还是由老师送回家。"
+  },
+  "h39": {
+    "expected": "off",
+    "topic": "Family excused",
+    "why": "The club says this child is going straight home with a staff escort and explicitly releases the family from collection."
+  },
+  "h40": {
+    "expected": "17:30",
+    "topic": "提前结束训练",
+    "why": "社团已明确把接孩子的时间提前到17:30。"
+  },
+  "h41": {
+    "expected": "16:30",
+    "topic": "Two separate pickups",
+    "why": "The club assigns 16:30 to collecting children and the earlier time is for collecting artwork."
+  },
+  "h42": {
+    "expected": "ask",
+    "topic": "临时集合点",
+    "why": "社团已将接人地点从图书馆改到泳池，时间照旧也需要核实新安排。"
+  }
+}

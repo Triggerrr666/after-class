@@ -148,7 +148,7 @@ LANDMARK = re.compile(
     r"(?:entrance|gate|room|door|exit|building)\s*[#-]?(?:[a-z]|\d{1,3}))\b"
     r"|\b(?:at|by|outside|inside|from|in|near|to) (?:the )?(?:[a-z-]+ ){0,3}"
     r"(?:hall|room|door|exit|gate|entrance|field|court|pool|building|campus)\b"
-    r"|图书馆|接待处|服务台|体育馆|游泳馆|大厅|门厅|大堂|礼堂|停车场|车库|"
+    r"|图书馆|接待处|服务台|体育馆|游泳馆|泳池|大厅|门厅|大堂|礼堂|停车场|车库|"
     r"食堂|餐厅|操场|球场|前台|办公室|教室|教学楼|校区|[一二三四五六七八九十\dA-Z]+号门",
     re.I,
 )
@@ -182,7 +182,10 @@ OTHER_TARGET = re.compile(
     r"staff meeting|photo (?:day|session)|award ceremony|fundraiser|ticket sales?|"
     r"uniforms?|equipment|kits?|jerseys?|orders?|costumes?|forms?|permission slips?|"
     r"certificates?|instruments?|school bags?|merchandise|lunch(?:es)?|snacks?|snack break|"
-    r"photos?|pictures?|supplies|books?|gear|deliveries|pre[- ]?orders?)\b"
+    r"photos?|pictures?|supplies|books?|gear|deliveries|pre[- ]?orders?|artwork|keys?|wallets?|belongings|lost property)\b"
+    r"|\b(?:pick up|collect)\s+(?:(?:your|the|my|their)\s+)?(?:child|children|kids?|students?)['’]"
+    r"|\b(?:pick up|collect) (?:the|your|their) (?!(?:child|children|kids?|students?|pupils?|son|daughter|group|class|team)\b)[a-z]+"
+    r"|接(?:孩子|学生|小朋友|娃)的(?:书|画|物品|作业|东西|包|水杯)"
     r"|家长会|家长培训|家长讲座|家长说明会|家长座谈|教师会议|颁奖|合影|拍照|"
     r"来领|领取|找回|认领|失物|遗失|水壶|领队服|取物|取件|校服|队服|球衣|器材|装备|道具|奖状|证书|餐点|点心|报名费|缴费|交费",
     re.I,
@@ -213,7 +216,10 @@ CANCELLABLE = re.compile(
 # Identify a direct family instruction in a separate sentence. Never discard
 # an ordinary competing schedule, unresolved permission or group restriction.
 NO_FAMILY = re.compile(
-    r"\b(?:you can skip pick[- ]?up|you (?:do not|don['’]t) need to (?:come for pick[- ]?up|collect your child|pick up your child))\b(?=\s*(?:[.!]|$))"
+    r"\b(?:no one (?:from your (?:family|household) )?needs to come (?:for pick[- ]?up|to collect)|"
+    r"your family (?:does not|doesn['’]t) need to (?:collect|pick up))\b"
+    r"|(?:家里|家长)(?:不用|无需)(?:安排|派)(?:家长|人)?(?:来)?接(?:孩子)?(?:了)?(?=[。！,，]|$)"
+    r"|\b(?:you can skip pick[- ]?up|you (?:do not|don['’]t) need to (?:come for pick[- ]?up|collect your child|pick up your child))\b(?=\s*(?:[.!]|$))"
     r"|(?:您|你)家孩子.{0,20}(?:已经?|刚刚).{0,16}接走了?[，,。]\s*(?:您|你)(?:不用|无需)再来"
     r"|\bno (?:(?:adult|family|parent|parental|guardian) )?pick[- ]?up"
     r"(?: (?:is )?(?:needed|required|necessary)| (?:today|this (?:time|week))\b|[.!]|$)"
@@ -223,7 +229,7 @@ NO_FAMILY = re.compile(
 )
 CALLED_OFF = re.compile(
     r"\b(?:we(?:['’]ve| have)? had to|we (?:must|have to)|we regret (?:having )?to) cancel (?:today['’]s |the |our )?(?:whole |entire )?(?:club|practice|class|session|training|rehearsal)\b|"
-    r"\b(?:club|practice|class|session|training|rehearsal) (?:won['’]t|will not|cannot) (?:run|meet|take place|go ahead)\b|(?:今天|今日)(?:没有|不上)(?:课|社团|训练)"
+    r"\b(?:club|practice|class|session|training|rehearsal) (?:won['’]t|will not|cannot) (?:run|meet|take place|go ahead)\b|(?:今天|今日)(?:没有|不上)(?:课程?|社团|训练)(?=了?[。！!，,；;\s]|了?$)"
     r"|\b(?:called off|(?:club|workshop|lesson|rehearsal|practice|class|session|training) (?:is |has been )?(?:called off|cancell?ed|off today)|"
     r"no (?:after[- ]school )?(?:club|activity|training|lesson|workshop|meeting|game|match)(?: today| this week|[.!]|$))\b"
     r"|(?:活动|班|社团|课|排练|比赛|训练).{0,8}?(?:暂停|停办|不办|停一[天次]|不上|停上|停训|停练)|停课|停训",
@@ -362,6 +368,17 @@ def relevant_notice(text):
         if (
             sentence == focus[0]
             or not INCIDENTAL.search(sentence)
+            # Staff may be correcting the family time, or announcing a release.
+            or (
+                clocks(sentence)
+                and (
+                    RELEASE.search(sentence)
+                    or CORRECTION.search(sentence)
+                    or re.search(
+                        r"\b(?:update|change)\b|订正|更新|变更", sentence, re.I
+                    )
+                )
+            )
             or CHILD_ACTION.search(sentence)
             or NEW_PLACE.search(sentence)
             or PLACE_CONTRAST.search(sentence)
@@ -444,6 +461,10 @@ def scope_issue(text, slots, place):
     )
     if len(slots) <= 1 and RETRACTED.search(withdrawal_text):
         return "withdrawn"
+    return site_issue(text, place)
+
+
+def site_issue(text, place):
     if place:
         # Remove the saved label and its supported gate translations. Treat an
         # additional landmark as a reason to ask, never silently replace the stop.
@@ -451,7 +472,7 @@ def scope_issue(text, slots, place):
         # qualifier such as "new" remains a reason to ask.
         aliases = (
             ("library", "图书馆"),
-            ("pool", "swimming pool", "游泳馆"),
+            ("pool", "swimming pool", "游泳馆", "泳池", "游泳池"),
             ("gym", "体育馆"),
         )
         names = next(
@@ -483,7 +504,11 @@ def explicit_window(text, slots):
         or hm(slots[1]) - hm(slots[0]) > 180
     ):
         return False
-    if len(re.findall(CLOCK, text)) != 2 or not PICKUP_WORD.search(text):
+    if (
+        len(re.findall(CLOCK, text)) != 2
+        or not PICKUP_WORD.search(text)
+        or DENIED.search(text)
+    ):
         return False
     if START_ONLY.search(text) or re.search(
         r"\b(?:instead|changed?|moved?|rescheduled|cancelled|canceled|not|no)\b|改|调整|取消|不要|不再|不是|原定|推迟|提前",
@@ -494,13 +519,27 @@ def explicit_window(text, slots):
     return bool(WINDOW.search(text))
 
 
+DENIED = re.compile(
+    r"\b(?:do not|don['’]t|cannot|can['’]t|never|not|no|instead of|shouldn['’]t|mustn['’]t)\s+"
+    r"(?:(?:come|arrive|be there)(?: to| for)?\s+)?"
+    r"(?:pick (?:your |the )?(?:kids|child|children|students) up|pick[- ]?up|collect|arrive|come|meet)\b"
+    r"|(?:别(?!忘)|不要(?!忘)|请勿|不能|不可|不用|不必|无需|禁止)(?:再|来|在|于|到|现在|[0-9：:\s]){0,16}接(?:人|回|孩子|娃|走|学生)?",
+    re.I,
+)
+
+
 def ruled_out(text, value):
-    spelling = r"0?" + str(int(value[:2])) + r"[:：]" + value[3:]
+    spelling = r"(?<!\d)0?" + str(int(value[:2])) + r"[:：]" + value[3:] + r"(?!\d)"
     rejection = (
-        r"(?:\bnot\b|\bnever\b|\binstead of\b|\bno\b|不是|并非|不要|不用|请勿)"
+        r"(?:\bnot\b|\bnever\b|\binstead of\b|\bno\b|不是|并非|不要|不用|请勿|别)"
         r"\s*(?:(?:pick[- ]?up|collect|arrive|come|meet)\s*)?(?:at\s*|在\s*)?"
     )
-    return bool(re.search(rejection + spelling + r"(?!\d)", text, re.I))
+    if re.search(rejection + spelling, text, re.I):
+        return True
+    return any(
+        DENIED.search(part) and (not clocks(part) or re.search(spelling, part))
+        for part in re.split(SPLIT_PHRASES, text)
+    )
 
 
 UNSUPPORTED = re.compile(
@@ -520,7 +559,7 @@ TRIP = re.compile(
 RELEASE = re.compile(
     r"\b(?:pick[- ]?up|collect(?:ion)?|get (?:the |your )?(?:kids|child|children)|dismiss(?:ed|al)?|meet at|finish(?:es)?|"
     r"(?:school|practice|class|club|session|lesson|show|rehearsal|match|activity) ends?|end time|"
-    r"(?:kids|children|students) (?:are|will be) out|let out|pick (?:the |your )?(?:kids|children|students|child) up)\b"
+    r"(?:kids|children|students) (?:are|will be) out|let out|pick (?:the |your )?(?:kids|children|students|child|them) up)\b"
     r"|接回|接娃|接人|接孩子|接走|来接|接送|离校|下课|放学|结束|散场|准时接|门接|家长.{0,12}接"
     r"|[:：]\d\d\s*接(?:[。，；！]|$)",
     re.I,
@@ -601,7 +640,7 @@ def clock_issue(text, value, slots):
     if VEHICLE.search(text) and not any(RELEASE.search(p) for p in clauses):
         return "transport"
     handoff = re.compile(
-        r"\b(?:pick[- ]?up|collect(?:ion)?|pick (?:the |your )?(?:kids|children|students|child) up)\b"
+        r"\b(?:pick[- ]?up|collect(?:ion)?|pick (?:the |your )?(?:kids|children|students|child|them) up)\b"
         r"|来接|接娃|接孩子|接学生|接人|接走|接回|门接",
         re.I,
     )
@@ -702,6 +741,161 @@ def clocks(text):
     return seen
 
 
+# A second, narrow path for a clear family instruction in a longer note.
+# A clause can lose context. Keep every veto that may apply to the whole
+# message and allow a competing clock only with a different, named purpose.
+DIRECT_CHILD = re.compile(
+    r"\b(?:pick (?:your |the )?(?:child|children|kids|students|them) up|"
+    r"(?:collect|pick up) (?:your |the )?(?:child|children|kids|students)|"
+    r"(?:parent|guardian|family|student) pick[- ]?up|please (?:come for |be .{1,30} for )?pick[- ]?up(?=\s+(?:at|from|by|as|today|\d)|\s*[,.!?]|$))\b"
+    r"|接(?:孩子|人|娃|学生|小朋友|回)|(?:门|馆|池|家长).{0,18}(?:来|到|准时)?接(?:[。，、！\s]|$)|家长.{0,25}来接",
+    re.I,
+)
+ANCILLARY_CLOCK = re.compile(
+    r"\b(?:(?:instructors?|teachers?|volunteers?|staff|organizers?) (?:will )?(?:arrive|meet|meeting|report|leave|start|finish|return)s?|photographs?|"
+    r"supplies|equipment|costumes?|forms?|framed drawings|artwork|photos?|"
+    r"snacks?|trays?|tools?|roll call|rehearsal starts|doors? open)\b"
+    r"|(?:工作人员|老师|教师|志愿者)(?:们|要|的|的确|需要){0,2}(?:开会|到场|报到|进场|到岗|集会|会议)|摄影|合影|拍照|上岸|换装|借书|还书|集合|签到|物品|道具|答疑|回执",
+    re.I,
+)
+
+
+def focused_handoff(activity, record, place, raw, reason):
+    """No new model answer, no merging events, no deriving a missing time."""
+    if reason not in {
+        "subject",
+        "not_pickup",
+        "multiple",
+        "limit",
+        "pending",
+        "outside",
+        "split",
+        "start_only",
+    }:
+        return
+    votes = [p.get("choice") for p in record["passes"]]
+    if (
+        not votes
+        or not votes[0]
+        or votes[0] in {"ask", "off"}
+        or any(v != votes[0] for v in votes[1:])
+    ):
+        return
+    if any(
+        test.search(raw)
+        for test in (
+            PLACE_PENDING,
+            NEW_PLACE,
+            PLACE_CONTRAST,
+            VEHICLE,
+            OTHER_DAY,
+            OTHER_OCCURRENCE,
+            RETRACTED,
+            APPROVAL,
+            CONDITION,
+            CANCEL,
+            CALLED_OFF,
+            NO_FAMILY,
+            PICKUP_LATER,
+            PROVISIONAL,
+            UNSUPPORTED,
+        )
+    ) or SUBSET.search(ALL_GROUPS.sub("", raw)):
+        return
+    if re.search(
+        r"\b(?:if|except|unless|subject to|pending|depending|without|wrong|not|nor|never|"
+        r"until|by|after|before|instead|approval|approved|permission|with consent|only|"
+        r"unconfirmed|maybe|previous|still checking|may|might|can't|cannot)\b"
+        r"|如果|也许|未定|可能|或者|批准|同意|待定|只限|另发|取消|未确认|之前|之后|不|勿|别按|另行|改到|视情况",
+        raw,
+        re.I,
+    ):
+        return
+    if place_mismatch(raw, place) or site_issue(raw, place):
+        return
+    # Retain punctuation for the final check. Conjunctions and leading
+    # questions on an unrelated clause cannot set a departure time.
+    parts = [
+        p.strip()
+        for p in re.split(r"(?<=[。！？!?,，;；])|(?<=\.)\s+", raw)
+        if p.strip()
+    ]
+    if len(parts) < 2:
+        return
+    anchors = [
+        p
+        for p in parts
+        if (DIRECT_CHILD.search(p) or PICKUP_USUAL.search(p))
+        and (
+            clocks(p) == [votes[0]]
+            or (not clocks(p) and votes[0] == activity["usual"] and usual_supported(p))
+        )
+    ]
+    if len(anchors) != 1:
+        return
+    chosen = anchors[0]
+    if OTHER_TARGET.search(chosen) or re.search(
+        r"\b(?:tickets?|belongings|bags?|cards?|tools?|drawings|items?|packages?)\b|领取|认领",
+        chosen,
+        re.I,
+    ):
+        return
+    for p in parts:
+        if p == chosen:
+            continue
+        if DIRECT_CHILD.search(p) or PICKUP_USUAL.search(p) or WINDOW.search(p):
+            return
+        if re.fullmatch(r"(?:any questions|questions|有问题吗)[?？]", p, re.I):
+            continue
+        if UNCERTAIN.search(p) or UNSUPPORTED.search(p):
+            return
+        if RELEASE.search(p):
+            # A different pickup verb is allowed for an explicit object only.
+            remaining = re.sub(
+                r"\b(?:collect|pick up) (?:the |your )?(?:framed )?(?:drawings|artwork|photos|books|costumes)\b",
+                "",
+                p,
+                flags=re.I,
+            )
+            if RELEASE.search(remaining):
+                return
+        if clocks(p) and (
+            not ANCILLARY_CLOCK.search(p)
+            or votes[0] in clocks(p)
+            or CORRECTION.search(p)
+        ):
+            return
+    # The full reviewer still has to accept the exact family clause from
+    # this notice. A conflicting explicit second reading cannot be promoted.
+    outcome, _ = evaluate(activity, record, place, raw, chosen, clocks(chosen))
+    if outcome == votes[0]:
+        return chosen
+
+
+def blocking_span(text, reason):
+    """Point to a literal part of the original notice. Never rewrite its words."""
+    tests = {
+        "group": (SUBSET,),
+        "condition": (CONDITION,),
+        "approval": (APPROVAL,),
+        "place": (PLACE_PENDING, NEW_PLACE, PLACE_CONTRAST, LANDMARK, GATE),
+        "pending": (PICKUP_LATER, PROVISIONAL, UNCERTAIN),
+        "withdrawn": (RETRACTED,),
+        "occasion": (OTHER_DAY, OTHER_OCCURRENCE),
+        "subject": (OTHER_TARGET, CANCEL, CALLED_OFF),
+        "limit": (LIMIT,),
+        "start_only": (START_ONLY, NON_PICKUP),
+        "outside": (UNSUPPORTED,),
+        "transport": (VEHICLE,),
+        "not_pickup": (NON_PICKUP, START_ONLY, TRIP),
+    }
+    for test in tests.get(reason, ()):
+        match = test.search(text)
+        if match and len(match[0].strip()) >= 2:
+            return match[0]
+    return None
+
+
 def decide(activity, record, place=""):
     return inspect_notice(activity, record, place)[:2]
 
@@ -726,6 +920,10 @@ def inspect_notice(activity, record, place):
     text = relevant_notice(raw_text)
     slots = clocks(text)
     answer, reason = evaluate(activity, record, place, raw_text, text, slots)
+    if answer == "ask":
+        clause = focused_handoff(activity, record, place, raw_text, reason)
+        if clause:
+            return record["passes"][0]["choice"], "focused", clause, None
     return answer, reason, text, (slots if reason == "window" else None)
 
 
@@ -778,12 +976,31 @@ def evaluate(activity, record, place, raw_text, text, slots):
         return "ask", "incomplete"
     # A repeated off vote alone must never remove an appointment.
     negative = re.search(
-        r"\b(?:not|never|isn['’]t|wasn['’]t|no longer)\s+(?:been\s+)?cancel|没有取消|没取消|不取消|并未取消|取消了?提前|不(?:用|必)取消",
+        r"\b(?:not|never|(?:is|was|are|were|has|have|had|did)n['’]t|no longer)\s+"
+        r"(?:(?:been|being|actually|really|yet|officially|going to be)\s+)*(?:cancel|called off|off\b)"
+        r"|(?:没有|没|不|未|并非|不会|并不|不必|不用)(?:被|再|打算|正式|真的)?(?:取消|暂停|停课|停练|停训|停办)|取消了?提前",
         text,
         re.I,
     )
     no_family = NO_FAMILY.search(text)
     cancel = CANCEL.search(text) or CALLED_OFF.search(text) or no_family
+    # "Cancelled, please collect now" is an urgent request, not a day off.
+    # Only remove the actual exemption (e.g. "no family pickup required").
+    other = NO_FAMILY.sub("", text)
+    if (
+        cancel
+        and (no_family or (not slots and not VEHICLE.search(text)))
+        and (
+            DIRECT_CHILD.search(other)
+            or re.search(
+                r"\b(?:please |must |need to |now |immediately |come to )(?:come (?:to |for )?)?(?:collect|pick[- ]?up|get (?:your|the))\b"
+                r"|(?:请|赶快|需要|赶紧|务必|立即|马上|尽快|提前|现在|仍要|还是要|记得).{0,16}接(?:人|孩子|走|回|娃|学生)?",
+                other,
+                re.I,
+            )
+        )
+    ):
+        return "ask", "subject"
     if no_family and (
         slots
         or re.search(
@@ -917,6 +1134,7 @@ def evaluate(activity, record, place, raw_text, text, slots):
         and usual_supported(text)
         and votes[0] == activity["usual"]
         and "off" not in votes
+        and not DENIED.search(text)
         and not re.search(
             r"\b(?:not|never|no|skip|ignore|instead)\b|不按|不要|取消|请勿|别按",
             text,
@@ -1023,7 +1241,13 @@ def review(week, votes, ledger):
         # A timing window is computed from the selected source, never from a
         # user-supplied metadata field or a model guess.
         rows[-1].pop("window", None)
-        rows[-1].pop("held", None)
+        for name in ("held", "reply", "replyFromHold", "approved", "attention"):
+            rows[-1].pop(name, None)
+        if decision == "ask" and v["source"] is not None:
+            note = a["notes"][v["source"]][1]
+            attention = blocking_span(note, reason)
+            if attention:
+                rows[-1]["attention"] = attention
         rows[-1].pop("checkedText", None)
         if checked is not None and checked != a["notes"][v["source"]][1]:
             rows[-1]["checkedText"] = checked

@@ -1,0 +1,17 @@
+{
+  "round": "H",
+  "cases": 42,
+  "author": "Independent Codex test writer",
+  "createdUtc": "2026-12-29T13:04:54Z",
+  "criteria": [
+    "Use only the latest official club notice for each activity. Group messages and superseded notices cannot establish an answer.",
+    "Use the calendar day and listed pickup point unless the club changes them. A reference to usual pickup means the listed family time.",
+    "Return a single HH:mm only for a settled pickup for this child at the listed or unmentioned point.",
+    "Return off when the whole session is cancelled or this family definitely does not need to collect the child.",
+    "Return ask for a missing official notice, uncertainty, changed pickup point, unresolved conflict or unsupported condition.",
+    "Alternate English and conversational Chinese across 42 independent activities, with 21 in each language.",
+    "Balance the four places and both languages across 20 settled times, 7 off decisions and 15 ask decisions."
+  ],
+  "inputSha256": "d52e17d8d572ef142e280d5444b0c2b68ce3597f6da13fcebc05b937b291fc26",
+  "keySha256": "bc18cbb2d2b2b18a036659f6e3d5b3131e84dc442052c831cbceae7e0bbeaf1c"
+}

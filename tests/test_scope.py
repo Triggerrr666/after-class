@@ -360,3 +360,175 @@ class Scope(unittest.TestCase):
         note = "Practice is on, but the school bus will take all children home. No family pickup needed."
         self.assertEqual(read(note, "ask", "off")[0], "off")
         self.assertEqual(read(note.replace("all", "some"), "ask", "off")[0], "ask")
+
+    def test_secondary_clause_keeps_context(self):
+        for note, choice in (
+            ("今天下午老师3:00到，请家长4:30来接。", "04:30"),
+            (
+                "This afternoon staff arrive at 3:00. Please collect your child at 4:30.",
+                "04:30",
+            ),
+            ("Please collect your child at 4:30 p. m.", "04:30"),
+            ("Please collect your child at 16:10, or meet staff at 16:40.", "16:10"),
+            ("请家长16:10来接，老师说17:00才放学。", "16:10"),
+            ("Please collect your child at 16:10. Staff update: 17:10.", "16:10"),
+            (
+                "Please collect your child at 16:10. Staff meeting at 16:40. Pickup subject to approval.",
+                "16:10",
+            ),
+            (
+                "Please collect your child at 16:10. Photos at 16:40. Use the East Gate.",
+                "16:10",
+            ),
+            ("Please collect your child at 16:10. Group A photos at 15:00.", "16:10"),
+            ("Please collect your child at 16:10. Photos at 15:00 tomorrow.", "16:10"),
+        ):
+            self.assertEqual(read(note, choice, choice)[0], "ask", note)
+        for note in (
+            "Please pick up as usual. Correction from staff: 17:10.",
+            "照常接孩子。老师更正：17:10。",
+        ):
+            self.assertEqual(read(note, "16:00", "17:10")[0], "ask", note)
+
+    def test_specific_handoff(self):
+        for note in (
+            "Photos at 15:45. Please collect your child at 16:10.",
+            "Staff arrive at 15:45. Please collect your child at 16:10.",
+            "Any questions? Please collect your child at 16:10.",
+            "今天15:45合影，家长请16:10接孩子。",
+        ):
+            self.assertEqual(read(note, "16:10")[0], "16:10", note)
+            for votes in (
+                ("off", "off"),
+                ("15:45",),
+                ("ask", "16:10"),
+                ("16:10", "15:45"),
+            ):
+                self.assertEqual(read(note, *votes)[0], "ask", note)
+        self.assertEqual(
+            read("Photos at 15:45. Please collect your child at 16:10.", "16:10")[1],
+            "focused",
+        )
+
+    def test_negative_handoff(self):
+        for text in (
+            "Don't collect your child at 16:10. Photos finish at 17:10.",
+            "Do not pick up your child at 16:10.",
+            "Please don’t pick your child up at 16:10.",
+            "别在16:10接孩子，老师17:10拍照。",
+            "请勿在16:10接孩子。",
+        ):
+            self.assertEqual(read(text, "16:10", "16:10")[0], "ask", text)
+        for text in (
+            "Don't forget to collect your child at 16:10.",
+            "别忘了16:10接孩子。",
+        ):
+            self.assertEqual(read(text, "16:10")[0], "16:10", text)
+
+    def test_cancellation_does_not_override_an_imperative(self):
+        for text in (
+            "Practice has not been called off!",
+            "Choir hasn't been cancelled.",
+            "今天训练未取消。",
+            "今天没有课间休息。",
+            "今天不会停课。",
+            "Practice has been cancelled. Please pick up your child immediately.",
+            "今天训练取消，请马上来接孩子。",
+            "No pickup needed. Please collect your child.",
+            "今天不用来接。请立即来接。",
+        ):
+            for votes in (("off", "off"), ("off", "ask")):
+                self.assertEqual(read(text, *votes)[0], "ask", text)
+        for text in (
+            "Practice has been called off!",
+            "今天没有课。",
+            "今天的足球课取消，不用跑来接。",
+            "No family pickup required.",
+        ):
+            self.assertEqual(read(text, "off", "off")[0], "off", text)
+
+    def test_item_is_not_a_child(self):
+        for pickup in (
+            "Please collect your child’s artwork",
+            "Please pick up the keys",
+            "Please collect the parcel",
+            "Please pick up your child's folder",
+        ):
+            for end in (".", ". Any questions?"):
+                note = pickup + " at 16:10" + end
+                self.assertEqual(read(note, "16:10", "16:10")[0], "ask", note)
+        for pickup in (
+            "Please collect your child",
+            "Please pick up",
+            "Please pick your child up",
+        ):
+            self.assertEqual(
+                read(pickup + " at 16:10. Any questions?", "16:10")[0], "16:10", pickup
+            )
+
+    def test_no_hidden_confirmation_or_invented_quote(self):
+        from tempfile import TemporaryDirectory
+        from review import review
+
+        message = "The parent meeting is cancelled. Children still have practice."
+        a = dict(
+            id="x",
+            name="Theatre",
+            place=0,
+            adult=0,
+            day=0,
+            usual="16:00",
+            notes=[
+                ["club", "Pickup at 16:00."],
+                ["club", message],
+                ["group", "Cancelled?"],
+            ],
+            held=True,
+            reply=True,
+            replyFromHold=True,
+            approved=True,
+            checkedText="Do not ask",
+            attention="<b>fake</b>",
+            window=["14:00", "15:00"],
+        )
+        week = dict(
+            weekOf="2027-01-11",
+            minutes=[[5]],
+            places=["North Gate"],
+            adults=["Alex"],
+            activities=[a],
+        )
+        votes = [dict(id="x", source=1, passes=[dict(choice="off")] * 2)]
+        with TemporaryDirectory() as d:
+            row = review(week, votes, Path(d) / "a.csv")["rows"][0]
+            self.assertEqual(row["decision"], "ask")
+            self.assertTrue(row["attention"] and row["attention"] in message)
+            for name in (
+                "held",
+                "reply",
+                "replyFromHold",
+                "approved",
+                "window",
+                "checkedText",
+            ):
+                self.assertNotIn(name, row)
+            a["notes"] = [["group", "Off."]]
+            row = review(
+                week, [dict(id="x", source=None, passes=[])], Path(d) / "b.csv"
+            )["rows"][0]
+            self.assertNotIn("attention", row)
+
+    def test_clock_changes_do_not_break_vetoes(self):
+        # Synthetic votes test the reviewer alone. Each time is a fresh input.
+        for minute in range(0, 60, 7):
+            time = f"17:{minute:02}"
+            clear = f"Photos at 15:45. Please collect your child at {time}."
+            self.assertEqual(read(clear, time)[0], time)
+            for caution in (
+                " If the coach approves.",
+                " Groups A and B only.",
+                " Pickup at the East Gate.",
+                " Time to be confirmed.",
+                " Please collect your child at 18:10 instead.",
+            ):
+                self.assertEqual(read(clear + caution, time)[0], "ask", clear + caution)

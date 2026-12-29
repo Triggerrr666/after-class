@@ -24,7 +24,7 @@ let rows, active;
 const T = (en, cn) => (zh ? cn : en);
 function reset() {
   rows = plan.rows.map((r) => {
-    const row = { ...r, approved: false };
+    const row = { ...r, approved: false, held: false, reply: false, replyFromHold: false };
     if (
       row.window &&
       (!Array.isArray(row.window) ||
@@ -80,10 +80,14 @@ function conflicts(list) {
 const involves = (c, r) => c.x.id === r.id || c.y.id === r.id;
 const blockers = (r) => conflicts(rows).filter((c) => involves(c, r));
 const label = (r) =>
-  r.time || (r.decision === 'off' ? T('Cancelled', '已取消') : T('Check', '待核对'));
+  r.time || (r.decision === 'off' ? T('No pickup', '无需接送') : T('Check', '待核对'));
 const initials = (i) =>
   '<span class="person" style="' + tone(i) + '"><i></i>' + esc(adults[i]) + '</span>';
 const guide = {
+  focused: [
+    'The highlighted time comes from the family pickup instruction. Check the other details in this note before confirming.',
+    '标出的时刻出自家长接送安排。确认前，再核对一下这条通知的其他内容。',
+  ],
   group: [
     'Different groups can have different arrangements. This plan does not know which group applies.',
     '不同分组的安排可能不同。这里没有孩子所在组的信息。',
@@ -144,6 +148,10 @@ const guide = {
     'The club gives a pickup window. Pick a time yourself or leave it for follow-up.',
     '通知允许在一段时间内接送，请自行选定时刻或保留待核对。',
   ],
+  reply: [
+    'You entered this after speaking to the club. Review it separately from the original notice.',
+    '这是你向社团核实后手动记录的安排，需单独复核。原通知保留不变。',
+  ],
   picked: [
     'You chose a time within the window. Confirm the arrangement before export.',
     '你在允许的时段内选择了时间。请核实安排后再导出。',
@@ -169,8 +177,8 @@ const guide = {
   unclear: ['No firm pickup time could be confirmed.', '无法确定接送时间。'],
   unsupported: ['The time is missing from the notice.', '建议时间缺少原文依据。'],
   cancelled: [
-    'The club appears to have cancelled pickup. Verify with the organizer.',
-    '这次接送似乎已取消，请核对通知。',
+    'A family pickup may no longer be needed. Check directly with the organizer.',
+    '这次可能无需家长接送。请直接向社团核实。',
   ],
   changed: [
     'The latest club notice changes the usual time. Check it before accepting.',
@@ -304,14 +312,17 @@ function render() {
               '" class="slot ' +
               (r.time ? '' : r.decision) +
               (r.approved ? ' approved' : '') +
+              (r.reply ? ' manual' : '') +
               '" style="' +
               tone(r.adult) +
               '"><span class="old">' +
-              (r.time === r.usual
-                ? T('Usual', '照常')
-                : r.decision === 'ask'
-                  ? r.usual
-                  : '<s>' + r.usual + '</s>') +
+              (r.reply
+                ? T('Your entry', '手动录入')
+                : r.time === r.usual
+                  ? T('Usual', '照常')
+                  : r.decision === 'ask'
+                    ? r.usual
+                    : '<s>' + r.usual + '</s>') +
               '</span><span class="clock">' +
               label(r) +
               '</span><span class="name">' +
@@ -441,7 +452,13 @@ function render() {
         .map(
           (r) =>
             '<tr>' +
-            [mday(r.day), r.name, places[r.place], r.time, adults[r.adult]]
+            [
+              mday(r.day),
+              r.name,
+              places[r.place],
+              r.time + (r.reply ? T(' (your entry)', '（手动录入）') : ''),
+              adults[r.adult],
+            ]
               .map((v) => '<td>' + esc(v) + '</td>')
               .join('') +
             '</tr>',
@@ -450,7 +467,7 @@ function render() {
       '</tbody></table>' +
       [
         [T('Ask the club', '联系社团'), unclear],
-        [T('Confirmed cancellations', '已确认取消'), approved.filter((r) => r.decision === 'off')],
+        [T('No pickup needed', '已确认无需接送'), approved.filter((r) => r.decision === 'off')],
         [
           T('Pending or blocked', '待确认或有冲突'),
           byDay(rows.filter((r) => r.decision !== 'ask' && (!r.approved || (!valid && r.time)))),
@@ -462,7 +479,13 @@ function render() {
             '<p><b>' +
             title +
             '</b> · ' +
-            items.map((r) => esc(mday(r.day) + ' ' + r.name)).join(' / ') +
+            items
+              .map((r) =>
+                esc(
+                  mday(r.day) + ' ' + r.name + (r.reply ? T(' (your entry)', '（手动录入）') : ''),
+                ),
+              )
+              .join(' / ') +
             '</p>',
         )
         .join(''),
@@ -593,7 +616,17 @@ function note(r, i) {
   const [from, body] = r.notes[i];
   const picked = r.source === i;
   let msg = esc(body);
-  if (picked && r.time)
+  if (picked && r.decision === 'ask' && !r.held && typeof r.attention === 'string' && r.attention) {
+    const offset = body.indexOf(r.attention);
+    if (offset >= 0)
+      msg =
+        esc(body.slice(0, offset)) +
+        '<mark class="attention">' +
+        esc(r.attention) +
+        '</mark>' +
+        esc(body.slice(offset + r.attention.length));
+  }
+  if (picked && r.time && !r.reply)
     msg = msg.replace(/(?<!\d)(\d{1,2})[:：](\d{2})(?!\d)/g, (s, h, m) =>
       h.padStart(2, '0') + ':' + m === r.time ? '<mark>' + s + '</mark>' : s,
     );
@@ -655,6 +688,62 @@ function chooseTime(r) {
     '</select></div>'
   );
 }
+
+// A phone call or a reply can resolve an outstanding question. It never
+// modifies the archived inference, approval, meeting place or travel matrix.
+function replyControls(r) {
+  if (r.reply)
+    return (
+      '<button id="removeReply">' +
+      T('Discard entry and ask again', '撤销录入，重新核对') +
+      '</button>'
+    );
+  if (r.decision !== 'ask' || r.window) return '';
+  return (
+    '<details class="reply" id="reply"><summary>' +
+    T('Record a reply from the club', '记录社团的回复') +
+    '</summary><p>' +
+    T(
+      'Use a direct reply for this child. If the day or place changed, update the week and travel times first.',
+      '仅记录社团对这个孩子的明确答复。日期或地点变了，请先更新周计划和路程。',
+    ) +
+    '</p><label for="replyKind">' +
+    T('What did the club confirm?', '社团确认的安排') +
+    '</label><select id="replyKind"><option value="time">' +
+    T('Pickup at this location', '仍在这里接') +
+    '</option><option value="off">' +
+    T('No family pickup needed', '家长无需接送') +
+    '</option></select><div id="clockEntry"><label for="replyAt">' +
+    T('Local time (24 h)', '接送时间（24 小时制）') +
+    '</label><input id="replyAt" autocomplete="off" autocapitalize="none" type="text" placeholder="HH:mm" required pattern="([01][0-9]|2[0-3]):[0-5][0-9]" aria-describedby="clockHint"><small id="clockHint">' +
+    T('Use two digits each for hours and minutes.', '小时和分钟各填两位数字。') +
+    '</small></div><label class="attest"><input id="replyChecked" type="checkbox" autocomplete="off"><span id="replyText">' +
+    attestation(r, false) +
+    '</span></label><button id="recordReply" disabled>' +
+    T('Save for review', '录入后待复核') +
+    '</button></details>'
+  );
+}
+function attestation(r, off) {
+  return esc(
+    T('The club confirmed ', '社团已确认 ') +
+      r.name +
+      ' · ' +
+      r.date +
+      (off
+        ? T(' needs no family pickup.', ' 无需家长接送。')
+        : T(' at ', ' 在 ') + places[r.place] + T(' at this time.', ' 按这个时间接。')),
+  );
+}
+const exactTime = (v) => typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+function replyReady() {
+  if (active.decision !== 'ask' || active.window || active.reply || !$('replyChecked')?.checked)
+    return false;
+  return (
+    $('replyKind').value === 'off' ||
+    ($('replyKind').value === 'time' && exactTime($('replyAt').value))
+  );
+}
 function drawDetails() {
   const r = active;
   const rest = r.notes.map((n, i) => (i === r.source ? '' : note(r, i))).join('');
@@ -665,7 +754,7 @@ function drawDetails() {
       : r.time
         ? T('Confirm pickup', '确认接送')
         : r.decision === 'off'
-          ? T('Confirm cancellation', '确认取消')
+          ? T('Confirm no pickup', '确认无需接送')
           : T('Leave out and follow up', '先不导出，稍后核对');
   const blocked = r.time && blockers(r).length;
   const copy = guide[r.reason];
@@ -673,14 +762,14 @@ function drawDetails() {
   const hold = r.held
     ? T('Restore proposal', '恢复原建议')
     : T('Set aside and ask the club', '搁置并联系社团');
-  const extra = orig.decision === 'ask' ? '' : '<button id="hold">' + hold + '</button>';
+  const extra = r.reply || orig.decision === 'ask' ? '' : '<button id="hold">' + hold + '</button>';
   paint(
     'detail',
     '<div><div class="label">' +
       weekDay(r.day) +
       ' · ' +
       mday(r.day) +
-      '</div><h2>' +
+      '</div><h2 id="detailName" tabindex="-1">' +
       esc(r.name) +
       '</h2><div class="place">' +
       (r.reason === 'place' ? T('Previous place · ', '原地点 · ') : '') +
@@ -692,7 +781,11 @@ function drawDetails() {
       '">' +
       r.usual +
       '</s></div><span class="arrow">→</span><div><small>' +
-      (r.reason === 'picked' ? T('Your choice', '人工选择') : T('Club note', '本次')) +
+      (r.reply
+        ? T('Your entry', '手动录入')
+        : r.reason === 'picked'
+          ? T('Your choice', '人工选择')
+          : T('Club note', '本次')) +
       '</small><strong>' +
       label(r) +
       '</strong></div></div></div><div>' +
@@ -723,6 +816,7 @@ function drawDetails() {
           '</div>'
         : '') +
       '</div><div class="controls">' +
+      replyControls(r) +
       chooseTime(r) +
       (r.time || r.window
         ? '<div class="row"><label for="adult">' +
@@ -904,6 +998,14 @@ function calendar() {
       'DURATION:PT' + duration + 'M',
       'SUMMARY:' + safeText(T('Pickup', '接送') + ' · ' + r.name + ' · ' + adults[r.adult]),
       'LOCATION:' + safeText(places[r.place]),
+      ...(r.reply
+        ? [
+            'DESCRIPTION:' +
+              safeText(
+                T('Manually entered after a reply from the club.', '根据社团回复手动录入。'),
+              ),
+          ]
+        : []),
       'CLASS:PRIVATE',
       'END:VEVENT',
     );
@@ -937,7 +1039,27 @@ function assign(r, i) {
   }
   choose(r);
 }
+document.addEventListener('input', (e) => {
+  if (e.target.id !== 'replyAt') return;
+  lastSave = null;
+  $('replyChecked').checked = false;
+  $('recordReply').disabled = true;
+  const v = e.target.value;
+  e.target.setAttribute('aria-invalid', String(!!v && !exactTime(v)));
+});
 document.addEventListener('change', (e) => {
+  if (e.target.id === 'replyKind') {
+    const off = e.target.value === 'off';
+    $('clockEntry').hidden = off;
+    $('replyAt').value = '';
+    $('replyAt').required = !off;
+    $('replyAt').removeAttribute('aria-invalid');
+    $('replyChecked').checked = false;
+    paint('replyText', attestation(active, off));
+  }
+  if (e.target.id === 'replyKind' || e.target.id === 'replyChecked') {
+    $('recordReply').disabled = !replyReady();
+  }
   if (e.target.id === 'adult') assign(active, Number(e.target.value));
   if (e.target.id === 'pickTime' && active.window) {
     const value = e.target.value;
@@ -953,7 +1075,24 @@ document.addEventListener('change', (e) => {
     $('pickTime').focus({ preventScroll: true });
   }
 });
+// Saving replaces the form and can leave a different control under the
+// finger. A repeated tap there must not confirm, discard or export a pickup.
+// WebKit can report both taps as detail=1. Keep keyboard review independent.
+let lastSave;
+document.addEventListener('keydown', (e) => {
+  if (e.repeat && e.key === 'Enter' && e.target.closest('button')) e.preventDefault();
+});
 document.addEventListener('click', (e) => {
+  if (
+    lastSave &&
+    e.detail > 0 &&
+    performance.now() - lastSave.at < 600 &&
+    Math.hypot(e.clientX - lastSave.x, e.clientY - lastSave.y) < 28
+  ) {
+    e.preventDefault();
+    return;
+  }
+  lastSave = null;
   const b = e.target.closest('button');
   if (!b || b.disabled) return;
   const id = b.id;
@@ -964,6 +1103,50 @@ document.addEventListener('click', (e) => {
     return;
   }
   switch (id) {
+    case 'recordReply': {
+      if (!replyReady()) break;
+      lastSave = e.detail > 0 ? { x: e.clientX, y: e.clientY, at: performance.now() } : null;
+      const time = $('replyKind').value === 'off' ? null : $('replyAt').value;
+      Object.assign(active, {
+        reply: true,
+        replyFromHold: active.held,
+        held: false,
+        decision: time || 'off',
+        time,
+        reason: 'reply',
+      });
+      assign(active, active.adult);
+      focus('#detailName');
+      say(
+        T(
+          'Manual entry. Check the new plan before confirming.',
+          '已手动录入。请核对新安排，再单独确认。',
+        ),
+      );
+      break;
+    }
+    case 'removeReply': {
+      if (!active.reply) break;
+      const original = plan.rows.find((x) => x.id === active.id);
+      const held = active.replyFromHold;
+      Object.assign(active, {
+        reply: false,
+        replyFromHold: false,
+        held,
+        decision: 'ask',
+        reason: held ? 'held' : original.reason,
+        time: null,
+      });
+      assign(active, active.adult);
+      // A restored held item stays on the follow-up list and never exports.
+      if (held) {
+        active.approved = true;
+        render();
+      }
+      focus('#reply summary');
+      say(T('Back on the follow-up list.', '已恢复至联系清单。'));
+      break;
+    }
     case 'selectDraft':
       $('draft').focus();
       $('draft').select();

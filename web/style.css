@@ -524,6 +524,12 @@ aside h2 {
 .note.selected p {
   font-size: 16px;
 }
+mark.attention {
+  background: #ffe0c7;
+  color: #692605;
+  text-decoration: underline dashed;
+  text-underline-offset: 3px;
+}
 mark {
   background: #ffe49f;
   color: inherit;
@@ -981,4 +987,92 @@ dialog code {
 }
 .stop strong {
   white-space: normal;
+}
+
+.reply {
+  padding: 12px 14px;
+  border: 1px solid #c6d6f1;
+  border-radius: 10px;
+  background: #f4f8ff;
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 14px;
+}
+.reply summary {
+  font-size: 14px;
+  font-weight: 620;
+}
+.reply p {
+  margin-top: 8px;
+  color: var(--quiet);
+  font-size: 13px;
+}
+.reply label {
+  display: block;
+  font-weight: 570;
+  margin: 12px 0 6px;
+}
+.reply select,
+#replyAt {
+  font: inherit;
+  font-size: 16px;
+  width: 100%;
+  max-width: 100%;
+  min-height: 42px;
+  background: white;
+  border: 1px solid #9baac0;
+  border-radius: 6px;
+  padding: 6px 9px;
+  color: var(--ink);
+}
+#replyAt[aria-invalid='true'] {
+  border-color: var(--red);
+}
+#replyAt[aria-invalid='true'] + small {
+  color: var(--red);
+}
+.reply input:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+.reply label.attest {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.attest input {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--blue);
+}
+.attest span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#recordReply,
+#removeReply {
+  padding: 9px;
+  border: 1px solid #aac1e5;
+  border-radius: 7px;
+  background: white;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 640;
+}
+#recordReply {
+  margin: 4px 0;
+}
+#removeReply {
+  margin: 0 0 12px;
+}
+.slot.manual .old {
+  display: block;
+  height: auto;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
