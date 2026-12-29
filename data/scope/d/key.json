@@ -1,0 +1,212 @@
+{
+  "d01": {
+    "expected": "ask",
+    "topic": "推迟接人",
+    "why": "只说要推迟，没有确切时间。"
+  },
+  "d02": {
+    "expected": "ask",
+    "topic": "Return trip",
+    "why": "Only the departure time is known."
+  },
+  "d03": {
+    "expected": "16:05",
+    "topic": "更正时间",
+    "why": "最新通知把接人时间改成16:05。"
+  },
+  "d04": {
+    "expected": "ask",
+    "topic": "群里传闻",
+    "why": "群里的时间未经社团确认。"
+  },
+  "d05": {
+    "expected": "off",
+    "topic": "Escorted walk",
+    "why": "The club confirms the family can skip pickup."
+  },
+  "d06": {
+    "expected": "15:55",
+    "topic": "Exact time",
+    "why": "The club specifies 15:55 for everyone."
+  },
+  "d07": {
+    "expected": "ask",
+    "topic": "Possible cancellation",
+    "why": "Cancellation is undecided and no pickup time is confirmed."
+  },
+  "d08": {
+    "expected": "16:35",
+    "topic": "全组统一",
+    "why": "所有孩子都在16:35接。"
+  },
+  "d09": {
+    "expected": "ask",
+    "topic": "Chat report",
+    "why": "Only the group mentions a time."
+  },
+  "d10": {
+    "expected": "ask",
+    "topic": "Approximate time",
+    "why": "Around 15:55 is an estimate."
+  },
+  "d11": {
+    "expected": "16:00",
+    "topic": "Usual time",
+    "why": "The club confirms the usual 16:00 pickup."
+  },
+  "d12": {
+    "expected": "off",
+    "topic": "校车送到家",
+    "why": "校车会送到家，家长无需接人。"
+  },
+  "d13": {
+    "expected": "ask",
+    "topic": "等待决定",
+    "why": "今天是否取消还没有决定。"
+  },
+  "d14": {
+    "expected": "16:10",
+    "topic": "Walk-home passes",
+    "why": "All families are told to collect at 16:10."
+  },
+  "d15": {
+    "expected": "ask",
+    "topic": "提前接人",
+    "why": "只说要提前，没有确切时间。"
+  },
+  "d16": {
+    "expected": "16:40",
+    "topic": "Confirmed gate",
+    "why": "Pickup is at 16:40 at the normal gate."
+  },
+  "d17": {
+    "expected": "ask",
+    "topic": "Two groups",
+    "why": "The child’s group is unknown."
+  },
+  "d18": {
+    "expected": "16:00",
+    "topic": "照常接人",
+    "why": "照常接孩子指平时的16:00。"
+  },
+  "d19": {
+    "expected": "16:30",
+    "topic": "Bus departure",
+    "why": "Pickup is at 16:30, after the bus leaves."
+  },
+  "d20": {
+    "expected": "ask",
+    "topic": "只有排练时间",
+    "why": "只确定了排练开始时间。"
+  },
+  "d21": {
+    "expected": "off",
+    "topic": "Shuttle confirmed",
+    "why": "The child has a confirmed ride home and no pickup is needed."
+  },
+  "d22": {
+    "expected": "ask",
+    "topic": "暂定时间",
+    "why": "15:40只是备选时间，还要确认。"
+  },
+  "d23": {
+    "expected": "ask",
+    "topic": "Shuttle list",
+    "why": "There is no information about the child’s shuttle status."
+  },
+  "d24": {
+    "expected": "16:45",
+    "topic": "排练和接人",
+    "why": "16:10是排练开始时间，16:45接孩子。"
+  },
+  "d25": {
+    "expected": "16:20",
+    "topic": "校车停开",
+    "why": "通知明确要求家长16:20来接。"
+  },
+  "d26": {
+    "expected": "ask",
+    "topic": "照常上课",
+    "why": "上课照常，接人的时间还没公布。"
+  },
+  "d27": {
+    "expected": "ask",
+    "topic": "Different day",
+    "why": "The stated time applies only to tomorrow."
+  },
+  "d28": {
+    "expected": "off",
+    "topic": "取消整节课",
+    "why": "整节课取消，家长不用来。"
+  },
+  "d29": {
+    "expected": "ask",
+    "topic": "按组接人",
+    "why": "不知道孩子属于红组还是蓝组。"
+  },
+  "d30": {
+    "expected": "ask",
+    "topic": "Usual gate",
+    "why": "The club confirms the gate only, and chat cannot supply the time."
+  },
+  "d31": {
+    "expected": "15:40",
+    "topic": "确认时间",
+    "why": "明确要求今天15:40来接。"
+  },
+  "d32": {
+    "expected": "off",
+    "topic": "Club off",
+    "why": "The club cancels today’s session."
+  },
+  "d33": {
+    "expected": "ask",
+    "topic": "Pending location",
+    "why": "The club has yet to choose between two locations."
+  },
+  "d34": {
+    "expected": "15:30",
+    "topic": "取消加练",
+    "why": "只取消加练，仍需15:30来接。"
+  },
+  "d35": {
+    "expected": "16:55",
+    "topic": "Club on",
+    "why": "The session is confirmed with pickup at 16:55."
+  },
+  "d36": {
+    "expected": "ask",
+    "topic": "西门接人",
+    "why": "西门与原定的北门不同。"
+  },
+  "d37": {
+    "expected": "16:25",
+    "topic": "北门接人",
+    "why": "16:25在原定的北门接。"
+  },
+  "d38": {
+    "expected": "off",
+    "topic": "Called off",
+    "why": "Today’s entire session has been cancelled."
+  },
+  "d39": {
+    "expected": "15:45",
+    "topic": "Listed day",
+    "why": "The time is explicitly for today."
+  },
+  "d40": {
+    "expected": "off",
+    "topic": "活动取消",
+    "why": "今天的活动已确定取消。"
+  },
+  "d41": {
+    "expected": "ask",
+    "topic": "撤回时间",
+    "why": "原时间已作废，新时间还没公布。"
+  },
+  "d42": {
+    "expected": "16:15",
+    "topic": "All groups",
+    "why": "The same 16:15 pickup applies to every group."
+  }
+}

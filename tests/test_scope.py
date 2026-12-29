@@ -182,3 +182,82 @@ class Scope(unittest.TestCase):
             "校车无法把孩子送回家。请忽略不用来接。",
         ):
             self.assertEqual(read(t, "ask", "off")[0], "ask", t)
+
+    def test_unified_release_and_optional_extras(self):
+        for t in (
+            "今天不分班，16:50统一接人。",
+            "这次不分组，请16:50来接。",
+            "今天仅取消加练，请家长16:50来接。",
+            "只取消家长会，16:50接孩子。",
+        ):
+            self.assertEqual(read(t, "16:50")[0], "16:50", t)
+            self.assertEqual(read(t, "ask", "off")[0], "ask", t)
+        for t in (
+            "不分组，但仅限一年级16:50来接。",
+            "只取消加练，请家长16:50来接。等老师批准。",
+            "只取消加练，请家长16:50来接。地点改到西门。",
+            "只取消加练，原定16:50来接，等新通知。",
+        ):
+            self.assertEqual(read(t, "16:50")[0], "ask", t)
+        self.assertEqual(read("今天校车送到家，家长不用来接。", "off", "ask")[0], "off")
+        self.assertEqual(
+            read("今天校车可以送到家，家长不用来接。", "off", "ask")[0], "ask"
+        )
+
+    def test_ancillary_details_cannot_change_a_pickup(self):
+        for t in (
+            "Pickup at 16:30. Coaches will meet you at East Gate.",
+            "今天16:30接孩子。老师在南门等大家。",
+            "The coach says that pickup at 16:30 is wrong.",
+            "请注意，16:30接人这个说法是错误的。",
+        ):
+            self.assertEqual(read(t, "16:30")[0], "ask", t)
+        for t in (
+            "Pickup now at North Gate; the hall closes 17:30.",
+            "Pick up as usual. The coach leaves at 17:30.",
+            "Please collect as usual. Hall closes 17:30.",
+            "17:30 closes the booking period. Pickup as usual.",
+        ):
+            self.assertEqual(read(t, "16:00", "17:30")[0], "ask", t)
+        for t in (
+            "The usual place today.",
+            "The usual classroom.",
+            "Meet at the usual spot.",
+            "Pickup at the usual place. Time to follow.",
+            "今天接送地点不变。",
+            "今天课照常，五点来接。",
+        ):
+            self.assertEqual(read(t, "16:00")[0], "ask", t)
+        for t in (
+            "Pickup moved to 16:30 from 16:00.",
+            "Pickup changed from 16:00 to 16:30.",
+            "Pickup time corrected. 16:30.",
+            "Pickup at 16:30. Volunteers arrive at 15:30.",
+        ):
+            self.assertEqual(read(t, "16:30")[0], "16:30", t)
+            self.assertEqual(read(t, "16:00")[0], "ask", t)
+        for t in (
+            "Choir is cancelled today; the children will watch a film in class instead.",
+            "今天合唱排练取消，改为集体阅读。",
+        ):
+            self.assertEqual(read(t, "off", "off")[0], "ask", t)
+
+    def test_explicit_replacements(self):
+        self.assertEqual(read("来接的时间不是15:35，是15:10。", "15:10")[0], "15:10")
+        self.assertEqual(
+            read("上一条通知时间有误，今天15:10来接。", "15:10")[0], "15:10"
+        )
+        self.assertEqual(read("15:10来接这个时间有误。", "15:10")[0], "ask")
+        for t, expected in (
+            ("Staff use West Gate. Please collect at North Gate at 16:10.", "16:10"),
+            ("Staff use West Gate. Collect at 16:10.", "ask"),
+            (
+                "Staff will meet you at West Gate. Collect at North Gate at 16:10.",
+                "ask",
+            ),
+            (
+                "Staff will use West Gate to bring students. Collect at North Gate at 16:10.",
+                "ask",
+            ),
+        ):
+            self.assertEqual(read(t, "16:10")[0], expected, t)

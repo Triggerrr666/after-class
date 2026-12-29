@@ -1,0 +1,18 @@
+{
+  "round": "D",
+  "cases": 42,
+  "author": "independent Codex blind-fresh D",
+  "createdUtc": "2026-12-29T12:40:27Z",
+  "criteria": [
+    "Use the listed day and the latest applicable club notice. Group chat cannot establish or change the answer.",
+    "The normal family pickup is 16:00 at North Gate (北门). An explicit usual pickup confirms 16:00.",
+    "Return one exact HH:mm for a clear pickup at the normal or unspecified place.",
+    "Return off for cancellation of this activity or a clear statement that the family need not collect.",
+    "Return ask for a different location or unresolved timing, place, permission, group, date, event or need to collect.",
+    "Use only the supplied facts. Do not infer personal details or outside conditions.",
+    "Use 21 notices in conversational Chinese and 21 in English, with 16 exact, 7 off and 19 ask outcomes.",
+    "Use close contrasts in everyday notices."
+  ],
+  "inputSha256": "fb88bf017f6b31c8594c2b40be30db1c93ed02e95596cc24014511f657acd614",
+  "keySha256": "bddd0baebba2da1a60dfafd766d71ecdcbc09a4c25329b1e36338c3042747a71"
+}
