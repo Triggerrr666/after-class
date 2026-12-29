@@ -34,6 +34,9 @@ def main():
     assert readings(votes) == readings(demo_votes)
     assert sum(len(v["passes"]) for v in votes) == 8 and proof["reused"] == 0
     assert proof["elapsedMs"] == 2971
+    repeat, other_votes, other_review, _ = recorded(SOURCE / "repeat", FINAL)
+    assert repeat == week and other_review == review
+    assert readings(other_votes) == readings(votes)
     assert all("16:55" not in json.dumps(v) for v in (week, votes, review))
     assert votes[0]["id"] == "stage"
     assert [x["raw"] for x in votes[0]["passes"]] == ["ask", "off"]

@@ -1,0 +1,158 @@
+{
+  "weekOf": "2027-01-11",
+  "adults": [
+    "Alex",
+    "Jo"
+  ],
+  "places": [
+    "North Gate",
+    "Pool"
+  ],
+  "minutes": [
+    [
+      5,
+      25
+    ],
+    [
+      30,
+      5
+    ]
+  ],
+  "rows": [
+    {
+      "id": "stage",
+      "name": "Theatre",
+      "day": 0,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:15",
+      "notes": [
+        [
+          "club",
+          "Please pick up at 16:15."
+        ],
+        [
+          "club",
+          "The parent meeting is cancelled. Children still have practice. Pickup details in a separate message."
+        ],
+        [
+          "group",
+          "Does that mean nobody has to go?"
+        ]
+      ],
+      "date": "2027-01-11",
+      "time": null,
+      "reason": "subject",
+      "decision": "ask",
+      "source": 1,
+      "votes": [
+        "ask",
+        "off"
+      ],
+      "attention": "parent meeting"
+    },
+    {
+      "id": "swim",
+      "name": "Swim club",
+      "day": 0,
+      "place": 1,
+      "adult": 0,
+      "usual": "17:05",
+      "notes": [
+        [
+          "club",
+          "Pickup at 17:05 today."
+        ]
+      ],
+      "date": "2027-01-11",
+      "time": "17:05",
+      "reason": "same",
+      "decision": "17:05",
+      "source": 0,
+      "votes": [
+        "17:05"
+      ]
+    },
+    {
+      "id": "choir",
+      "name": "Choir",
+      "day": 2,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天家长会取消，孩子仍要参加排练。接人时间另发。"
+        ]
+      ],
+      "date": "2027-01-13",
+      "time": null,
+      "reason": "subject",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "ask",
+        "off"
+      ],
+      "attention": "家长会"
+    },
+    {
+      "id": "drawing",
+      "name": "Art studio",
+      "day": 3,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:20",
+      "notes": [
+        [
+          "club",
+          "Practice is cancelled. Children will stay home."
+        ]
+      ],
+      "date": "2027-01-14",
+      "time": null,
+      "reason": "cancelled",
+      "decision": "off",
+      "source": 0,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "code",
+      "name": "Robotics",
+      "day": 4,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "志愿者15:10到场。请家长16:15到16:45来接。"
+        ]
+      ],
+      "date": "2027-01-15",
+      "time": null,
+      "reason": "window",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:15"
+      ],
+      "checkedText": "请家长16:15到16:45来接。",
+      "window": [
+        "16:15",
+        "16:45"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "counts": {
+    "clock": 1,
+    "ask": 3,
+    "off": 1,
+    "conflictPairs": 0
+  }
+}

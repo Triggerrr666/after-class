@@ -46,7 +46,7 @@ llama-server --offline --host 127.0.0.1 --port 18293 \
   -c 2048 -np 1 -t 4 -ngl 99 --no-warmup
 ```
 
-The gateway applies temperature 0, top-p 1, top-k 1 and presence penalty 0. Each call uses seed 42, at most 32 completion tokens and thinking disabled. The alias check at runtime is a convenience. The digest check is how the weights are identified.
+The [Harness gateway](https://github.com/XHToken/spark-ace-harness/blob/c0a82c0daec68be692b8feb52cf0c1d5a4240a30/packages/core/src/model/edge-model-gateway.js#L162-L183) adds temperature 0, top-p 1, top-k 1 and presence penalty 0 to the outgoing request. Each call uses seed 42, at most 32 completion tokens and thinking disabled. Inspect the [eight outgoing requests](data/recording/repeat/requests.json) in a separate run of the fictional five-club example. These show the settings requested from the local server. Check the digest of the weights separately from the runtime alias.
 
 ## 3. Process notices
 
@@ -119,6 +119,7 @@ These commands verify the [published runs and protocol](data/scope/) without any
 
 ```sh
 node tests/scope_runs.mjs
+node tests/gateway.mjs
 python3 -B tests/scope.py
 python3 -B tests/comparisons.py --rows
 python3 -B tests/movie.py
@@ -131,6 +132,8 @@ node run.mjs data/scope/m/input.json runs/set-m
 node run.mjs data/scope/n/input.json runs/set-n
 python3 -B tests/comparisons.py --runs runs/set-m runs/set-n --rows
 ```
+
+To inspect an actual request, start the model as above and run `node tests/gateway.mjs --live runs/demo-repeat` with a new directory. This optional check runs only the five fictional activities. A temporary listener on loopback compares each outgoing request with the expected prompt and settings before passing the unchanged body to the local model. It writes the [request bodies and run files](data/recording/repeat/) together and prints which activities returned different raw readings from the demo. The regular app has no such listener. It never saves request headers.
 
 To rebuild the new pages from the saved results, run the following in a working copy. This overwrites generated HTML and caption files.
 
@@ -156,7 +159,7 @@ node --test tests/gates.mjs
 
 The browser checks use local Chrome on macOS. Elsewhere set `AC_BROWSER` to the executable path or install the corresponding Playwright Chromium. The first checks six viewport widths, revocation after reassignment, deferred questions, offline operation, export gating and a calendar readback with a separate parser. The second checks both time pickers, export revocation, independent readback and a venue change. The third serves the static files on loopback, including media byte ranges, and tests both videos and all nine trace views. The last three check handoffs, all saved decision rows and recording a direct reply. They also accept `webkit` as a second argument after installing the matching Playwright engine.
 
-To record the short walkthrough again, install the Playwright recording dependency below, start a fresh local editor with the model running, then run `"$AC_PYTHON" -B tests/reply_movie.py runs/new-recording`. It asserts the same local readings and five decisions. The resulting WebM and captions retain the timing of that particular run.
+To record the short walkthrough again, install the Playwright recording dependency below, start a fresh local editor with the model running, then run `"$AC_PYTHON" -B tests/reply_movie.py runs/new-recording`. The capture stops on a different call count, plan or pair of Theatre readings. This protects the scripted walkthrough from displaying an unrelated result. Use `node run.mjs data/scope/demo/input.json runs/new-demo` for an unrestricted reproduction. The resulting WebM and captions retain the timing of that particular recording.
 
 To repeat the screen recording, run `"$AC_PYTHON" -m playwright install ffmpeg` once, start the editor, then run `"$AC_PYTHON" tests/walkthrough.py runs/movie`. It saves a WebM, caption timing, selected frames, a downloaded calendar and a readback. The published MP4 uses H.264 with English and Chinese WebVTT tracks. The local demonstration and Sentry comparison are independent live runs.
 

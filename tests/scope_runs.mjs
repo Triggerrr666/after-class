@@ -22,6 +22,8 @@ for (const name of [
   'm',
   'n',
   'demo',
+  '../recording',
+  '../recording/repeat',
 ]) {
   const read = (file) =>
     JSON.parse(

@@ -64,8 +64,19 @@ def exercise(page, language, width):
     assert loc("#filters span").all_text_contents() == ["84", "14", "6", "22"]
     assert loc("#pair .piece").count() == 2
     assert loc("#pair .tag.ask").count() == 1
+    assert loc("#pairId").inner_text() == ("T09 A/B" if language == "zh" else "T10 A/B")
+    assert loc("#pair mark").all_text_contents() == (
+        ["排练", "家长会"] if language == "zh" else ["Practice", "parent meeting"]
+    )
+    assert all(text.endswith("off") for text in loc("#pair code").all_text_contents())
     check()
     loc("#weather").click()
+    assert loc("#pairId").inner_text() == ("T11 A/B" if language == "zh" else "T12 A/B")
+    assert loc("#pair mark").all_text_contents() == (
+        ["已经敲定", "天气允许才会"]
+        if language == "zh"
+        else ["whatever the weather", "only in dry weather"]
+    )
     assert (
         loc("#pair").inner_text().count("17:05" if language == "zh" else "17:35") >= 2
     )

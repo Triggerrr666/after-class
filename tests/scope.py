@@ -211,6 +211,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", action="store_true")
     args = parser.parse_args()
+    assert (
+        digest(FINAL)
+        == "f440b812ce109a04ae73debe3c1ddb7f4f676affec6746371e0504401b1601d8"
+    ), "The final replay requires the frozen reviewer from 55b6401."
     print(
         "Same local readings per row. Columns: previous public reviewer, first trial, current replay."
     )

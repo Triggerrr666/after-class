@@ -11,3 +11,18 @@ The [capture script](../../tests/reply_movie.py) loads the five activities in [i
 5. Python `icalendar` reads the actual download. It checks two private entries, no attendees, the names, dates, locations, times and manual-entry note. The last frame is a report built from those events. Nothing is imported or sent. The [browser regression](../../tests/reply_browser.py) also exercises cancellation, undo, changing a reviewed time and removing an earlier approval after a new conflict.
 
 The interactive [practice page](../../docs/scope/week.html) uses [a separate run](../scope/demo/) and adds a fictional reply hint. Both executions returned the same plan and raw texts. Timings differ. Neither run is a scored example. See [the reproduction steps](../../RUN.md#6-check-the-reply-and-the-larger-study).
+
+## Check the request settings
+
+The [third execution](repeat/) records what the gateway sent for these same five fictional activities. All eight [request bodies](repeat/requests.json) came through the pinned Harness gateway with the requested sampling settings. All eight raw responses and all five decisions matched the other two runs on the same machine. Its elapsed time includes an extra local check. This evidence covers the demo only. The 84 scored notices were run without the extra listener.
+
+`node tests/gateway.mjs` compares each saved request with the prompt generated for that activity and reading. `python3 -B tests/movie.py` checks all three runs against the reviewer source, receipt digests, CSV and plans. In the [proof](proof.json), a null result for each of the three checks means the corresponding checker returned no problem. The [host](../../engine.mjs) runs these checks before writing the proof.
+
+## The recording
+
+The local WebM before encoding had SHA-256 `61f22748814f36b2bf7b1cfc2c45cb7fec87a338994e8219cc1edc6d436d3e90`. Only the encoded MP4 ships here. This was the FFmpeg 8.1 conversion, from the capture directory. The [player builder](../../tests/movie.py) shifts the [script's cue times](cues.json) by the same 0.8 seconds, with the first cue starting at zero. Cue times are approximate.
+
+```sh
+ffmpeg -ss 0.8 -t 56 -i capture.webm -an -c:v libx264 -preset medium \
+  -crf 16 -pix_fmt yuv420p -movflags +faststart -map_metadata -1 reply.mp4
+```

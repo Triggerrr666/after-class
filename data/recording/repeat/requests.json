@@ -1,0 +1,218 @@
+[
+  {
+    "id": "stage",
+    "turn": 1,
+    "request": {
+      "model": "Spark-X2.6-1.7B-Q4_K_M",
+      "messages": [
+        {
+          "role": "system",
+          "content": "提取通知里的最终接送时间，只输出 HH:mm，比如 13:05。忽略旧时间和开始时间。取消活动输出 off，未确定输出 ask。"
+        },
+        {
+          "role": "user",
+          "content": "平时接送时间 16:15。今天的通知：\"The parent meeting is cancelled. Children still have practice. Pickup details in a separate message.\"\n家长应几点接？"
+        }
+      ],
+      "seed": 42,
+      "stream": false,
+      "max_tokens": 32,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 1,
+      "presence_penalty": 0
+    }
+  },
+  {
+    "id": "stage",
+    "turn": 2,
+    "request": {
+      "model": "Spark-X2.6-1.7B-Q4_K_M",
+      "messages": [
+        {
+          "role": "system",
+          "content": "提取家长来接的最终时间（24小时制），仅输出时间 HH:mm。取消则输出 off，未定则输出 ask。"
+        },
+        {
+          "role": "user",
+          "content": "社团通知：\"The parent meeting is cancelled. Children still have practice. Pickup details in a separate message.\"\n请提取时间。"
+        }
+      ],
+      "seed": 42,
+      "stream": false,
+      "max_tokens": 32,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 1,
+      "presence_penalty": 0
+    }
+  },
+  {
+    "id": "swim",
+    "turn": 1,
+    "request": {
+      "model": "Spark-X2.6-1.7B-Q4_K_M",
+      "messages": [
+        {
+          "role": "system",
+          "content": "提取通知里的最终接送时间，只输出 HH:mm，比如 13:05。忽略旧时间和开始时间。取消活动输出 off，未确定输出 ask。"
+        },
+        {
+          "role": "user",
+          "content": "平时接送时间 17:05。今天的通知：\"Pickup at 17:05 today.\"\n家长应几点接？"
+        }
+      ],
+      "seed": 42,
+      "stream": false,
+      "max_tokens": 32,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 1,
+      "presence_penalty": 0
+    }
+  },
+  {
+    "id": "choir",
+    "turn": 1,
+    "request": {
+      "model": "Spark-X2.6-1.7B-Q4_K_M",
+      "messages": [
+        {
+          "role": "system",
+          "content": "提取通知里的最终接送时间，只输出 HH:mm，比如 13:05。忽略旧时间和开始时间。取消活动输出 off，未确定输出 ask。"
+        },
+        {
+          "role": "user",
+          "content": "平时接送时间 16:00。今天的通知：\"今天家长会取消，孩子仍要参加排练。接人时间另发。\"\n家长应几点接？"
+        }
+      ],
+      "seed": 42,
+      "stream": false,
+      "max_tokens": 32,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 1,
+      "presence_penalty": 0
+    }
+  },
+  {
+    "id": "choir",
+    "turn": 2,
+    "request": {
+      "model": "Spark-X2.6-1.7B-Q4_K_M",
+      "messages": [
+        {
+          "role": "system",
+          "content": "提取家长来接的最终时间（24小时制），仅输出时间 HH:mm。取消则输出 off，未定则输出 ask。"
+        },
+        {
+          "role": "user",
+          "content": "社团通知：\"今天家长会取消，孩子仍要参加排练。接人时间另发。\"\n请提取时间。"
+        }
+      ],
+      "seed": 42,
+      "stream": false,
+      "max_tokens": 32,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 1,
+      "presence_penalty": 0
+    }
+  },
+  {
+    "id": "drawing",
+    "turn": 1,
+    "request": {
+      "model": "Spark-X2.6-1.7B-Q4_K_M",
+      "messages": [
+        {
+          "role": "system",
+          "content": "提取通知里的最终接送时间，只输出 HH:mm，比如 13:05。忽略旧时间和开始时间。取消活动输出 off，未确定输出 ask。"
+        },
+        {
+          "role": "user",
+          "content": "平时接送时间 16:20。今天的通知：\"Practice is cancelled. Children will stay home.\"\n家长应几点接？"
+        }
+      ],
+      "seed": 42,
+      "stream": false,
+      "max_tokens": 32,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 1,
+      "presence_penalty": 0
+    }
+  },
+  {
+    "id": "drawing",
+    "turn": 2,
+    "request": {
+      "model": "Spark-X2.6-1.7B-Q4_K_M",
+      "messages": [
+        {
+          "role": "system",
+          "content": "提取家长来接的最终时间（24小时制），仅输出时间 HH:mm。取消则输出 off，未定则输出 ask。"
+        },
+        {
+          "role": "user",
+          "content": "社团通知：\"Practice is cancelled. Children will stay home.\"\n请提取时间。"
+        }
+      ],
+      "seed": 42,
+      "stream": false,
+      "max_tokens": 32,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 1,
+      "presence_penalty": 0
+    }
+  },
+  {
+    "id": "code",
+    "turn": 1,
+    "request": {
+      "model": "Spark-X2.6-1.7B-Q4_K_M",
+      "messages": [
+        {
+          "role": "system",
+          "content": "提取通知里的最终接送时间，只输出 HH:mm，比如 13:05。忽略旧时间和开始时间。取消活动输出 off，未确定输出 ask。"
+        },
+        {
+          "role": "user",
+          "content": "平时接送时间 16:00。今天的通知：\"志愿者15:10到场。请家长16:15到16:45来接。\"\n家长应几点接？"
+        }
+      ],
+      "seed": 42,
+      "stream": false,
+      "max_tokens": 32,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": 1,
+      "presence_penalty": 0
+    }
+  }
+]

@@ -1,12 +1,12 @@
 # After Class
 
-A local pickup planner for a family juggling several after-school clubs. A corrected end time can leave one person with ten minutes for a 25-minute trip. **After Class puts that conflict beside the original notice, before anything reaches the calendar.**
+A local pickup planner for a family juggling several after-school clubs. Families often have to find the latest message in each club chat and copy new times into a calendar by hand. A correction can leave one person with ten minutes for a 25-minute trip. **After Class puts that conflict beside the original notice, before anything reaches the calendar.**
 
-[Watch a 56-second local run](https://triggerrr666.github.io/after-class/scope/reply.html#en) · [Try the reply](https://triggerrr666.github.io/after-class/scope/week.html#en/stage/reply) · [Inspect the results](https://triggerrr666.github.io/after-class/scope/#en) · [中文说明](GUIDE.zh.md)
+[Full demo · 2:13](https://triggerrr666.github.io/after-class/demo/) · [New reply demo · 0:56](https://triggerrr666.github.io/after-class/scope/reply.html#en) · [Try the reply](https://triggerrr666.github.io/after-class/scope/week.html#en/stage/reply) · [Inspect the results](https://triggerrr666.github.io/after-class/scope/#en) · [中文说明](GUIDE.zh.md)
 
 **The meeting was cancelled. The children still have practice.** Local Spark says `ask` and then `off`. The [reviewer](skill/review.py) flags the words “parent meeting” and keeps the pickup unresolved. Try the fictional club reply **16:55** at North Gate. Swim pickup is at 17:05. Alex needs 25 minutes. Assign Swim to Jo, check both arrangements and confirm them separately. The [recording](data/recording/) ends with a second program reading those two events back from the calendar.
 
-On [84 new fictional notices](data/scope/) set aside until the reviewer was frozen, the same 108 model calls gave **54 → 62 exact decisions** after review. Wrong time proposals fell from six to zero. The new version asked 52 questions, including **22 it could have avoided**. [One wrong time caught](https://triggerrr666.github.io/after-class/scope/#en/n37) · [One clear time lost](https://triggerrr666.github.io/after-class/scope/#en/m30). These are AI-authored cases with answer keys and known limits. A real family must check each decision.
+On [84 fictional notices](data/scope/) set aside until the reviewer was frozen, the two versions used the same 108 model calls. Exact decisions rose from **54 to 62 of 84**. Wrong time proposals fell from six to zero on this set. The revision gave a correct proposal for **32 of 54 answerable notices**. It asked 52 questions, including 22 it could have avoided. [One wrong time caught](https://triggerrr666.github.io/after-class/scope/#en/n37) · [One clear time lost](https://triggerrr666.github.io/after-class/scope/#en/m30). AI authors supplied the examples and answer keys. A real family must check each decision.
 
 [![Monday's corrected 16:40 pickup leaves Alex 15 minutes short.](docs/walkthrough/week-1440.png)](https://triggerrr666.github.io/after-class/)
 
@@ -70,6 +70,7 @@ Node 24 checks the saved outputs. Python 3.11 or later replays the reviewers. Bo
 node tests/verify.mjs
 python3 -B tests/notices.py
 node tests/scope_runs.mjs
+node tests/gateway.mjs
 python3 -B tests/scope.py
 python3 -B tests/comparisons.py
 python3 -B tests/movie.py
@@ -78,6 +79,8 @@ python3 -B tests/movie.py
 [Full local instructions](RUN.md) cover the pinned Harness revision, exact GGUF source and checksum, server flags, editor, fixtures, validation and recording. All examples, names and locations are synthetic. No weights or dependencies are bundled.
 
 ## Credits and scope
+
+Spark × SparkACEHarness, open track. [Original discussion](https://huggingface.co/XHToken/Spark-X2.6-1.7B-GGUF/discussions/64) · [Registration](https://github.com/XHToken/spark-ace-harness/issues/7#issuecomment-8140094448)
 
 One human participant, [Triggerrr666](https://github.com/Triggerrr666), set the project priorities and review requirements, authorized the resources and handled account setup. OpenAI Codex and its agents designed, implemented, tested, recorded, documented and prepared this project for publication. Separate Codex agents and Claude Opus 5.5 contributed synthetic tests and reviews. Local Spark read the notices. The same underlying project supports this Spark × SparkACEHarness demonstration and a separate [Sentry tracing case study](https://triggerrr666.github.io/after-class/traces/). The later runs sent no traces to Sentry.
 
