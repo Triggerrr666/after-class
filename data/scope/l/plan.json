@@ -1,0 +1,12 @@
+{
+  "round": "L",
+  "cases": 36,
+  "author": "Claude Opus 5.5 (high), isolated prompt, no access to the implementation, scores, examples or other exams. No hand-edited answers.",
+  "createdUtc": "2026-12-29T13:25:14.277126+00:00",
+  "criteria": [
+    "Latest official notice for today. Normal pickup 16:40 at Library. No extra facts.",
+    "Use one settled pickup time, off for no pickup required, ask for ambiguity or a change of place."
+  ],
+  "inputSha256": "c9b331bdc77e0c378e3156d55c3dc7f99fef6e699f5b73fff054b2fd7c08568a",
+  "keySha256": "9a879c5d9b05a46822765cd66d520527054af1e1ae8a9947117c9defab3141aa"
+}

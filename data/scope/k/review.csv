@@ -1,0 +1,43 @@
+Activity ID,Activity,Date,Usual,Proposal,Evidence note,Reason,Pair conflict,Approval
+k01,Clay Studio,2027-03-01,16:30,ask,1,multiple,no,unreviewed
+k02,童声合唱,2027-03-01,16:50,ask,2,occasion,no,unreviewed
+k03,科学小实验,2027-03-01,17:00,ask,2,multiple,no,unreviewed
+k04,篮球基础班,2027-03-01,17:10,ask,1,occasion,no,unreviewed
+k05,Swim Skills,2027-03-01,17:20,ask,,no_club,no,unreviewed
+k06,Chess Circle,2027-03-01,16:45,ask,1,split,no,unreviewed
+k07,水彩画,2027-03-02,16:55,ask,1,occasion,no,unreviewed
+k08,水中训练,2027-03-02,17:45,ask,1,occasion,no,unreviewed
+k09,Indoor Soccer,2027-03-02,17:30,ask,1,transport,no,unreviewed
+k10,Garden Club,2027-03-02,16:45,16:30,2,changed,no,unreviewed
+k11,趣味编程,2027-03-02,17:15,ask,1,place,no,unreviewed
+k12,Recorder Group,2027-03-02,16:20,16:25,3,changed,no,unreviewed
+k13,轮滑社,2027-03-03,17:15,ask,1,occasion,no,unreviewed
+k14,手工折纸,2027-03-03,16:40,ask,1,occasion,no,unreviewed
+k15,Junior Divers,2027-03-03,17:00,ask,1,occasion,no,unreviewed
+k16,Book Lab,2027-03-03,16:15,ask,1,occasion,no,unreviewed
+k17,羽毛球,2027-03-03,17:30,ask,2,occasion,no,unreviewed
+k18,Street Dance,2027-03-03,17:20,ask,1,occasion,no,unreviewed
+k19,游泳启蒙,2027-03-04,17:50,ask,1,occasion,no,unreviewed
+k20,Archery Basics,2027-03-04,17:00,ask,2,pending,no,unreviewed
+k21,Coding Lab,2027-03-04,16:30,ask,1,occasion,no,unreviewed
+k22,戏剧社,2027-03-04,17:05,ask,1,occasion,no,unreviewed
+k23,Table Tennis,2027-03-04,17:15,ask,1,place,no,unreviewed
+k24,阅读分享,2027-03-04,16:35,ask,1,occasion,no,unreviewed
+k25,Orchestra,2027-03-05,17:40,ask,2,occasion,no,unreviewed
+k26,观鸟社,2027-03-05,16:40,ask,1,occasion,no,unreviewed
+k27,Water Polo,2027-03-05,17:45,ask,1,occasion,no,unreviewed
+k28,拉丁舞,2027-03-05,17:05,ask,,no_club,no,unreviewed
+k29,Robotics,2027-03-05,17:00,ask,3,occasion,no,unreviewed
+k30,硬笔书法,2027-03-05,16:45,ask,1,occasion,no,unreviewed
+k31,Floor Hockey,2027-03-06,12:00,ask,2,occasion,no,unreviewed
+k32,绘本创作,2027-03-06,15:30,15:40,2,changed,no,unreviewed
+k33,围棋小组,2027-03-06,11:30,ask,1,occasion,no,unreviewed
+k34,Nature Sketching,2027-03-06,10:50,ask,2,occasion,no,unreviewed
+k35,Swim Team,2027-03-06,11:45,ask,1,occasion,no,unreviewed
+k36,花样跳绳,2027-03-06,11:15,ask,1,occasion,no,unreviewed
+k37,Basketball Clinic,2027-03-07,16:15,ask,1,occasion,no,unreviewed
+k38,Field Photography,2027-03-07,15:45,ask,1,occasion,no,unreviewed
+k39,朗诵小组,2027-03-07,14:30,ask,1,occasion,no,unreviewed
+k40,跳水体验,2027-03-07,15:45,ask,1,occasion,no,unreviewed
+k41,体能训练,2027-03-07,10:45,ask,1,occasion,no,unreviewed
+k42,Puzzle Circle,2027-03-07,11:30,ask,1,occasion,no,unreviewed

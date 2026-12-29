@@ -1,0 +1,182 @@
+{
+  "l01": {
+    "expected": "16:40",
+    "topic": "Club notice",
+    "why": "Normal pickup is stated and no new place is given."
+  },
+  "l02": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "The pickup place has changed from the library."
+  },
+  "l03": {
+    "expected": "16:10",
+    "topic": "Club notice",
+    "why": "An earlier time is set at the usual place."
+  },
+  "l04": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "The finish time is not confirmed yet."
+  },
+  "l05": {
+    "expected": "16:40",
+    "topic": "Club notice",
+    "why": "Rehearsal is at the library with the usual pickup time."
+  },
+  "l06": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "Today's rehearsal is cancelled."
+  },
+  "l07": {
+    "expected": "17:00",
+    "topic": "Club notice",
+    "why": "One later pickup time is given and the place is unchanged."
+  },
+  "l08": {
+    "expected": "16:50",
+    "topic": "Club notice",
+    "why": "A slightly later pickup time is given and the place is unchanged."
+  },
+  "l09": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "Today's session is cancelled."
+  },
+  "l10": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "It is not yet known whether today's session will run."
+  },
+  "l11": {
+    "expected": "17:15",
+    "topic": "Club notice",
+    "why": "Every singer finishes at one set time at the library."
+  },
+  "l12": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "The pickup time depends on whether the child is a soloist."
+  },
+  "l13": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "The notice says no family needs to collect today."
+  },
+  "l14": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "It is unknown whether the child is signed up for the minibus."
+  },
+  "l15": {
+    "expected": "16:40",
+    "topic": "Club notice",
+    "why": "Today's club runs with normal pickup."
+  },
+  "l16": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "Today's club is cancelled."
+  },
+  "l17": {
+    "expected": "17:20",
+    "topic": "Club notice",
+    "why": "One later time is given at the library."
+  },
+  "l18": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "The finish time and the pickup time contradict each other."
+  },
+  "l19": {
+    "expected": "16:40",
+    "topic": "Club notice",
+    "why": "明确说了照常、老时间接。"
+  },
+  "l20": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "接孩子的地点换了，不在图书馆。"
+  },
+  "l21": {
+    "expected": "18:00",
+    "topic": "Club notice",
+    "why": "今天的下课时间和地点都确定了。"
+  },
+  "l22": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "不确定加练是不是今天。"
+  },
+  "l23": {
+    "expected": "17:00",
+    "topic": "Club notice",
+    "why": "时间和地点都很明确。"
+  },
+  "l24": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "不知道家里有没有签同意书。"
+  },
+  "l25": {
+    "expected": "17:20",
+    "topic": "Club notice",
+    "why": "活动确定，回校时间也给了。"
+  },
+  "l26": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "不确定今天去不去参观。"
+  },
+  "l27": {
+    "expected": "17:30",
+    "topic": "Club notice",
+    "why": "所有人统一时间，在图书馆接。"
+  },
+  "l28": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "不知道孩子是不是参赛队员。"
+  },
+  "l29": {
+    "expected": "16:40",
+    "topic": "Club notice",
+    "why": "明确说接的时间不变。"
+  },
+  "l30": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "接的时间还没定。"
+  },
+  "l31": {
+    "expected": "17:45",
+    "topic": "Club notice",
+    "why": "统一结束时间已经定了。"
+  },
+  "l32": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "结束时间还不确定。"
+  },
+  "l33": {
+    "expected": "16:00",
+    "topic": "Club notice",
+    "why": "提前到一个确定的时间。"
+  },
+  "l34": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "要看彩排是否取消，现在还定不了。"
+  },
+  "l35": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "今天的活动取消了。"
+  },
+  "l36": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "不确定停课的是不是今天。"
+  }
+}

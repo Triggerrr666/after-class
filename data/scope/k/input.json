@@ -1,0 +1,765 @@
+{
+  "weekOf": "2027-03-01",
+  "adults": [
+    "Ari",
+    "Kit",
+    "Lou",
+    "Ren",
+    "Sam",
+    "Val"
+  ],
+  "places": [
+    "North Gate",
+    "Library",
+    "Gym",
+    "Pool"
+  ],
+  "minutes": [
+    [
+      3,
+      8,
+      9,
+      13
+    ],
+    [
+      8,
+      3,
+      6,
+      11
+    ],
+    [
+      9,
+      6,
+      3,
+      7
+    ],
+    [
+      13,
+      11,
+      7,
+      4
+    ]
+  ],
+  "activities": [
+    {
+      "id": "k01",
+      "name": "Clay Studio",
+      "day": 0,
+      "adult": 0,
+      "place": 0,
+      "usual": "16:30",
+      "notes": [
+        [
+          "club",
+          "Aprons on at 15:15. We'll start washing brushes at 16:20. Please pick up your child at North Gate at 16:40."
+        ]
+      ]
+    },
+    {
+      "id": "k02",
+      "name": "童声合唱",
+      "day": 0,
+      "adult": 1,
+      "place": 1,
+      "usual": "16:50",
+      "notes": [
+        [
+          "club",
+          "周一排练请带谱夹，家长16:50到图书馆接孩子。"
+        ],
+        [
+          "club",
+          "老师临时有事，周一的合唱排练取消。"
+        ],
+        [
+          "group",
+          "群公告里怎么还写着16:50接？"
+        ]
+      ]
+    },
+    {
+      "id": "k03",
+      "name": "科学小实验",
+      "day": 0,
+      "adult": 2,
+      "place": 0,
+      "usual": "17:00",
+      "notes": [
+        [
+          "group",
+          "上周好像是17:00接的。"
+        ],
+        [
+          "club",
+          "今天16:30给大家演示小火箭。请家长16:55到北门接孩子。"
+        ]
+      ]
+    },
+    {
+      "id": "k04",
+      "name": "篮球基础班",
+      "day": 0,
+      "adult": 3,
+      "place": 2,
+      "usual": "17:10",
+      "notes": [
+        [
+          "club",
+          "周一分年级散场，一年级家长16:50来体育馆接孩子，二年级家长17:10来接。"
+        ],
+        [
+          "group",
+          "我们家是一年级，16:50见。"
+        ]
+      ]
+    },
+    {
+      "id": "k05",
+      "name": "Swim Skills",
+      "day": 0,
+      "adult": 4,
+      "place": 3,
+      "usual": "17:20",
+      "notes": [
+        [
+          "group",
+          "Has anyone heard from the coach about Monday?"
+        ],
+        [
+          "group",
+          "I wrote down 17:20 for pickup at the Pool. That's when I'm going."
+        ]
+      ]
+    },
+    {
+      "id": "k06",
+      "name": "Chess Circle",
+      "day": 0,
+      "adult": 5,
+      "place": 1,
+      "usual": "16:45",
+      "notes": [
+        [
+          "club",
+          "We're starting the last game at 16:00. Pickup at the Library is at the usual time."
+        ],
+        [
+          "group",
+          "My calendar says pickup got moved to 17:00."
+        ]
+      ]
+    },
+    {
+      "id": "k07",
+      "name": "水彩画",
+      "day": 1,
+      "adult": 0,
+      "place": 1,
+      "usual": "16:55",
+      "notes": [
+        [
+          "club",
+          "周二16:35下课，之后还要收拾画具。家长几点来接，等老师另行通知。"
+        ],
+        [
+          "group",
+          "那我先按16:55去接吧。"
+        ]
+      ]
+    },
+    {
+      "id": "k08",
+      "name": "水中训练",
+      "day": 1,
+      "adult": 1,
+      "place": 3,
+      "usual": "17:45",
+      "notes": [
+        [
+          "club",
+          "周二下水时间从16:00改到16:15，家长照常来泳池接孩子，接人时间不变。"
+        ]
+      ]
+    },
+    {
+      "id": "k09",
+      "name": "Indoor Soccer",
+      "day": 1,
+      "adult": 2,
+      "place": 2,
+      "usual": "17:30",
+      "notes": [
+        [
+          "club",
+          "Tuesday's game is still on at 16:00. The school van will bring your child straight home, so there's no pickup trip for you."
+        ]
+      ]
+    },
+    {
+      "id": "k10",
+      "name": "Garden Club",
+      "day": 1,
+      "adult": 3,
+      "place": 0,
+      "usual": "16:45",
+      "notes": [
+        [
+          "club",
+          "Please send gardening gloves on Tuesday. Family pickup is at 16:45."
+        ],
+        [
+          "club",
+          "Quick correction for Tuesday. Pick up at 16:30 so we can lock North Gate at 16:40."
+        ]
+      ]
+    },
+    {
+      "id": "k11",
+      "name": "趣味编程",
+      "day": 1,
+      "adult": 4,
+      "place": 1,
+      "usual": "17:15",
+      "notes": [
+        [
+          "club",
+          "周二图书馆侧门维修，接孩子改到北门，时间还是17:15。"
+        ],
+        [
+          "group",
+          "北门旁边能停车吗？"
+        ]
+      ]
+    },
+    {
+      "id": "k12",
+      "name": "Recorder Group",
+      "day": 1,
+      "adult": 5,
+      "place": 0,
+      "usual": "16:20",
+      "notes": [
+        [
+          "club",
+          "Tuesday's recorder practice is canceled."
+        ],
+        [
+          "group",
+          "Just saw the cancellation."
+        ],
+        [
+          "club",
+          "Update for Tuesday! We've got a substitute and practice is back on. Pick up at North Gate at 16:25."
+        ]
+      ]
+    },
+    {
+      "id": "k13",
+      "name": "轮滑社",
+      "day": 2,
+      "adult": 0,
+      "place": 0,
+      "usual": "17:15",
+      "notes": [
+        [
+          "club",
+          "周三17:15结束绕桩，孩子们还要换鞋、收护具。请家长17:35到北门接。"
+        ]
+      ]
+    },
+    {
+      "id": "k14",
+      "name": "手工折纸",
+      "day": 2,
+      "adult": 1,
+      "place": 1,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "周三接孩子的时间暂定16:50，等作品装好盒再跟大家确认。"
+        ],
+        [
+          "group",
+          "收到，16:50去图书馆。"
+        ]
+      ]
+    },
+    {
+      "id": "k15",
+      "name": "Junior Divers",
+      "day": 2,
+      "adult": 2,
+      "place": 3,
+      "usual": "17:00",
+      "notes": [
+        [
+          "club",
+          "We've dropped the 16:00 springboard drill. The rest of Wednesday's session is on. Parents, pick up at the Pool at 17:00."
+        ]
+      ]
+    },
+    {
+      "id": "k16",
+      "name": "Book Lab",
+      "day": 2,
+      "adult": 3,
+      "place": 1,
+      "usual": "16:15",
+      "notes": [
+        [
+          "club",
+          "Looking ahead to Wednesday, March 10, please pick up at the Library at 16:30."
+        ],
+        [
+          "group",
+          "Does that apply to March 3 too?"
+        ]
+      ]
+    },
+    {
+      "id": "k17",
+      "name": "羽毛球",
+      "day": 2,
+      "adult": 4,
+      "place": 2,
+      "usual": "17:30",
+      "notes": [
+        [
+          "group",
+          "体育馆17:30关门，应该也是那时候接吧？"
+        ],
+        [
+          "club",
+          "周三请家长17:10到体育馆接孩子。17:30是闭馆时间。"
+        ]
+      ]
+    },
+    {
+      "id": "k18",
+      "name": "Street Dance",
+      "day": 2,
+      "adult": 5,
+      "place": 2,
+      "usual": "17:20",
+      "notes": [
+        [
+          "club",
+          "No street dance this Wednesday. The whole class is canceled."
+        ]
+      ]
+    },
+    {
+      "id": "k19",
+      "name": "游泳启蒙",
+      "day": 3,
+      "adult": 0,
+      "place": 3,
+      "usual": "17:50",
+      "notes": [
+        [
+          "club",
+          "周四17:45上岸，留点时间给孩子们冲澡换衣服。家长18:05来泳池接孩子。"
+        ],
+        [
+          "group",
+          "谁捡到一副蓝色泳镜了？"
+        ]
+      ]
+    },
+    {
+      "id": "k20",
+      "name": "Archery Basics",
+      "day": 3,
+      "adult": 1,
+      "place": 0,
+      "usual": "17:00",
+      "notes": [
+        [
+          "club",
+          "Thursday pickup at North Gate is at 17:00."
+        ],
+        [
+          "club",
+          "Hold off on that pickup plan. If the school approves extra range time, pickup will be at 17:30. We're still waiting to hear."
+        ]
+      ]
+    },
+    {
+      "id": "k21",
+      "name": "Coding Lab",
+      "day": 3,
+      "adult": 2,
+      "place": 1,
+      "usual": "16:30",
+      "notes": [
+        [
+          "club",
+          "Thursday pickup is at 16:20. Please remind your child to bring the charger back."
+        ]
+      ]
+    },
+    {
+      "id": "k22",
+      "name": "戏剧社",
+      "day": 3,
+      "adult": 3,
+      "place": 2,
+      "usual": "17:05",
+      "notes": [
+        [
+          "club",
+          "周四彩排16:45结束，校车会把您家孩子直接送到家，家长不用出门接。"
+        ],
+        [
+          "group",
+          "还有谁要去体育馆接孩子？"
+        ]
+      ]
+    },
+    {
+      "id": "k23",
+      "name": "Table Tennis",
+      "day": 3,
+      "adult": 4,
+      "place": 2,
+      "usual": "17:15",
+      "notes": [
+        [
+          "club",
+          "Family pickup is at 17:15 on Thursday. We're still deciding whether to use the Gym or North Gate."
+        ],
+        [
+          "group",
+          "I bet they'll stick with the Gym."
+        ]
+      ]
+    },
+    {
+      "id": "k24",
+      "name": "阅读分享",
+      "day": 3,
+      "adult": 5,
+      "place": 1,
+      "usual": "16:35",
+      "notes": [
+        [
+          "club",
+          "周四分享会的顺序调了一下，家长接孩子的时间不变，还是在图书馆。"
+        ]
+      ]
+    },
+    {
+      "id": "k25",
+      "name": "Orchestra",
+      "day": 4,
+      "adult": 0,
+      "place": 2,
+      "usual": "17:40",
+      "notes": [
+        [
+          "club",
+          "Please pick up at the Library at 17:40 this Friday while the Gym is being painted."
+        ],
+        [
+          "club",
+          "We've had to call off Friday's entire orchestra rehearsal after all. See you next week."
+        ]
+      ]
+    },
+    {
+      "id": "k26",
+      "name": "观鸟社",
+      "day": 4,
+      "adult": 1,
+      "place": 0,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "周五大巴16:30到校，清点完望远镜再散队。家长16:50到北门接孩子。"
+        ],
+        [
+          "group",
+          "我记得老师上次说16:40就能接了。"
+        ]
+      ]
+    },
+    {
+      "id": "k27",
+      "name": "Water Polo",
+      "day": 4,
+      "adult": 2,
+      "place": 3,
+      "usual": "17:45",
+      "notes": [
+        [
+          "club",
+          "Please collect your child at the Pool at 17:15 on Friday. Coaches have a meeting at 17:30."
+        ]
+      ]
+    },
+    {
+      "id": "k28",
+      "name": "拉丁舞",
+      "day": 4,
+      "adult": 3,
+      "place": 2,
+      "usual": "17:05",
+      "notes": [
+        [
+          "group",
+          "听说周五的拉丁舞停一次。"
+        ],
+        [
+          "group",
+          "我也听说了，应该不用去体育馆接了吧。"
+        ]
+      ]
+    },
+    {
+      "id": "k29",
+      "name": "Robotics",
+      "day": 4,
+      "adult": 4,
+      "place": 1,
+      "usual": "17:00",
+      "notes": [
+        [
+          "club",
+          "Friday pickup is at 17:00 at the Library."
+        ],
+        [
+          "group",
+          "Will the robot demo run over?"
+        ],
+        [
+          "club",
+          "Friday update. The demo starts at 16:50. Please pick up at the Library at 17:20."
+        ],
+        [
+          "group",
+          "Oh, I still have 17:00 in my phone."
+        ]
+      ]
+    },
+    {
+      "id": "k30",
+      "name": "硬笔书法",
+      "day": 4,
+      "adult": 5,
+      "place": 1,
+      "usual": "16:45",
+      "notes": [
+        [
+          "club",
+          "周五取消16:00的作品点评，练字课照上。几点接孩子还没定。"
+        ]
+      ]
+    },
+    {
+      "id": "k31",
+      "name": "Floor Hockey",
+      "day": 5,
+      "adult": 0,
+      "place": 2,
+      "usual": "12:00",
+      "notes": [
+        [
+          "club",
+          "Saturday pickup at the Gym will be at 12:00."
+        ],
+        [
+          "club",
+          "Please disregard the pickup time we sent for Saturday. We'll confirm once we have the final game order."
+        ],
+        [
+          "group",
+          "I'd still aim for 12:00."
+        ]
+      ]
+    },
+    {
+      "id": "k32",
+      "name": "绘本创作",
+      "day": 5,
+      "adult": 1,
+      "place": 1,
+      "usual": "15:30",
+      "notes": [
+        [
+          "club",
+          "周六请家长15:30到图书馆接孩子。"
+        ],
+        [
+          "club",
+          "更正一下，15:30是孩子们交作品的时间，家长15:40来接。"
+        ]
+      ]
+    },
+    {
+      "id": "k33",
+      "name": "围棋小组",
+      "day": 5,
+      "adult": 2,
+      "place": 1,
+      "usual": "11:30",
+      "notes": [
+        [
+          "club",
+          "周六09:30签到，10:00开赛。请家长11:25来图书馆接孩子。"
+        ]
+      ]
+    },
+    {
+      "id": "k34",
+      "name": "Nature Sketching",
+      "day": 5,
+      "adult": 3,
+      "place": 0,
+      "usual": "10:50",
+      "notes": [
+        [
+          "group",
+          "Is the early start going to change pickup?"
+        ],
+        [
+          "club",
+          "Meet at 08:45 this Saturday. Collect your child at North Gate at the usual time."
+        ]
+      ]
+    },
+    {
+      "id": "k35",
+      "name": "Swim Team",
+      "day": 5,
+      "adult": 4,
+      "place": 3,
+      "usual": "11:45",
+      "notes": [
+        [
+          "club",
+          "Saturday pickup at the Pool is at 11:15 for the green squad and 11:45 for the blue squad."
+        ],
+        [
+          "group",
+          "Our blue squad kids will be hungry by 11:45!"
+        ]
+      ]
+    },
+    {
+      "id": "k36",
+      "name": "花样跳绳",
+      "day": 5,
+      "adult": 5,
+      "place": 2,
+      "usual": "11:15",
+      "notes": [
+        [
+          "club",
+          "这周六的花样跳绳课整节取消，下周六再见。"
+        ]
+      ]
+    },
+    {
+      "id": "k37",
+      "name": "Basketball Clinic",
+      "day": 6,
+      "adult": 0,
+      "place": 2,
+      "usual": "16:15",
+      "notes": [
+        [
+          "club",
+          "Sunday's school bus departs at 16:20. For family pickup, meet your child at the Gym at 16:05."
+        ]
+      ]
+    },
+    {
+      "id": "k38",
+      "name": "Field Photography",
+      "day": 6,
+      "adult": 1,
+      "place": 0,
+      "usual": "15:45",
+      "notes": [
+        [
+          "club",
+          "The whole Sunday photography outing is canceled. No session this week."
+        ],
+        [
+          "group",
+          "Anyone want to take photos together at 14:00 anyway?"
+        ]
+      ]
+    },
+    {
+      "id": "k39",
+      "name": "朗诵小组",
+      "day": 6,
+      "adult": 2,
+      "place": 1,
+      "usual": "14:30",
+      "notes": [
+        [
+          "club",
+          "周日报名人数够了才开课，如果开课，家长14:30来图书馆接孩子。现在还差两人。"
+        ],
+        [
+          "group",
+          "我们家刚报了名。"
+        ]
+      ]
+    },
+    {
+      "id": "k40",
+      "name": "跳水体验",
+      "day": 6,
+      "adult": 3,
+      "place": 3,
+      "usual": "15:45",
+      "notes": [
+        [
+          "club",
+          "周日的体验课照常上，14:00到泳池报到。接孩子的时间教练会单独发。"
+        ],
+        [
+          "group",
+          "按上次的安排，估计15:45能接。"
+        ]
+      ]
+    },
+    {
+      "id": "k41",
+      "name": "体能训练",
+      "day": 6,
+      "adult": 4,
+      "place": 2,
+      "usual": "10:45",
+      "notes": [
+        [
+          "club",
+          "周日09:00开始测体能，10:40给孩子们发成绩单。请家长11:00到体育馆接孩子。"
+        ]
+      ]
+    },
+    {
+      "id": "k42",
+      "name": "Puzzle Circle",
+      "day": 6,
+      "adult": 5,
+      "place": 1,
+      "usual": "11:30",
+      "notes": [
+        [
+          "club",
+          "We may have to cancel Sunday's session. We'll let you know once we hear from the volunteer."
+        ],
+        [
+          "group",
+          "Sounds like it's off. I'm taking it off our calendar."
+        ]
+      ]
+    }
+  ]
+}

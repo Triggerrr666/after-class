@@ -1,0 +1,16 @@
+{
+  "round": "K",
+  "cases": 42,
+  "author": "Independent Codex test writer",
+  "createdUtc": "2026-12-29T13:26:13Z",
+  "criteria": [
+    "The fictional week starts on Monday. Each adult has one activity on each day. There are 21 English cases and 21 Mandarin cases.",
+    "Read notes in order. The latest club note for the activity supersedes older club notes. Group chat cannot decide a case.",
+    "Use a single confirmed family pickup time in 24-hour HH:mm at the listed place or with no other place specified. Use the usual time only if explicitly confirmed unchanged or stated directly.",
+    "Use off only for clear cancellation of the entire activity or explicit confirmation that the family has no trip.",
+    "Use ask if the event, pickup, approval, group, date or location is unresolved. A different site changes the trip and requires confirmation. Assume no facts beyond the input.",
+    "The key contains 20 definite times, 7 off and 15 ask."
+  ],
+  "inputSha256": "0c32080fdad0e6c970f08d7376c30c18714aab1ae5fdcbae606cb54377dd5853",
+  "keySha256": "ae185499dfb363b239d52bc532047085cb43eb79cf62e4ccd733fed0143ccebd"
+}

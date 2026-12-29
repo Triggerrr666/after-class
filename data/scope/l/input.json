@@ -1,0 +1,525 @@
+{
+  "weekOf": "2027-05-17",
+  "adults": [
+    "Ari",
+    "Bo",
+    "Cal",
+    "Di",
+    "Eli",
+    "Fay"
+  ],
+  "places": [
+    "Library"
+  ],
+  "minutes": [
+    [
+      5
+    ]
+  ],
+  "activities": [
+    {
+      "id": "l01",
+      "name": "Club 1",
+      "day": 0,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "Chess club is running as normal today, pickup at the usual time."
+        ]
+      ]
+    },
+    {
+      "id": "l02",
+      "name": "Club 2",
+      "day": 0,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "Chess club is running as normal today, but pickup will be at the gym doors."
+        ]
+      ]
+    },
+    {
+      "id": "l03",
+      "name": "Club 3",
+      "day": 0,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "Robotics finishes early today. Please collect at 16:10 from the library."
+        ]
+      ]
+    },
+    {
+      "id": "l04",
+      "name": "Club 4",
+      "day": 0,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "Robotics might finish early today. We'll confirm the time by lunch."
+        ]
+      ]
+    },
+    {
+      "id": "l05",
+      "name": "Club 5",
+      "day": 0,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "Drama rehearsal moves to the library today while the hall is repaired. Same pickup time."
+        ]
+      ]
+    },
+    {
+      "id": "l06",
+      "name": "Club 6",
+      "day": 0,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "Drama rehearsal is cancelled today while the hall is repaired. Sorry for the late notice."
+        ]
+      ]
+    },
+    {
+      "id": "l07",
+      "name": "Club 7",
+      "day": 1,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "Art club is running 20 minutes over today to finish the mural, so pickup is at 17:00."
+        ]
+      ]
+    },
+    {
+      "id": "l08",
+      "name": "Club 8",
+      "day": 1,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "Art club is running 10 minutes over today to finish the mural, so pickup is at 16:50."
+        ]
+      ]
+    },
+    {
+      "id": "l09",
+      "name": "Club 9",
+      "day": 1,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "Coding club is off today, the room's booked for exams. See you next week!"
+        ]
+      ]
+    },
+    {
+      "id": "l10",
+      "name": "Club 10",
+      "day": 1,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "Coding club might be off today if the room gets booked for exams. We'll let you know by 14:00."
+        ]
+      ]
+    },
+    {
+      "id": "l11",
+      "name": "Club 11",
+      "day": 1,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "Choir has an extra run-through today for all singers, who finish at 17:15. Pickup from the library."
+        ]
+      ]
+    },
+    {
+      "id": "l12",
+      "name": "Club 12",
+      "day": 1,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "Choir has an extra run-through today for soloists only, who finish at 17:15. Everyone else as usual."
+        ]
+      ]
+    },
+    {
+      "id": "l13",
+      "name": "Club 13",
+      "day": 2,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "The swim squad trains late today and the school minibus takes everyone home afterwards, so no pickup needed."
+        ]
+      ]
+    },
+    {
+      "id": "l14",
+      "name": "Club 14",
+      "day": 2,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "The swim squad trains late today and the school minibus takes home those signed up for it."
+        ]
+      ]
+    },
+    {
+      "id": "l15",
+      "name": "Club 15",
+      "day": 2,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "Gardening club is on today, normal pickup time. Please send wellies tomorrow for the pond clean-up."
+        ]
+      ]
+    },
+    {
+      "id": "l16",
+      "name": "Club 16",
+      "day": 2,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "Gardening club is off today, the teacher is away. Please still send wellies tomorrow for the pond clean-up."
+        ]
+      ]
+    },
+    {
+      "id": "l17",
+      "name": "Club 17",
+      "day": 2,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "Science club ends at 17:20 today, pickup from the library."
+        ]
+      ]
+    },
+    {
+      "id": "l18",
+      "name": "Club 18",
+      "day": 2,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "Science club ends at 17:20 today, pickup from the library at 17:00."
+        ]
+      ]
+    },
+    {
+      "id": "l19",
+      "name": "Club 19",
+      "day": 3,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "篮球训练今天照常，还是老时间接孩子。"
+        ]
+      ]
+    },
+    {
+      "id": "l20",
+      "name": "Club 20",
+      "day": 3,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "篮球训练今天照常，还是老时间，不过改到体育馆门口接。"
+        ]
+      ]
+    },
+    {
+      "id": "l21",
+      "name": "Club 21",
+      "day": 3,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "舞蹈队今天加练，18:00下课，在图书馆接哈。"
+        ]
+      ]
+    },
+    {
+      "id": "l22",
+      "name": "Club 22",
+      "day": 3,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "舞蹈队这周要加练一次，18:00下课，哪天还没定。"
+        ]
+      ]
+    },
+    {
+      "id": "l23",
+      "name": "Club 23",
+      "day": 3,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "围棋社今天17:00结束，请家长到图书馆接。"
+        ]
+      ]
+    },
+    {
+      "id": "l24",
+      "name": "Club 24",
+      "day": 3,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "围棋社今天17:00结束，签过同意书的可以自己回家，其他请到图书馆接。"
+        ]
+      ]
+    },
+    {
+      "id": "l25",
+      "name": "Club 25",
+      "day": 4,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "乐高课今天去科技馆参观，17:20回学校，在图书馆接。"
+        ]
+      ]
+    },
+    {
+      "id": "l26",
+      "name": "Club 26",
+      "day": 4,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "乐高课今天可能去科技馆参观，去的话17:20回学校，在图书馆接。"
+        ]
+      ]
+    },
+    {
+      "id": "l27",
+      "name": "Club 27",
+      "day": 4,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "乒乓球今天全体队员练到17:30，在图书馆接。"
+        ]
+      ]
+    },
+    {
+      "id": "l28",
+      "name": "Club 28",
+      "day": 4,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "乒乓球今天参赛队员练到17:30，其他人正常时间接。"
+        ]
+      ]
+    },
+    {
+      "id": "l29",
+      "name": "Club 29",
+      "day": 4,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "航模社今天正常上课，接的时间不变，作品周五带回家。"
+        ]
+      ]
+    },
+    {
+      "id": "l30",
+      "name": "Club 30",
+      "day": 4,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "航模社今天正常上课，接的时间下午另行通知，作品周五带回家。"
+        ]
+      ]
+    },
+    {
+      "id": "l31",
+      "name": "Club 31",
+      "day": 5,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "跆拳道今天考级，17:45全部结束，考完在图书馆接孩子。"
+        ]
+      ]
+    },
+    {
+      "id": "l32",
+      "name": "Club 32",
+      "day": 5,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "跆拳道今天考级，顺序还没排好，考完在图书馆接孩子，时间等通知。"
+        ]
+      ]
+    },
+    {
+      "id": "l33",
+      "name": "Club 33",
+      "day": 5,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "小主持人社团今天提前下课，16:00到图书馆接。外套别忘了带回家。"
+        ]
+      ]
+    },
+    {
+      "id": "l34",
+      "name": "Club 34",
+      "day": 5,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "小主持人社团下午彩排要是取消就提前下课，16:00到图书馆接。外套别忘了带回家。"
+        ]
+      ]
+    },
+    {
+      "id": "l35",
+      "name": "Club 35",
+      "day": 5,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "绘本阅读今天停一次，老师外出学习，下周照常。"
+        ]
+      ]
+    },
+    {
+      "id": "l36",
+      "name": "Club 36",
+      "day": 5,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "绘本阅读下次停一次，老师外出学习，具体哪天另说。"
+        ]
+      ]
+    }
+  ]
+}

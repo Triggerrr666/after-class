@@ -1,0 +1,212 @@
+{
+  "k01": {
+    "expected": "16:40",
+    "topic": "Cleanup before pickup",
+    "why": "The club sets family pickup at 16:40 after cleanup."
+  },
+  "k02": {
+    "expected": "off",
+    "topic": "Rehearsal canceled",
+    "why": "The latest club note cancels the entire Monday rehearsal."
+  },
+  "k03": {
+    "expected": "16:55",
+    "topic": "Pickup after demonstration",
+    "why": "The club identifies 16:55 as pickup and 16:30 as the demonstration."
+  },
+  "k04": {
+    "expected": "ask",
+    "topic": "Grade split",
+    "why": "The child's grade is unknown and the two grades have different pickup times."
+  },
+  "k05": {
+    "expected": "ask",
+    "topic": "Chat only",
+    "why": "Only other parents have reported a pickup time."
+  },
+  "k06": {
+    "expected": "16:45",
+    "topic": "Usual pickup confirmed",
+    "why": "The club explicitly keeps the usual pickup time despite a later chat message."
+  },
+  "k07": {
+    "expected": "ask",
+    "topic": "Lesson end only",
+    "why": "The club gives a lesson end time but leaves pickup for a later notice."
+  },
+  "k08": {
+    "expected": "17:45",
+    "topic": "Start time only",
+    "why": "The club changes the start and expressly keeps the usual pickup time."
+  },
+  "k09": {
+    "expected": "off",
+    "topic": "No family trip",
+    "why": "The club explicitly says this family does not need to make a pickup trip."
+  },
+  "k10": {
+    "expected": "16:30",
+    "topic": "Earlier pickup",
+    "why": "The club's correction sets Tuesday pickup at 16:30."
+  },
+  "k11": {
+    "expected": "ask",
+    "topic": "New exit",
+    "why": "The pickup point changes from the Library to North Gate and changes the trip."
+  },
+  "k12": {
+    "expected": "16:25",
+    "topic": "Session reinstated",
+    "why": "The later club message restores practice and sets pickup at 16:25."
+  },
+  "k13": {
+    "expected": "17:35",
+    "topic": "Gear change",
+    "why": "The club specifies pickup at 17:35 after the children remove their skates."
+  },
+  "k14": {
+    "expected": "ask",
+    "topic": "Tentative pickup",
+    "why": "The club describes 16:50 as provisional and promises confirmation."
+  },
+  "k15": {
+    "expected": "17:00",
+    "topic": "One drill dropped",
+    "why": "Only a drill is canceled and the club directly confirms pickup at 17:00."
+  },
+  "k16": {
+    "expected": "ask",
+    "topic": "Other week",
+    "why": "The only club notice covers March 10 and gives no pickup plan for March 3."
+  },
+  "k17": {
+    "expected": "17:10",
+    "topic": "Club corrects chat",
+    "why": "The club confirms pickup at 17:10 and identifies 17:30 as the venue closing time."
+  },
+  "k18": {
+    "expected": "off",
+    "topic": "Whole class canceled",
+    "why": "The club cancels the entire Wednesday class."
+  },
+  "k19": {
+    "expected": "18:05",
+    "topic": "Pool exit and pickup",
+    "why": "The club distinguishes leaving the water at 17:45 from pickup at 18:05."
+  },
+  "k20": {
+    "expected": "ask",
+    "topic": "Extension pending",
+    "why": "The later club note makes pickup contingent on an undecided extension."
+  },
+  "k21": {
+    "expected": "16:20",
+    "topic": "Unspecified pickup point",
+    "why": "The club gives one definite pickup time without changing the location."
+  },
+  "k22": {
+    "expected": "off",
+    "topic": "Direct ride home",
+    "why": "The club says the child will be taken home and this family need not come out."
+  },
+  "k23": {
+    "expected": "ask",
+    "topic": "Exit undecided",
+    "why": "The club has yet to choose between the Gym and North Gate."
+  },
+  "k24": {
+    "expected": "16:35",
+    "topic": "Usual time retained",
+    "why": "The club explicitly keeps the family pickup time unchanged."
+  },
+  "k25": {
+    "expected": "off",
+    "topic": "Rehearsal called off",
+    "why": "The club's final note cancels the full rehearsal and supersedes the pickup arrangement."
+  },
+  "k26": {
+    "expected": "16:50",
+    "topic": "Bus and pickup",
+    "why": "The official family pickup time is 16:50 and the chat does not override it."
+  },
+  "k27": {
+    "expected": "17:15",
+    "topic": "Pickup before staff meeting",
+    "why": "The club requests pickup at 17:15 before the coaches meet."
+  },
+  "k28": {
+    "expected": "ask",
+    "topic": "Unverified cancellation",
+    "why": "The cancellation is reported only in group chat."
+  },
+  "k29": {
+    "expected": "17:20",
+    "topic": "Latest correction",
+    "why": "The last club message sets pickup at 17:20 despite the later parent reply."
+  },
+  "k30": {
+    "expected": "ask",
+    "topic": "Only one segment canceled",
+    "why": "Writing practice continues and the club leaves pickup undecided."
+  },
+  "k31": {
+    "expected": "ask",
+    "topic": "Pickup withdrawn",
+    "why": "The latest club message withdraws the earlier pickup time without a replacement."
+  },
+  "k32": {
+    "expected": "15:40",
+    "topic": "Revised collection",
+    "why": "The corrected club notice specifies family pickup at 15:40."
+  },
+  "k33": {
+    "expected": "11:25",
+    "topic": "Weekend pickup",
+    "why": "The official notice expressly sets pickup at 11:25."
+  },
+  "k34": {
+    "expected": "10:50",
+    "topic": "Regular collection",
+    "why": "The club explicitly asks for pickup at the usual time."
+  },
+  "k35": {
+    "expected": "ask",
+    "topic": "Pickup by squad",
+    "why": "The note assigns different pickups to two squads and the child's squad is unspecified."
+  },
+  "k36": {
+    "expected": "off",
+    "topic": "Saturday canceled",
+    "why": "The club cancels the full Saturday session."
+  },
+  "k37": {
+    "expected": "16:05",
+    "topic": "Family pickup versus bus",
+    "why": "The club distinguishes the family pickup at 16:05 from the bus departure."
+  },
+  "k38": {
+    "expected": "off",
+    "topic": "Sunday outing canceled",
+    "why": "The official notice cancels the entire outing despite a parent suggesting a meetup."
+  },
+  "k39": {
+    "expected": "ask",
+    "topic": "Attendance uncertain",
+    "why": "The club runs only if enough children sign up and has not confirmed the session."
+  },
+  "k40": {
+    "expected": "ask",
+    "topic": "Chat fills missing time",
+    "why": "The club confirms the event but leaves pickup open and only a parent suggests a time."
+  },
+  "k41": {
+    "expected": "11:00",
+    "topic": "Morning collection",
+    "why": "The club sets pickup at 11:00 after the fitness assessments."
+  },
+  "k42": {
+    "expected": "ask",
+    "topic": "Session in doubt",
+    "why": "The club has not confirmed whether Sunday's session will take place."
+  }
+}

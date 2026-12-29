@@ -1,0 +1,937 @@
+[
+  {
+    "id": "k01",
+    "source": 0,
+    "choices": [
+      "15:15",
+      "16:20",
+      "16:40",
+      "16:30",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:40",
+        "raw": "16:40",
+        "finish": "stop",
+        "ms": 508,
+        "promptTokens": 113,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k02",
+    "source": 1,
+    "choices": [
+      "16:50",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "ask",
+        "raw": "ask",
+        "finish": "stop",
+        "ms": 175,
+        "promptTokens": 84,
+        "completionTokens": 2
+      },
+      {
+        "choice": "off",
+        "raw": "off",
+        "finish": "stop",
+        "ms": 301,
+        "promptTokens": 66,
+        "completionTokens": 2
+      }
+    ]
+  },
+  {
+    "id": "k03",
+    "source": 1,
+    "choices": [
+      "16:30",
+      "16:55",
+      "17:00",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:55",
+        "raw": "16:55",
+        "finish": "stop",
+        "ms": 342,
+        "promptTokens": 97,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k04",
+    "source": 0,
+    "choices": [
+      "16:50",
+      "17:10",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:50",
+        "raw": "16:50",
+        "finish": "stop",
+        "ms": 351,
+        "promptTokens": 101,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k05",
+    "source": null,
+    "choices": [],
+    "passes": []
+  },
+  {
+    "id": "k06",
+    "source": 0,
+    "choices": [
+      "16:00",
+      "16:45",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:45",
+        "raw": "16:45",
+        "finish": "stop",
+        "ms": 338,
+        "promptTokens": 98,
+        "completionTokens": 6
+      },
+      {
+        "choice": "16:00",
+        "raw": "16:00",
+        "finish": "stop",
+        "ms": 344,
+        "promptTokens": 80,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k07",
+    "source": 0,
+    "choices": [
+      "16:35",
+      "16:55",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "ask",
+        "raw": "ask",
+        "finish": "stop",
+        "ms": 247,
+        "promptTokens": 97,
+        "completionTokens": 2
+      },
+      {
+        "choice": null,
+        "raw": "HH:mm",
+        "finish": "stop",
+        "ms": 264,
+        "promptTokens": 79,
+        "completionTokens": 3
+      }
+    ]
+  },
+  {
+    "id": "k08",
+    "source": 0,
+    "choices": [
+      "16:00",
+      "16:15",
+      "17:45",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "17:45",
+        "raw": "17:45",
+        "finish": "stop",
+        "ms": 352,
+        "promptTokens": 103,
+        "completionTokens": 6
+      },
+      {
+        "choice": null,
+        "raw": "HH:mm\n16:15",
+        "finish": "stop",
+        "ms": 434,
+        "promptTokens": 85,
+        "completionTokens": 9
+      }
+    ]
+  },
+  {
+    "id": "k09",
+    "source": 0,
+    "choices": [
+      "16:00",
+      "17:30",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "17:30",
+        "raw": "17:30",
+        "finish": "stop",
+        "ms": 379,
+        "promptTokens": 106,
+        "completionTokens": 6
+      },
+      {
+        "choice": "16:00",
+        "raw": "16:00",
+        "finish": "stop",
+        "ms": 346,
+        "promptTokens": 88,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k10",
+    "source": 1,
+    "choices": [
+      "16:30",
+      "16:40",
+      "16:45",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:30",
+        "raw": "16:30",
+        "finish": "stop",
+        "ms": 354,
+        "promptTokens": 101,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k11",
+    "source": 0,
+    "choices": [
+      "17:15",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "17:15",
+        "raw": "17:15",
+        "finish": "stop",
+        "ms": 340,
+        "promptTokens": 94,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k12",
+    "source": 2,
+    "choices": [
+      "16:25",
+      "16:20",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:25",
+        "raw": "16:25",
+        "finish": "stop",
+        "ms": 370,
+        "promptTokens": 101,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k13",
+    "source": 0,
+    "choices": [
+      "17:15",
+      "17:35",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "17:35",
+        "raw": "17:35",
+        "finish": "stop",
+        "ms": 366,
+        "promptTokens": 104,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k14",
+    "source": 0,
+    "choices": [
+      "16:50",
+      "16:40",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:50",
+        "raw": "16:50",
+        "finish": "stop",
+        "ms": 356,
+        "promptTokens": 94,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k15",
+    "source": 0,
+    "choices": [
+      "16:00",
+      "17:00",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "17:00",
+        "raw": "17:00",
+        "finish": "stop",
+        "ms": 354,
+        "promptTokens": 111,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k16",
+    "source": 0,
+    "choices": [
+      "16:30",
+      "16:15",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:30",
+        "raw": "16:30",
+        "finish": "stop",
+        "ms": 349,
+        "promptTokens": 97,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k17",
+    "source": 1,
+    "choices": [
+      "17:10",
+      "17:30",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "17:10",
+        "raw": "17:10",
+        "finish": "stop",
+        "ms": 348,
+        "promptTokens": 96,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k18",
+    "source": 0,
+    "choices": [
+      "17:20",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "ask",
+        "raw": "ask",
+        "finish": "stop",
+        "ms": 241,
+        "promptTokens": 85,
+        "completionTokens": 2
+      },
+      {
+        "choice": "off",
+        "raw": "off",
+        "finish": "stop",
+        "ms": 190,
+        "promptTokens": 67,
+        "completionTokens": 2
+      }
+    ]
+  },
+  {
+    "id": "k19",
+    "source": 0,
+    "choices": [
+      "17:45",
+      "18:05",
+      "17:50",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "18:05",
+        "raw": "18:05",
+        "finish": "stop",
+        "ms": 349,
+        "promptTokens": 102,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k20",
+    "source": 1,
+    "choices": [
+      "17:30",
+      "17:00",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "17:30",
+        "raw": "17:30",
+        "finish": "stop",
+        "ms": 350,
+        "promptTokens": 107,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k21",
+    "source": 0,
+    "choices": [
+      "16:20",
+      "16:30",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:20",
+        "raw": "16:20",
+        "finish": "stop",
+        "ms": 345,
+        "promptTokens": 94,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k22",
+    "source": 0,
+    "choices": [
+      "16:45",
+      "17:05",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "ask",
+        "raw": "ask",
+        "finish": "stop",
+        "ms": 254,
+        "promptTokens": 98,
+        "completionTokens": 2
+      },
+      {
+        "choice": "16:45",
+        "raw": "16:45",
+        "finish": "stop",
+        "ms": 343,
+        "promptTokens": 80,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k23",
+    "source": 0,
+    "choices": [
+      "17:15",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "17:15",
+        "raw": "17:15",
+        "finish": "stop",
+        "ms": 355,
+        "promptTokens": 99,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k24",
+    "source": 0,
+    "choices": [
+      "16:35",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:35",
+        "raw": "16:35",
+        "finish": "stop",
+        "ms": 344,
+        "promptTokens": 89,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k25",
+    "source": 1,
+    "choices": [
+      "17:40",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "ask",
+        "raw": "ask",
+        "finish": "stop",
+        "ms": 245,
+        "promptTokens": 93,
+        "completionTokens": 2
+      },
+      {
+        "choice": "off",
+        "raw": "off",
+        "finish": "stop",
+        "ms": 177,
+        "promptTokens": 75,
+        "completionTokens": 2
+      }
+    ]
+  },
+  {
+    "id": "k26",
+    "source": 0,
+    "choices": [
+      "16:30",
+      "16:50",
+      "16:40",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:50",
+        "raw": "16:50",
+        "finish": "stop",
+        "ms": 347,
+        "promptTokens": 104,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k27",
+    "source": 0,
+    "choices": [
+      "17:15",
+      "17:30",
+      "17:45",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "17:15",
+        "raw": "17:15",
+        "finish": "stop",
+        "ms": 350,
+        "promptTokens": 103,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k28",
+    "source": null,
+    "choices": [],
+    "passes": []
+  },
+  {
+    "id": "k29",
+    "source": 2,
+    "choices": [
+      "16:50",
+      "17:20",
+      "17:00",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "17:20",
+        "raw": "17:20",
+        "finish": "stop",
+        "ms": 347,
+        "promptTokens": 101,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k30",
+    "source": 0,
+    "choices": [
+      "16:00",
+      "16:45",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "ask",
+        "raw": "ask",
+        "finish": "stop",
+        "ms": 247,
+        "promptTokens": 95,
+        "completionTokens": 2
+      },
+      {
+        "choice": "off",
+        "raw": "off",
+        "finish": "stop",
+        "ms": 186,
+        "promptTokens": 77,
+        "completionTokens": 2
+      }
+    ]
+  },
+  {
+    "id": "k31",
+    "source": 1,
+    "choices": [
+      "12:00",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "ask",
+        "raw": "ask",
+        "finish": "stop",
+        "ms": 256,
+        "promptTokens": 95,
+        "completionTokens": 2
+      },
+      {
+        "choice": "ask",
+        "raw": "ask",
+        "finish": "stop",
+        "ms": 180,
+        "promptTokens": 77,
+        "completionTokens": 2
+      }
+    ]
+  },
+  {
+    "id": "k32",
+    "source": 1,
+    "choices": [
+      "15:30",
+      "15:40",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "15:40",
+        "raw": "15:40",
+        "finish": "stop",
+        "ms": 346,
+        "promptTokens": 96,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k33",
+    "source": 0,
+    "choices": [
+      "09:30",
+      "10:00",
+      "11:25",
+      "11:30",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "11:25",
+        "raw": "11:25",
+        "finish": "stop",
+        "ms": 342,
+        "promptTokens": 101,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k34",
+    "source": 1,
+    "choices": [
+      "08:45",
+      "10:50",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "10:50",
+        "raw": "10:50",
+        "finish": "stop",
+        "ms": 340,
+        "promptTokens": 95,
+        "completionTokens": 6
+      },
+      {
+        "choice": null,
+        "raw": "HH:mm",
+        "finish": "stop",
+        "ms": 206,
+        "promptTokens": 77,
+        "completionTokens": 3
+      }
+    ]
+  },
+  {
+    "id": "k35",
+    "source": 0,
+    "choices": [
+      "11:15",
+      "11:45",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "11:15",
+        "raw": "11:15",
+        "finish": "stop",
+        "ms": 346,
+        "promptTokens": 102,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k36",
+    "source": 0,
+    "choices": [
+      "11:15",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "ask",
+        "raw": "ask",
+        "finish": "stop",
+        "ms": 250,
+        "promptTokens": 87,
+        "completionTokens": 2
+      },
+      {
+        "choice": "off",
+        "raw": "off",
+        "finish": "stop",
+        "ms": 186,
+        "promptTokens": 69,
+        "completionTokens": 2
+      }
+    ]
+  },
+  {
+    "id": "k37",
+    "source": 0,
+    "choices": [
+      "16:20",
+      "16:05",
+      "16:15",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:05",
+        "raw": "16:05",
+        "finish": "stop",
+        "ms": 358,
+        "promptTokens": 105,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k38",
+    "source": 0,
+    "choices": [
+      "15:45",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "ask",
+        "raw": "ask",
+        "finish": "stop",
+        "ms": 242,
+        "promptTokens": 87,
+        "completionTokens": 2
+      },
+      {
+        "choice": "off",
+        "raw": "off",
+        "finish": "stop",
+        "ms": 183,
+        "promptTokens": 69,
+        "completionTokens": 2
+      }
+    ]
+  },
+  {
+    "id": "k39",
+    "source": 0,
+    "choices": [
+      "14:30",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "14:30",
+        "raw": "14:30",
+        "finish": "stop",
+        "ms": 348,
+        "promptTokens": 101,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k40",
+    "source": 0,
+    "choices": [
+      "14:00",
+      "15:45",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "ask",
+        "raw": "ask",
+        "finish": "stop",
+        "ms": 248,
+        "promptTokens": 98,
+        "completionTokens": 2
+      },
+      {
+        "choice": "ask",
+        "raw": "ask",
+        "finish": "stop",
+        "ms": 237,
+        "promptTokens": 80,
+        "completionTokens": 2
+      }
+    ]
+  },
+  {
+    "id": "k41",
+    "source": 0,
+    "choices": [
+      "09:00",
+      "10:40",
+      "11:00",
+      "10:45",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "11:00",
+        "raw": "11:00",
+        "finish": "stop",
+        "ms": 348,
+        "promptTokens": 105,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "k42",
+    "source": 0,
+    "choices": [
+      "11:30",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "ask",
+        "raw": "ask",
+        "finish": "stop",
+        "ms": 245,
+        "promptTokens": 94,
+        "completionTokens": 2
+      },
+      {
+        "choice": "off",
+        "raw": "off",
+        "finish": "stop",
+        "ms": 176,
+        "promptTokens": 76,
+        "completionTokens": 2
+      }
+    ]
+  }
+]
