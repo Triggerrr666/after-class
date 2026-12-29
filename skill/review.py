@@ -19,9 +19,10 @@ NORMAL = re.compile(
     re.I,
 )
 NEW_PLACE = re.compile(
-    r"\b(?:new|different|alternate|alternative|replacement)\s+(?:[a-z-]+\s+)?(?:gate|room|entrance|exit|hall|address|location|point|venue|site)\b"
+    r"\b(?:new|different|alternate|alternative|replacement)\s+(?:[a-z-]+\s+)?(?:gate|room|entrance|exit|hall|address|location|point|venue|site|library|pool|gym)\b"
     r"|\b(?:location|venue|gate|pickup point|meeting point|pickup|pick-up)\b[^.;!?\n]{0,20}\b(?:changed|moved|relocated) to (?![0-9])"
     r"|\b(?:use|meet at|collect at)\b[^.;!?\n]{0,24}\b(?:gate|entrance|hall|gym|room|door)\b\s+instead\b"
+    r"|(?:另一|别的|新开|换一家|改去|隔壁|其他|不同).{0,5}(?:图书馆|体育馆|游泳馆|门口)"
     r"|(?:场地|地点|位置|出口|校门|大门|接送点|地址|场馆|集合点).{0,6}(?:换|改|调整|变更|转移)"
     r"|(?:改到|换到|改去|移至|改在|变更为).{0,10}(?:门|馆|楼|广场|中心|校区|校外|教室)",
     re.I,
@@ -217,7 +218,7 @@ NO_FAMILY = re.compile(
     r"|\bno (?:(?:adult|family|parent|parental|guardian) )?pick[- ]?up"
     r"(?: (?:is )?(?:needed|required|necessary)| (?:today|this (?:time|week))\b|[.!]|$)"
     r"|\b(?:parents?|families|guardians?) (?:do not|don['’]t|won['’]t) need to (?:collect|pick up)\b"
-    r"|(?:家长)?(?:不用|不必|无需|不需要)(?:家长)?(?:过来|来|去|到学校|到校|到场|到校门口|来学校|到社团)?接(?:送|孩子|人|学生|走)?(?=[了啦哦。！；，,\s]|$)",
+    r"|(?:家长)?(?:不用|不必|无需|不需要)(?:家长)?(?:过来|来|去|跑来|到学校|到校|到场|到校门口|来学校|到社团)?接(?:送|孩子|人|学生|走)?(?=[了啦哦。！；，,\s]|$)",
     re.I,
 )
 CALLED_OFF = re.compile(
@@ -264,8 +265,38 @@ CHILD_ACTION = re.compile(
 )
 
 
+# Only an explicit cancellation can separate a future make-up lesson or a
+# venue problem from today's decision. Never drop an alternative arrangement.
+def closure_context(text):
+    if clocks(text) or re.search(
+        r"如果|除非|可能|考虑|预计|等批准|待定|补课也|活动改|改为|改上|换到|另有安排|但是|仅|只取消|不取消|没(?:有)?取消|未取消|暂定",
+        text,
+    ):
+        return text
+    if not re.search(
+        r"(?:活动|课程?|社团|训练|排练|兴趣班|比赛)(?:因[^。；，,]{1,10}(?:维修|积水|停电))?(?:整体|全部|正式|确定|已|现)?取消",
+        text,
+    ):
+        return text
+    # The removed phrases contain no clock and cannot offer a new collection.
+    text = re.sub(
+        r"[，,。]\s*(?:补课(?:的)?时间(?:另行通知|待通知)|下周[一二三四五六日天]?(?:恢复|再见))[。！!]?\s*$",
+        "",
+        text,
+    )
+    incident = (
+        r"(?:球场|体育馆|礼堂|场馆|活动室|操场|泳池|教室)(?:积水(?:太深)?|维修|停电)"
+    )
+    return re.sub(
+        rf"^因?{incident}[，,。]|因{incident}(?=(?:整体|全部|正式|确定|已|现)?取消)",
+        "",
+        text,
+    )
+
+
 def relevant_notice(text):
     """An unrelated staff instruction must not override a separate family pickup."""
+    text = closure_context(text)
     # A narrowly scoped add-on can be cancelled while the regular release
     # remains explicit. Keep any condition or qualifier outside this prefix.
     text = re.sub(
@@ -304,6 +335,19 @@ def relevant_notice(text):
             re.I,
         )
         if staff_gate:
+            continue
+        # Event logistics and photo delivery can have their own time, distinct
+        # from a separate, explicit family release. Keep all other sentences.
+        if re.fullmatch(
+            rf"(?:the )?(?:book|kit|uniform|gear) swap (?:starts|begins) at {SPAN}[.!;]?"
+            r"|we(?:['’]ll| will) (?:share|send|post|upload) (?:the )?(?:photos|pictures)(?: of (?:the )?(?:finished |completed )?[a-z]+)? (?:later|afterwards)[.!;]?"
+            r"|we(?:['’]ll| will) have (?:the )?(?:books|uniforms|kits) (?:bagged|packed)(?: up)? (?:before you arrive|by the time you arrive)[.!;]?",
+            sentence,
+            re.I,
+        ) and (
+            PICKUP_USUAL.search(focus[0])
+            or (RELEASE.search(focus[0]) and clocks(focus[0]))
+        ):
             continue
         if (
             re.fullmatch(
@@ -394,7 +438,7 @@ def scope_issue(text, slots, place):
     if CONDITION.search(text):
         return "condition"
     withdrawal_text = re.sub(
-        r"^(?:上条|上一条|之前的?|原来(?:的)?)(?:通知|消息|时间|时刻|的时间){1,2}(?:写错了?|有误|印错了?)[。！；，,]\s*",
+        r"^(?:更正[:：]\s*)?(?:上条|上一条|之前的?|原来(?:的)?|上午|早上)(?:通知|消息|时间|时刻|的时间){1,2}(?:写错了?|有误|印错了?)[。！；，,]\s*",
         "",
         text,
     )
@@ -403,7 +447,25 @@ def scope_issue(text, slots, place):
     if place:
         # Remove the saved label and its supported gate translations. Treat an
         # additional landmark as a reason to ask, never silently replace the stop.
-        remaining = re.sub(re.escape(place.strip()), "", text, flags=re.I)
+        # Translate only an entire saved label. A different branch or a
+        # qualifier such as "new" remains a reason to ask.
+        aliases = (
+            ("library", "图书馆"),
+            ("pool", "swimming pool", "游泳馆"),
+            ("gym", "体育馆"),
+        )
+        names = next(
+            (g for g in aliases if place.strip().casefold() in g), (place.strip(),)
+        )
+        remaining = text
+        for name in sorted(names, key=len, reverse=True):
+            remaining = re.sub(re.escape(name), "", remaining, flags=re.I)
+        if re.search(
+            r"\b(?:other|another|new|different) (?:library|pool|gym)\b|分馆|分校|分部",
+            text,
+            re.I,
+        ):
+            return "place"
         if GATE.search(place):
             remaining = GATE.sub("", remaining)
         if LANDMARK.search(remaining):
@@ -489,7 +551,7 @@ def usual_supported(text):
     return bool(
         PICKUP_USUAL.search(remaining)
         or re.search(
-            r"\b(?:usual|regular|same|normal) time\b|原时间|原来的时间|平时时间|老时间",
+            r"\b(?:usual|regular|same|normal) time\b|原时间|原来的时间|平时的?时间|老时间",
             remaining,
             re.I,
         )
@@ -538,6 +600,24 @@ def clock_issue(text, value, slots):
             return "not_pickup"
     if VEHICLE.search(text) and not any(RELEASE.search(p) for p in clauses):
         return "transport"
+    handoff = re.compile(
+        r"\b(?:pick[- ]?up|collect(?:ion)?|pick (?:the |your )?(?:kids|children|students|child) up)\b"
+        r"|来接|接娃|接孩子|接学生|接人|接走|接回|门接",
+        re.I,
+    )
+    # When the club states both an end and a later family collection, an
+    # explicit pickup has priority. The model must select that exact clock.
+    if (
+        len(slots) > 1
+        and any(
+            handoff.search(p) and clocks(p) and value not in clocks(p)
+            for p in re.split(SPLIT_PHRASES, text)
+        )
+        and not any(handoff.search(p) for p in clauses)
+        and not CORRECTION.search(text)
+    ):
+        return "multiple"
+    direct = any(handoff.search(p) for p in clauses)
     if len(slots) > 1 and not (
         CORRECTION.search(text) or re.search(r"\bnot\b|不要", text, re.I)
     ):
@@ -550,12 +630,27 @@ def clock_issue(text, value, slots):
             START_ONLY.search(p)
             or NON_PICKUP.search(p)
             or TRIP.search(p)
-            or re.search("下课|开场", p)
+            or (
+                direct
+                and not handoff.search(p)
+                and re.search(
+                    r"结束|下课|开场|\b(?:ends?|finish(?:es)?|dismissal)\b", p, re.I
+                )
+            )
             for p in others
         ):
             return "multiple"
     # Accept a direct child release, an explicit correction of that release,
     # or a short clock-only confirmation. Do not infer pickup from an event name.
+    if (
+        len(slots) == 1
+        and RELEASE.search(text)
+        and any(
+            re.fullmatch(rf"\s*(?:时间|时刻)(?:是|为|[:：])?\s*{spelling}\s*", p)
+            for p in clauses
+        )
+    ):
+        return None
     if any(RELEASE.search(p) for p in clauses):
         return None
     if (
@@ -649,7 +744,13 @@ def evaluate(activity, record, place, raw_text, text, slots):
     if issue:
         return "ask", issue
     # A 12-hour window should never produce a 24-hour manual time selector.
-    if UNSUPPORTED.search(text):
+    if UNSUPPORTED.search(
+        re.sub(
+            r"^(?:更正[:：]\s*)?(?:上午|早上)通知(?:写错了?|有误|印错了?)[，,。]\s*",
+            "",
+            text,
+        )
+    ):
         return "ask", "outside"
     if WINDOW.search(text) and not re.search(
         r"改|调整|moved|changed|rescheduled", text, re.I
@@ -694,6 +795,14 @@ def evaluate(activity, record, place, raw_text, text, slots):
     ):
         return "ask", "subject"
     if cancel and VEHICLE.search(text):
+        # "Practice is on, but the bus will take all children home" affirms
+        # the ride. Other contrasts may reverse an earlier instruction.
+        ride_text = re.sub(
+            r"^(?:the )?(?:club|practice|class|training) is on,?\s+but\s+(?=(?:the )?(?:school )?(?:bus|van|shuttle) will take all )",
+            "",
+            text,
+            flags=re.I,
+        )
         if (
             not slots
             and no_family
@@ -703,13 +812,13 @@ def evaluate(activity, record, place, raw_text, text, slots):
             and re.search(
                 r"\b(?:all|every) (?:families|parents?|guardians?|students?|children)\b|所有家长|全体家长"
                 r"|\b(?:is|will be) (?:bringing|taking) your child (?:all the way )?home\b"
-                r"|\bwill (?:travel|go|ride|be taken|be brought|be driven|take (?:the |your )?(?:child|children|students|kids)) (?:directly )?home\b|(?:孩子|学生|统一|直接|校车).{0,5}送(?:回|到)家",
+                r"|\bwill (?:travel|go|ride|be taken|be brought|be driven|take (?:all )?(?:the |your )?(?:child|children|students|kids)) (?:directly )?home\b|(?:孩子|学生|统一|直接|校车).{0,5}送(?:回|到)家",
                 text,
                 re.I,
             )
             and not re.search(
                 r"\b(?:except|instead|but|not|unless|some|only|can(?! skip pick[- ]?up)|may|could|optional|failed|unable|ignore|disregard|previous|used to|excluding)\b|除外|但是|不过|改由|仍需|还要|部分|仅|可以|可选|自愿|不能|无法|未能|忽略|原计划|原定",
-                text,
+                ride_text,
                 re.I,
             )
             and "off" in votes
@@ -838,6 +947,18 @@ def evaluate(activity, record, place, raw_text, text, slots):
         return "ask", "no_cancel"
     if v == "ask":
         return "ask", "unclear"
+    if (
+        len(slots) == 1
+        and v == slots[0] == activity["usual"]
+        and re.search(r"(?:接送|接孩子|接人)时间(?:和地点|、地点)?(?:都)?不变", text)
+        and not OTHER_TARGET.search(text)
+        and re.search(
+            rf"(?:仍为|还是|依然是)\s*{SPAN}\s*(?:[东西南北正侧]大?门)?[。！!]?\s*$",
+            text,
+        )
+        and not ruled_out(text, v)
+    ):
+        return v, "same"
     if v not in slots and not (v == activity["usual"] and usual_supported(text)):
         return "ask", "unsupported"
     issue = clock_issue(text, v, slots)

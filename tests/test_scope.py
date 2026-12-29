@@ -307,3 +307,56 @@ class Scope(unittest.TestCase):
         ):
             for votes in (("off", "off"), ("ask", "off")):
                 self.assertEqual(read(t, *votes)[0], "ask", t)
+
+    def test_event_end_and_later_handoff(self):
+        for t in (
+            "The lesson ends at 15:45. Please collect your child at 16:00.",
+            "今天训练15:45结束。请16:00在北门接孩子。",
+        ):
+            self.assertEqual(read(t, "16:00")[0], "16:00")
+            self.assertEqual(read(t, "15:45")[0], "ask")
+        self.assertEqual(read("一场16:00接，另一场16:30接。", "16:00")[0], "ask")
+        self.assertEqual(
+            read("接送时间和地点不变，仍为16:00北门。", "16:00")[0], "16:00"
+        )
+        self.assertEqual(read("接送时间和地点不变，仍为16:40北门。", "16:40")[0], "ask")
+
+    def test_places_and_session_only_changes(self):
+        for name, label in (
+            ("Library", "图书馆"),
+            ("图书馆", "Library"),
+            ("体育馆", "Gym"),
+        ):
+            t = f"Pick up at {label} at 17:05."
+            self.assertEqual(read(t, "17:05", place=name)[0], "17:05")
+            self.assertEqual(read(t, "17:05", place="West Gate")[0], "ask")
+        self.assertEqual(
+            read("Pickup at another library at 17:05.", "17:05", place="Library")[0],
+            "ask",
+        )
+        self.assertEqual(
+            read("去图书馆分馆17:05接孩子。", "17:05", place="Library")[0], "ask"
+        )
+        for t in (
+            "今天的排练因礼堂维修取消，下周三恢复。",
+            "今天社团课取消，补课时间另行通知。",
+            "操场积水，今天的足球课取消，不用跑来接。",
+        ):
+            self.assertEqual(read(t, "off", "ask")[0], "off", t)
+        for t in (
+            "今天的排练因礼堂维修可能取消。",
+            "今天一年级的课取消，补课时间另行通知。",
+            "今天课取消，改为棋艺比赛。",
+        ):
+            self.assertEqual(read(t, "off", "off")[0], "ask", t)
+
+    def test_separate_logistics(self):
+        for t in (
+            "The book swap starts at 16:10. Come for pickup at 17:05.",
+            "Collect your child at 17:05. We'll share the photos later.",
+        ):
+            self.assertEqual(read(t, "17:05")[0], "17:05", t)
+            self.assertEqual(read(t, "16:10")[0], "ask", t)
+        note = "Practice is on, but the school bus will take all children home. No family pickup needed."
+        self.assertEqual(read(note, "ask", "off")[0], "off")
+        self.assertEqual(read(note.replace("all", "some"), "ask", "off")[0], "ask")

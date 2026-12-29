@@ -1,0 +1,910 @@
+{
+  "weekOf": "2027-03-22",
+  "adults": [
+    "Ari",
+    "Bo",
+    "Cal",
+    "Di",
+    "Eli",
+    "Fay"
+  ],
+  "places": [
+    "North Gate",
+    "East Gate",
+    "Library"
+  ],
+  "minutes": [
+    [
+      5,
+      9,
+      16
+    ],
+    [
+      8,
+      5,
+      13
+    ],
+    [
+      16,
+      12,
+      5
+    ]
+  ],
+  "rows": [
+    {
+      "id": "g01",
+      "name": "Club 1",
+      "day": 0,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:15",
+      "notes": [
+        [
+          "club",
+          "今天手工课得等胶水干，麻烦大家 16:30 来北门接孩子。"
+        ],
+        [
+          "group",
+          "我记得上周是 16:15 接的。"
+        ]
+      ],
+      "date": "2027-03-22",
+      "time": "16:30",
+      "reason": "changed",
+      "decision": "16:30",
+      "source": 0,
+      "votes": [
+        "16:30"
+      ]
+    },
+    {
+      "id": "g02",
+      "name": "Club 2",
+      "day": 0,
+      "place": 1,
+      "adult": 1,
+      "usual": "15:40",
+      "notes": [
+        [
+          "club",
+          "We've moved warm-up indoors. Please pick up at the usual time at East Gate."
+        ]
+      ],
+      "date": "2027-03-22",
+      "time": "15:40",
+      "reason": "same",
+      "decision": "15:40",
+      "source": 0,
+      "votes": [
+        "15:40"
+      ]
+    },
+    {
+      "id": "g03",
+      "name": "Club 3",
+      "day": 0,
+      "place": 2,
+      "adult": 2,
+      "usual": "17:05",
+      "notes": [
+        [
+          "club",
+          "今天还得给作品装框，接孩子的时间没定，大家等我消息啊。"
+        ],
+        [
+          "group",
+          "我猜得等到 17:20 吧。"
+        ]
+      ],
+      "date": "2027-03-22",
+      "time": null,
+      "reason": "pending",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "ask",
+        "ask"
+      ]
+    },
+    {
+      "id": "g04",
+      "name": "Club 4",
+      "day": 0,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:45",
+      "notes": [
+        [
+          "club",
+          "North Gate is being painted. Please collect the children at the Library at 16:45 today."
+        ]
+      ],
+      "date": "2027-03-22",
+      "time": null,
+      "reason": "place",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:45"
+      ]
+    },
+    {
+      "id": "g05",
+      "name": "Club 5",
+      "day": 0,
+      "place": 1,
+      "adult": 4,
+      "usual": "16:10",
+      "notes": [
+        [
+          "club",
+          "今天篮球课照常，16:10 在东门接。"
+        ],
+        [
+          "club",
+          "球场积水太深，今天篮球课取消，不用来接了。"
+        ]
+      ],
+      "date": "2027-03-22",
+      "time": null,
+      "reason": "place",
+      "decision": "ask",
+      "source": 1,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "g06",
+      "name": "Club 6",
+      "day": 0,
+      "place": 2,
+      "adult": 5,
+      "usual": "17:00",
+      "notes": [
+        [
+          "club",
+          "The book swap starts at 16:20. Please come for pickup at 16:50."
+        ]
+      ],
+      "date": "2027-03-22",
+      "time": null,
+      "reason": "subject",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:50"
+      ]
+    },
+    {
+      "id": "g07",
+      "name": "Club 7",
+      "day": 1,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:55",
+      "notes": [
+        [
+          "club",
+          "这次排练完 17:00 接孩子。"
+        ],
+        [
+          "club",
+          "更正一下，17:00 是排练结束时间，孩子还要换衣服，请大家 17:15 来接。"
+        ]
+      ],
+      "date": "2027-03-23",
+      "time": "17:15",
+      "reason": "changed",
+      "decision": "17:15",
+      "source": 1,
+      "votes": [
+        "17:15"
+      ]
+    },
+    {
+      "id": "g08",
+      "name": "Club 8",
+      "day": 1,
+      "place": 1,
+      "adult": 1,
+      "usual": "16:30",
+      "notes": [
+        [
+          "club",
+          "The coach has asked to move pickup to 16:10. We're still waiting for school approval."
+        ],
+        [
+          "group",
+          "I've put 16:10 in my calendar."
+        ]
+      ],
+      "date": "2027-03-23",
+      "time": null,
+      "reason": "approval",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:10"
+      ]
+    },
+    {
+      "id": "g09",
+      "name": "Club 9",
+      "day": 1,
+      "place": 2,
+      "adult": 2,
+      "usual": "15:55",
+      "notes": [
+        [
+          "club",
+          "今天讲故事换到小教室了，大家照平时的时间来图书馆接孩子就好。"
+        ]
+      ],
+      "date": "2027-03-23",
+      "time": null,
+      "reason": "place",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "15:55"
+      ]
+    },
+    {
+      "id": "g10",
+      "name": "Club 10",
+      "day": 1,
+      "place": 0,
+      "adult": 3,
+      "usual": "17:20",
+      "notes": [
+        [
+          "group",
+          "I can bring the music stands today."
+        ],
+        [
+          "club",
+          "No rehearsal today. We've called it off because the hall is flooded."
+        ]
+      ],
+      "date": "2027-03-23",
+      "time": null,
+      "reason": "cancelled",
+      "decision": "off",
+      "source": 1,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "g11",
+      "name": "Club 11",
+      "day": 1,
+      "place": 1,
+      "adult": 4,
+      "usual": "16:05",
+      "notes": [
+        [
+          "club",
+          "小班今天 15:50 接，大班 16:20 接，都是在东门。"
+        ]
+      ],
+      "date": "2027-03-23",
+      "time": null,
+      "reason": "group",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "15:50"
+      ]
+    },
+    {
+      "id": "g12",
+      "name": "Club 12",
+      "day": 1,
+      "place": 2,
+      "adult": 5,
+      "usual": "16:20",
+      "notes": [
+        [
+          "club",
+          "The printer's down, so we'll skip the last activity. Please collect at 15:45 today."
+        ]
+      ],
+      "date": "2027-03-23",
+      "time": "15:45",
+      "reason": "changed",
+      "decision": "15:45",
+      "source": 0,
+      "votes": [
+        "15:45"
+      ]
+    },
+    {
+      "id": "g13",
+      "name": "Club 13",
+      "day": 2,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:35",
+      "notes": [
+        [
+          "group",
+          "北门那张纸上好像写着 16:40 接，有人看清了吗？"
+        ],
+        [
+          "group",
+          "我看着也像 16:40。"
+        ]
+      ],
+      "date": "2027-03-24",
+      "time": null,
+      "reason": "no_club",
+      "decision": "ask",
+      "source": null,
+      "votes": []
+    },
+    {
+      "id": "g14",
+      "name": "Club 14",
+      "day": 2,
+      "place": 1,
+      "adult": 1,
+      "usual": "17:15",
+      "notes": [
+        [
+          "club",
+          "Pickup is at 17:20 today."
+        ],
+        [
+          "club",
+          "We finished the mural early. Please collect at 17:00 instead."
+        ],
+        [
+          "group",
+          "The email I saw said 17:20."
+        ]
+      ],
+      "date": "2027-03-24",
+      "time": "17:00",
+      "reason": "changed",
+      "decision": "17:00",
+      "source": 1,
+      "votes": [
+        "17:00"
+      ]
+    },
+    {
+      "id": "g15",
+      "name": "Club 15",
+      "day": 2,
+      "place": 2,
+      "adult": 2,
+      "usual": "16:10",
+      "notes": [
+        [
+          "club",
+          "活动 15:45 就结束，留点时间收棋盘，大家 16:00 再来图书馆接孩子吧。"
+        ]
+      ],
+      "date": "2027-03-24",
+      "time": null,
+      "reason": "place",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:00"
+      ]
+    },
+    {
+      "id": "g16",
+      "name": "Club 16",
+      "day": 2,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:25",
+      "notes": [
+        [
+          "club",
+          "The new 16:35 pickup starts next week. For today, collect at the usual time."
+        ]
+      ],
+      "date": "2027-03-24",
+      "time": null,
+      "reason": "occasion",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:25",
+        "16:35"
+      ]
+    },
+    {
+      "id": "g17",
+      "name": "Club 17",
+      "day": 2,
+      "place": 1,
+      "adult": 4,
+      "usual": "16:30",
+      "notes": [
+        [
+          "club",
+          "今天延后到 16:45 在东门接孩子。"
+        ],
+        [
+          "club",
+          "刚才说延后的事作废，今天还是按平时的时间来接。"
+        ]
+      ],
+      "date": "2027-03-24",
+      "time": null,
+      "reason": "withdrawn",
+      "decision": "ask",
+      "source": 1,
+      "votes": [
+        "16:30"
+      ]
+    },
+    {
+      "id": "g18",
+      "name": "Club 18",
+      "day": 2,
+      "place": 2,
+      "adult": 5,
+      "usual": "17:30",
+      "notes": [
+        [
+          "club",
+          "Club is on, but the bus will take all the children home today. No family pickup needed."
+        ]
+      ],
+      "date": "2027-03-24",
+      "time": null,
+      "reason": "transport",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "g19",
+      "name": "Club 19",
+      "day": 3,
+      "place": 0,
+      "adult": 0,
+      "usual": "15:50",
+      "notes": [
+        [
+          "club",
+          "今天合唱团停一次，大家不用跑来接孩子了。"
+        ]
+      ],
+      "date": "2027-03-25",
+      "time": null,
+      "reason": "split",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "g20",
+      "name": "Club 20",
+      "day": 3,
+      "place": 1,
+      "adult": 1,
+      "usual": "16:50",
+      "notes": [
+        [
+          "club",
+          "If the field dries out, pickup is at 17:10. If it stays wet, collect at 16:30. We'll confirm after lunch."
+        ],
+        [
+          "group",
+          "Looks dry here."
+        ]
+      ],
+      "date": "2027-03-25",
+      "time": null,
+      "reason": "pending",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "g21",
+      "name": "Club 21",
+      "day": 3,
+      "place": 2,
+      "adult": 2,
+      "usual": "16:25",
+      "notes": [
+        [
+          "club",
+          "今天 16:25 到东门接孩子吧，图书馆那边在修路。"
+        ]
+      ],
+      "date": "2027-03-25",
+      "time": null,
+      "reason": "place",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:25"
+      ]
+    },
+    {
+      "id": "g22",
+      "name": "Club 22",
+      "day": 3,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:05",
+      "notes": [
+        [
+          "club",
+          "Please be at North Gate for pickup at 15:55. We'll send photos of the finished kites later."
+        ]
+      ],
+      "date": "2027-03-25",
+      "time": null,
+      "reason": "subject",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "15:55"
+      ]
+    },
+    {
+      "id": "g23",
+      "name": "Club 23",
+      "day": 3,
+      "place": 1,
+      "adult": 4,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "看展的车 16:50 到校，等我们清点完材料，大家 17:05 在东门接孩子。"
+        ]
+      ],
+      "date": "2027-03-25",
+      "time": "17:05",
+      "reason": "changed",
+      "decision": "17:05",
+      "source": 0,
+      "votes": [
+        "17:05"
+      ]
+    },
+    {
+      "id": "g24",
+      "name": "Club 24",
+      "day": 3,
+      "place": 2,
+      "adult": 5,
+      "usual": "15:30",
+      "notes": [
+        [
+          "club",
+          "We'll have the books bagged up by the time you arrive. Please pick up your child at the usual time."
+        ]
+      ],
+      "date": "2027-03-25",
+      "time": null,
+      "reason": "subject",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "15:30"
+      ]
+    },
+    {
+      "id": "g25",
+      "name": "Club 25",
+      "day": 4,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:15",
+      "notes": [
+        [
+          "club",
+          "今天 16:15 接孩子。"
+        ],
+        [
+          "club",
+          "刚接到通知，接孩子的时间得往后推，几点能出来还说不准。"
+        ]
+      ],
+      "date": "2027-03-26",
+      "time": null,
+      "reason": "unclear",
+      "decision": "ask",
+      "source": 1,
+      "votes": [
+        "ask",
+        "ask"
+      ]
+    },
+    {
+      "id": "g26",
+      "name": "Club 26",
+      "day": 4,
+      "place": 1,
+      "adult": 1,
+      "usual": "16:45",
+      "notes": [
+        [
+          "club",
+          "Please collect at 16:45 after the costume fitting."
+        ],
+        [
+          "club",
+          "The costumes haven't arrived. Today's fitting is cancelled and there's no pickup."
+        ]
+      ],
+      "date": "2027-03-26",
+      "time": null,
+      "reason": "subject",
+      "decision": "ask",
+      "source": 1,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "g27",
+      "name": "Club 27",
+      "day": 4,
+      "place": 2,
+      "adult": 2,
+      "usual": "15:55",
+      "notes": [
+        [
+          "club",
+          "今天乐器都提前收好啦，麻烦大家 15:40 来接孩子。"
+        ]
+      ],
+      "date": "2027-03-26",
+      "time": "15:40",
+      "reason": "changed",
+      "decision": "15:40",
+      "source": 0,
+      "votes": [
+        "15:40"
+      ]
+    },
+    {
+      "id": "g28",
+      "name": "Club 28",
+      "day": 4,
+      "place": 0,
+      "adult": 3,
+      "usual": "17:10",
+      "notes": [
+        [
+          "group",
+          "Are we still playing today?"
+        ],
+        [
+          "club",
+          "The match starts at 15:30. Pickup is at North Gate at 16:40."
+        ]
+      ],
+      "date": "2027-03-26",
+      "time": "16:40",
+      "reason": "changed",
+      "decision": "16:40",
+      "source": 1,
+      "votes": [
+        "16:40"
+      ]
+    },
+    {
+      "id": "g29",
+      "name": "Club 29",
+      "day": 4,
+      "place": 1,
+      "adult": 4,
+      "usual": "17:00",
+      "notes": [
+        [
+          "club",
+          "今天足球课要拍合照，麻烦大家 17:25 在东门接孩子。"
+        ]
+      ],
+      "date": "2027-03-26",
+      "time": "17:25",
+      "reason": "changed",
+      "decision": "17:25",
+      "source": 0,
+      "votes": [
+        "17:25"
+      ]
+    },
+    {
+      "id": "g30",
+      "name": "Club 30",
+      "day": 4,
+      "place": 2,
+      "adult": 5,
+      "usual": "16:20",
+      "notes": [
+        [
+          "club",
+          "The reading circle finishes at 16:05. We haven't set a pickup time yet."
+        ],
+        [
+          "group",
+          "I heard pickup is at 16:15."
+        ]
+      ],
+      "date": "2027-03-26",
+      "time": null,
+      "reason": "split",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "g31",
+      "name": "Club 31",
+      "day": 5,
+      "place": 0,
+      "adult": 0,
+      "usual": "17:20",
+      "notes": [
+        [
+          "club",
+          "看台不开放啦，家长照平时的时间到北门接孩子就行。"
+        ]
+      ],
+      "date": "2027-03-27",
+      "time": null,
+      "reason": "unsupported",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "17:20"
+      ]
+    },
+    {
+      "id": "g32",
+      "name": "Club 32",
+      "day": 5,
+      "place": 1,
+      "adult": 1,
+      "usual": "16:55",
+      "notes": [
+        [
+          "club",
+          "We're skipping the extra lap today. Please collect at 16:25."
+        ]
+      ],
+      "date": "2027-03-27",
+      "time": "16:25",
+      "reason": "changed",
+      "decision": "16:25",
+      "source": 0,
+      "votes": [
+        "16:25"
+      ]
+    },
+    {
+      "id": "g33",
+      "name": "Club 33",
+      "day": 5,
+      "place": 2,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "group",
+          "读书会还开吗？"
+        ],
+        [
+          "club",
+          "今天读书会照常，结束后我们直接把孩子送到晚托班，读书会这边家长不用来接。"
+        ]
+      ],
+      "date": "2027-03-27",
+      "time": null,
+      "reason": "subject",
+      "decision": "ask",
+      "source": 1,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "g34",
+      "name": "Club 34",
+      "day": 5,
+      "place": 0,
+      "adult": 3,
+      "usual": "15:45",
+      "notes": [
+        [
+          "group",
+          "Has anyone heard back about a pickup time?"
+        ],
+        [
+          "group",
+          "I've got 16:10 in my notes."
+        ]
+      ],
+      "date": "2027-03-27",
+      "time": null,
+      "reason": "no_club",
+      "decision": "ask",
+      "source": null,
+      "votes": []
+    },
+    {
+      "id": "g35",
+      "name": "Club 35",
+      "day": 5,
+      "place": 1,
+      "adult": 4,
+      "usual": "17:15",
+      "notes": [
+        [
+          "club",
+          "今天接孩子的时间还没定，想先问问大家，改到 17:00 方便吗？"
+        ]
+      ],
+      "date": "2027-03-27",
+      "time": null,
+      "reason": "pending",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "ask",
+        "ask"
+      ]
+    },
+    {
+      "id": "g36",
+      "name": "Club 36",
+      "day": 5,
+      "place": 2,
+      "adult": 5,
+      "usual": "16:35",
+      "notes": [
+        [
+          "club",
+          "Please pick up children in the first show at 16:00 and those in the second show at 17:00."
+        ]
+      ],
+      "date": "2027-03-27",
+      "time": null,
+      "reason": "multiple",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:00"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "counts": {
+    "clock": 10,
+    "ask": 25,
+    "off": 1,
+    "conflictPairs": 0
+  }
+}

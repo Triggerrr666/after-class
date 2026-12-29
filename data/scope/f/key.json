@@ -1,0 +1,212 @@
+{
+  "f01": {
+    "expected": "16:00",
+    "topic": "Club notice",
+    "why": "明确照常北门16:00"
+  },
+  "f02": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "Whole session cancelled"
+  },
+  "f03": {
+    "expected": "17:00",
+    "topic": "Club notice",
+    "why": "北门接送时间明确"
+  },
+  "f04": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Different pickup place"
+  },
+  "f05": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "今日训练整体取消"
+  },
+  "f06": {
+    "expected": "17:30",
+    "topic": "Club notice",
+    "why": "Clear time at North Gate"
+  },
+  "f07": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "接送时间未定"
+  },
+  "f08": {
+    "expected": "16:45",
+    "topic": "Club notice",
+    "why": "Clear time, place unspecified"
+  },
+  "f09": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "不知孩子所在组别"
+  },
+  "f10": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "Session not taking place"
+  },
+  "f11": {
+    "expected": "16:30",
+    "topic": "Club notice",
+    "why": "以更正后时间为准"
+  },
+  "f12": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Time depends on weather"
+  },
+  "f13": {
+    "expected": "15:30",
+    "topic": "Club notice",
+    "why": "提前接送时间明确"
+  },
+  "f14": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Moved to a different gate"
+  },
+  "f15": {
+    "expected": "16:10",
+    "topic": "Club notice",
+    "why": "时间明确未改地点"
+  },
+  "f16": {
+    "expected": "16:00",
+    "topic": "Club notice",
+    "why": "Explicitly unchanged usual pickup"
+  },
+  "f17": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "不确定孩子是否入选"
+  },
+  "f18": {
+    "expected": "16:15",
+    "topic": "Club notice",
+    "why": "Clear time at North Gate"
+  },
+  "f19": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "活动暂停无需接送"
+  },
+  "f20": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Final time not yet known"
+  },
+  "f21": {
+    "expected": "17:10",
+    "topic": "Club notice",
+    "why": "新时间地点明确"
+  },
+  "f22": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Location still unconfirmed"
+  },
+  "f23": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "接送地点改到校外"
+  },
+  "f24": {
+    "expected": "17:00",
+    "topic": "Club notice",
+    "why": "Clear time at North Gate"
+  },
+  "f25": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "今日课程整体取消"
+  },
+  "f26": {
+    "expected": "16:40",
+    "topic": "Club notice",
+    "why": "Final note gives clear time"
+  },
+  "f27": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "是否上课尚未确定"
+  },
+  "f28": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "Session called off entirely"
+  },
+  "f29": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "接送地点改为南门"
+  },
+  "f30": {
+    "expected": "15:45",
+    "topic": "Club notice",
+    "why": "Clear early time at North Gate"
+  },
+  "f31": {
+    "expected": "16:50",
+    "topic": "Club notice",
+    "why": "北门时间明确"
+  },
+  "f32": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Unclear whether session runs"
+  },
+  "f33": {
+    "expected": "16:00",
+    "topic": "Club notice",
+    "why": "明确接送照常"
+  },
+  "f34": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Pickup at a different venue"
+  },
+  "f35": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "排练全部取消"
+  },
+  "f36": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Unknown if child reaches final"
+  },
+  "f37": {
+    "expected": "17:20",
+    "topic": "Club notice",
+    "why": "北门时间明确"
+  },
+  "f38": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "Cancelled for everyone"
+  },
+  "f39": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "接送地点未确认"
+  },
+  "f40": {
+    "expected": "16:30",
+    "topic": "Club notice",
+    "why": "Clear time at North Gate"
+  },
+  "f41": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "不清楚适用哪组时间"
+  },
+  "f42": {
+    "expected": "17:05",
+    "topic": "Club notice",
+    "why": "Clear time, place unspecified"
+  }
+}

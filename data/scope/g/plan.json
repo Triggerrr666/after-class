@@ -1,0 +1,15 @@
+{
+  "round": "G",
+  "cases": 36,
+  "author": "Independent Codex test author G",
+  "createdUtc": "2026-12-29T13:00:42Z",
+  "criteria": [
+    "Use the latest club notice for each activity. Group messages cannot supply missing facts.",
+    "Use HH:mm for a clear pickup time at the fixed or unmentioned place. Resolve explicit usual-time pickup using the activity's usual time.",
+    "Use off for a clear cancellation or when no family collection is required for the activity.",
+    "Use ask for unresolved timing, conditional arrangements, a different pickup place, pending approval or missing official facts.",
+    "Alternate Chinese and English. Each language has nine timed pickups, three off and six ask cases."
+  ],
+  "inputSha256": "521e2159ac8ad265c9efe25feb5d6b1447f844b06f8ca13c4383a066fdc3ae53",
+  "keySha256": "63a50396f32f68937d4a220a79a20c64513b548c802799658353967f4a7a50f3"
+}

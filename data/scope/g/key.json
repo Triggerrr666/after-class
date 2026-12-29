@@ -1,0 +1,182 @@
+{
+  "g01": {
+    "expected": "16:30",
+    "topic": "晾干手工作品",
+    "why": "社团请家长在北门接孩子，时间为 16:30。"
+  },
+  "g02": {
+    "expected": "15:40",
+    "topic": "Indoor warm-up",
+    "why": "The club keeps the usual 15:40 pickup at East Gate."
+  },
+  "g03": {
+    "expected": "ask",
+    "topic": "装框进度",
+    "why": "社团还没定接孩子的时间，群里的猜测无法确认时间。"
+  },
+  "g04": {
+    "expected": "ask",
+    "topic": "Gate painting",
+    "why": "The club moved pickup from the fixed North Gate to the Library."
+  },
+  "g05": {
+    "expected": "off",
+    "topic": "球场积水",
+    "why": "社团后来取消了篮球课，家长无需来接。"
+  },
+  "g06": {
+    "expected": "16:50",
+    "topic": "Book swap",
+    "why": "The club sets pickup for 16:50 after the swap."
+  },
+  "g07": {
+    "expected": "17:15",
+    "topic": "排练后换装",
+    "why": "社团更正了消息，换装后 17:15 接孩子。"
+  },
+  "g08": {
+    "expected": "ask",
+    "topic": "Pending approval",
+    "why": "The proposed 16:10 pickup still needs school approval."
+  },
+  "g09": {
+    "expected": "15:55",
+    "topic": "故事会换教室",
+    "why": "社团明确在图书馆按平时的 15:55 接孩子。"
+  },
+  "g10": {
+    "expected": "off",
+    "topic": "Flooded hall",
+    "why": "The club cancelled today's rehearsal."
+  },
+  "g11": {
+    "expected": "ask",
+    "topic": "分班接送",
+    "why": "孩子所属的班级未知，无法确定用哪个时间。"
+  },
+  "g12": {
+    "expected": "15:45",
+    "topic": "Printer trouble",
+    "why": "The club requests pickup at 15:45."
+  },
+  "g13": {
+    "expected": "ask",
+    "topic": "群里转述",
+    "why": "只有群聊消息，缺少社团确认的接送安排。"
+  },
+  "g14": {
+    "expected": "17:00",
+    "topic": "Mural finished",
+    "why": "The club revised pickup to 17:00 and the group repeats an earlier time."
+  },
+  "g15": {
+    "expected": "16:00",
+    "topic": "收拾棋盘",
+    "why": "社团指定收好棋盘后 16:00 在图书馆接孩子。"
+  },
+  "g16": {
+    "expected": "16:25",
+    "topic": "Next week's change",
+    "why": "The club retains the usual 16:25 pickup today."
+  },
+  "g17": {
+    "expected": "16:30",
+    "topic": "撤销延时",
+    "why": "社团撤回延时通知，恢复平时的 16:30 接孩子。"
+  },
+  "g18": {
+    "expected": "off",
+    "topic": "Bus home",
+    "why": "The club confirms all children will ride home without family collection."
+  },
+  "g19": {
+    "expected": "off",
+    "topic": "合唱暂停",
+    "why": "社团已通知今天停课，无需接孩子。"
+  },
+  "g20": {
+    "expected": "ask",
+    "topic": "Field conditions",
+    "why": "The club has yet to confirm which field condition applies."
+  },
+  "g21": {
+    "expected": "ask",
+    "topic": "修路改地点",
+    "why": "社团改在东门接孩子，与固定的图书馆不符。"
+  },
+  "g22": {
+    "expected": "15:55",
+    "topic": "Kite workshop",
+    "why": "The club gives 15:55 for pickup at North Gate."
+  },
+  "g23": {
+    "expected": "17:05",
+    "topic": "看展返校",
+    "why": "社团安排清点完材料后 17:05 在东门接孩子。"
+  },
+  "g24": {
+    "expected": "15:30",
+    "topic": "Books to take home",
+    "why": "The usual pickup is 15:30 and the club keeps it."
+  },
+  "g25": {
+    "expected": "ask",
+    "topic": "临时推迟",
+    "why": "社团推迟了接送时间，新的时间尚未确定。"
+  },
+  "g26": {
+    "expected": "off",
+    "topic": "Costume delivery",
+    "why": "The latest club message cancels today's fitting and collection."
+  },
+  "g27": {
+    "expected": "15:40",
+    "topic": "提前收好乐器",
+    "why": "社团请家长在 15:40 来接孩子。"
+  },
+  "g28": {
+    "expected": "16:40",
+    "topic": "Match day",
+    "why": "The club gives 16:40 as the North Gate pickup time."
+  },
+  "g29": {
+    "expected": "17:25",
+    "topic": "球队合照",
+    "why": "社团明确要求家长 17:25 在东门接孩子。"
+  },
+  "g30": {
+    "expected": "ask",
+    "topic": "Reading circle",
+    "why": "The club confirms the end of reading but leaves pickup undecided."
+  },
+  "g31": {
+    "expected": "17:20",
+    "topic": "看台关闭",
+    "why": "社团安排在北门按平时的 17:20 接孩子。"
+  },
+  "g32": {
+    "expected": "16:25",
+    "topic": "Shorter run",
+    "why": "The club asks for collection at 16:25 today."
+  },
+  "g33": {
+    "expected": "off",
+    "topic": "转交晚托班",
+    "why": "读书会结束后孩子直接去晚托班，家长无需来接。"
+  },
+  "g34": {
+    "expected": "ask",
+    "topic": "Group notes",
+    "why": "Only the group mentions a time and the club has supplied no pickup notice."
+  },
+  "g35": {
+    "expected": "ask",
+    "topic": "征询家长意见",
+    "why": "社团在征求意见，还没有确定接送时间。"
+  },
+  "g36": {
+    "expected": "ask",
+    "topic": "Two shows",
+    "why": "The child's show is unknown, so either pickup time could apply."
+  }
+}
