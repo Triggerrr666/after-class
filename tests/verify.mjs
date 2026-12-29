@@ -20,7 +20,8 @@ for (const [set, name] of [
   for (const r of proof.executor.filter((r) => ['review.py', 'operations.json'].includes(r.name))) {
     // These are historical executions. Check their exact source, even after an upgrade.
     const archived = r.name === 'review.py';
-    if (archived) assert.equal(r.sha256, 'fe22a2a866b535a4ad048731d526b43b44886e639f080dfe4a1e91898d908c67');
+    if (archived)
+      assert.equal(r.sha256, 'fe22a2a866b535a4ad048731d526b43b44886e639f080dfe4a1e91898d908c67');
     const path = archived ? 'tests/archive/review-bc61905.py' : 'skill/' + r.name;
     assert.equal(digest(await file(path)), r.sha256, 'Recorded executor mismatch.');
   }
@@ -30,7 +31,10 @@ for (const [set, name] of [
   const expected =
     name === 'boundaries'
       ? Object.fromEntries(
-          Object.entries(await load('tests/boundaries-key.json')).map(([id, key]) => [id, key.expected]),
+          Object.entries(await load('tests/boundaries-key.json')).map(([id, key]) => [
+            id,
+            key.expected,
+          ]),
         )
       : (await load('tests/answers.json'))[name];
   assert.deepEqual(
@@ -86,7 +90,9 @@ for (const [set, name] of [
     );
   }
   if (set !== 'pairs') {
-    const doc = (await file(name === 'week' ? 'docs/index.html' : 'docs/window/index.html')).toString();
+    const doc = (
+      await file(name === 'week' ? 'docs/index.html' : 'docs/window/index.html')
+    ).toString();
     const payload = JSON.parse(
       doc.match(/<script id="payload" type="application\/json">([^<]+)<\/script>/)[1],
     );
@@ -143,4 +149,50 @@ for (const [mode, tokens, calls, gaps] of [
     tokens,
   );
   console.log(mode, '·', tokens, 'tokens · gaps', gaps);
+}
+
+// The notice audit measures entire frozen decisions, including the misses.
+for (const [name, source, correct] of [
+  ['original', 'tests/archive/review-bc61905.py', 20],
+  ['updated', 'tests/archive/review-b3ecb6a.py', 24],
+  ['followup', 'tests/archive/review-b3ecb6a.py', 31],
+  ['check', 'skill/review.py', 35],
+]) {
+  const path = 'data/notice/' + name + '/';
+  const keyPath = name === 'original' ? 'data/notice/updated/' : path;
+  const manifest = await load(keyPath + 'plan.json');
+  const key = await load(keyPath + 'key.json');
+  const proof = await load(path + 'proof.json');
+  assert.equal(proof.mode, 'local');
+  assert.equal(proof.reused, 0);
+  assert.deepEqual(proof.checks, { template: null, content: null, dates: null });
+  assert.equal(digest(await file(path + 'input.json')), manifest.sample_sha256);
+  assert.equal(digest(await file(keyPath + 'key.json')), manifest.key_sha256);
+  for (const item of [...proof.inputs, ...proof.outputs])
+    assert.equal(digest(await file(path + item.name)), item.sha256);
+  for (const [label, filename] of [
+    ['review.py', source],
+    ['operations.json', 'skill/operations.json'],
+  ])
+    assert.equal(digest(await file(filename)), proof.executor.find((e) => e.name === label).sha256);
+  const plan = await load(path + 'week.json');
+  assert.deepEqual(
+    plan.rows.map((r) => r.id),
+    Object.keys(key),
+  );
+  assert.equal(plan.rows.length, manifest.cases);
+  const misses = plan.rows.filter((r) => key[r.id].expected !== r.decision);
+  assert.equal(plan.rows.length - misses.length, correct);
+  if (name === 'check') {
+    assert.deepEqual(
+      misses.map((r) => [r.id, r.decision]),
+      [['r15a', 'ask']],
+    );
+    const doc = (await file('docs/notices/week.html')).toString();
+    const payload = JSON.parse(
+      doc.match(/<script id="payload" type="application\/json">([^<]+)<\/script>/)[1],
+    );
+    assert.deepEqual(payload, { proof, plan, votes: await load(path + 'votes.json') });
+  }
+  console.log('Notices', name, correct + '/' + manifest.cases, 'exact');
 }

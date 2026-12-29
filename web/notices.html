@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>After Class · Two notices, two decisions</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        font:
+          16px/1.45 'Avenir Next',
+          'Segoe UI',
+          'PingFang SC',
+          sans-serif;
+        color: #162f49;
+        background: #f2f5fa;
+        --blue: #164bc2;
+        --gray: #51667c;
+        --green: #07685b;
+        --rule: #d1dce6;
+      }
+      body,
+      h1,
+      h2,
+      p,
+      dl,
+      dd,
+      blockquote {
+        margin: 0;
+      }
+      main,
+      header > div {
+        width: min(1110px, 92vw);
+        margin: auto;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid var(--rule);
+      }
+      header > div,
+      .turn,
+      .row,
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      header > div {
+        height: 65px;
+      }
+      header strong {
+        font-size: 21px;
+        letter-spacing: -0.6px;
+      }
+      header span {
+        color: var(--blue);
+        font-weight: 600;
+        font-size: 14px;
+        margin-left: 14px;
+      }
+      button,
+      a,
+      select {
+        font: inherit;
+        color: var(--blue);
+        font-weight: 600;
+        cursor: pointer;
+        min-height: 40px;
+      }
+      button {
+        background: none;
+        border: 0;
+        padding: 5px 9px;
+      }
+      button:hover,
+      a:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      :focus-visible {
+        outline: 3px solid #bb5f09;
+        outline-offset: 4px;
+      }
+      main {
+        padding-block: clamp(24px, 4vw, 50px);
+      }
+      h1 {
+        font-size: clamp(30px, 4.4vw, 53px);
+        line-height: 1.12;
+        letter-spacing: -0.04em;
+        text-wrap: balance;
+      }
+      #deck,
+      footer p,
+      #blurb {
+        color: var(--gray);
+        max-width: 78ch;
+        margin-top: 12px;
+      }
+      .wrap {
+        border-block: 1px solid var(--rule);
+        margin: 26px 0 21px;
+        padding: 18px 0;
+        display: grid;
+        grid-template-columns: minmax(210px, 1.2fr) 3fr;
+        gap: 30px;
+      }
+      label,
+      .label,
+      dt {
+        font-size: 13px;
+        font-weight: 650;
+        color: var(--gray);
+      }
+      select {
+        display: block;
+        width: 100%;
+        color: #193752;
+        background: white;
+        border: 1px solid #a0b4c9;
+        border-radius: 8px;
+        padding: 9px;
+        margin-top: 5px;
+        font-size: 16px;
+      }
+      #score {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 21px;
+        align-items: end;
+      }
+      #score strong {
+        display: block;
+        font-size: 26px;
+        font-variant-numeric: tabular-nums;
+      }
+      #score small {
+        font-size: 16px;
+        color: var(--gray);
+        font-weight: 500;
+      }
+      .track {
+        background: #dae2eb;
+        height: 5px;
+        margin: 5px 0 3px;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+      .track i {
+        height: 100%;
+        display: block;
+        background: #7f92aa;
+      }
+      .track .end {
+        background: var(--green);
+      }
+      #blurb {
+        font-size: 14px;
+        max-width: none;
+        grid-column: 1/-1;
+        margin: 0;
+      }
+      nav {
+        flex-wrap: wrap;
+        margin-bottom: 15px;
+      }
+      #dots {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      #dots button,
+      .turn button {
+        border-radius: 7px;
+        min-width: 38px;
+        border: 1px solid transparent;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      #dots .change {
+        background: #dae8ff;
+      }
+      #dots .miss {
+        background: #fbe5eb;
+        color: #8e2c4b;
+      }
+      #dots [aria-current='true'] {
+        background: #173d76;
+        color: white;
+        border-color: #173d76;
+      }
+      .turn {
+        gap: 7px;
+      }
+      .turn button {
+        background: white;
+        border-color: var(--rule);
+        font-size: 18px;
+      }
+      #skip {
+        font-size: 14px;
+        color: #8e2c4b;
+      }
+      #pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      article {
+        background: white;
+        border: 1px solid var(--rule);
+        border-radius: 16px;
+        padding: clamp(18px, 2.2vw, 31px);
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      article h2 {
+        font-size: 17px;
+      }
+      article .tag {
+        display: inline-block;
+        font-size: 13px;
+        padding: 4px 9px;
+        border-radius: 6px;
+        color: var(--green);
+        font-weight: 700;
+        background: #dcf4ea;
+      }
+      article .bad {
+        color: #882740;
+        background: #ffe6ec;
+      }
+      blockquote {
+        font-weight: 550;
+        font-size: clamp(18px, 1.65vw, 23px);
+        line-height: 1.4;
+        letter-spacing: -0.015em;
+        text-wrap: pretty;
+        flex: 1;
+      }
+      blockquote small {
+        display: block;
+        font-size: 13px;
+        color: var(--gray);
+        margin-bottom: 6px;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: 12px 0 0;
+        border-top: 1px solid var(--rule);
+        gap: 8px;
+      }
+      dd {
+        font-size: 22px;
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+      }
+      .raw {
+        padding: 10px 14px;
+        border-left: 3px solid #5082de;
+        background: #edf4ff;
+        font-size: 14px;
+      }
+      code {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .hint {
+        color: var(--gray);
+        font-size: 15px;
+        min-height: 2.9em;
+      }
+      a {
+        font-size: 15px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+      }
+      footer {
+        margin-top: 22px;
+        font-size: 14px;
+      }
+      footer p {
+        max-width: 98ch;
+      }
+      footer a {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 900px) {
+        #dots {
+          order: 3;
+          width: 100%;
+        }
+        #dots button {
+          flex: 1;
+        }
+        .wrap {
+          gap: 17px;
+        }
+      }
+      @media (max-width: 700px) {
+        .wrap,
+        #pair {
+          grid-template-columns: 1fr;
+        }
+        .wrap {
+          margin: 18px 0;
+        }
+        .label,
+        dt {
+          font-size: 12px;
+        }
+        #score {
+          gap: 9px;
+        }
+        header span {
+          display: none;
+        }
+        #dots button {
+          min-width: 32px;
+          padding: 3px;
+          flex: 1;
+          max-width: 49px;
+        }
+        #dots {
+          gap: 4px;
+        }
+        dd {
+          font-size: 19px;
+        }
+        .hint {
+          min-height: 0;
+        }
+        article {
+          gap: 11px;
+        }
+        #skip {
+          padding-inline: 0;
+        }
+        h1 {
+          font-size: 33px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <div><strong>After Class</strong><span id="brand"></span></div>
+        <button id="lang"></button>
+      </div>
+    </header>
+    <main>
+      <h1 id="title"></h1>
+      <p id="deck"></p>
+      <div class="wrap">
+        <div>
+          <label for="run" id="pick"></label
+          ><select id="run"></select>
+        </div>
+        <div id="score"></div>
+        <p id="blurb"></p>
+      </div>
+      <nav aria-label="Pairs">
+        <div class="turn">
+          <button id="prev">←</button><b id="index"></b><button id="next">→</button>
+        </div>
+        <div id="dots"></div>
+        <button id="skip"></button>
+      </nav>
+      <section id="pair" aria-live="polite"></section>
+      <footer>
+        <strong id="legend"></strong>
+        <p id="limits"></p>
+        <a id="method" href="https://github.com/Triggerrr666/after-class/tree/main/data/notice"></a>
+      </footer>
+    </main>
+    <script id="data" type="application/json">
+      __RUNS__
+    </script>
+    <script>
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+      const runs = JSON.parse($('data').textContent);
+      const [locale, key] = location.hash.slice(1).split('/');
+      let zh = locale === 'zh' || (!locale && navigator.language.startsWith('zh'));
+      let run = runs.findIndex((b) => b.rows.some((r) => r.id === key));
+      if (run < 0) run = 0;
+      const starts = [6, 7, 4];
+      let pair = key ? Math.floor(runs[run].rows.findIndex((r) => r.id === key) / 2) : starts[run];
+      if (pair < 0) pair = starts[run];
+      const t = (en, cn) => (zh ? cn : en);
+      const e = (x) =>
+        String(x).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+      const val = (x) => (x === 'ask' ? t('Ask', '待核对') : x === 'off' ? t('Off', '已取消') : x);
+      const guide = {
+        transport: [
+          'The ride is off. Check whether a parent still needs to collect.',
+          '取消的是车。还要确认家长是否需要去接。',
+        ],
+        family: [
+          'The ride is off. A parent is explicitly asked to collect at this time.',
+          '车停运了，通知明确要求家长按这个时刻去接。',
+        ],
+        place: [
+          'The pickup point may have changed. Recheck the route first.',
+          '接送点可能变更，先核对地点和路线。',
+        ],
+        approval: [
+          'The new time needs permission. Ask for the final decision.',
+          '改动需要批准，请确认最终决定。',
+        ],
+        pending: ['The notice leaves the arrangement unsettled.', '通知中的安排尚未确定。'],
+        limit: [
+          'A deadline or opening time alone cannot fix a pickup time.',
+          '只知道最早或最晚时刻，无法确定具体接人时间。',
+        ],
+        occasion: ['Check which session the time belongs to.', '先核实是哪一场活动的时间。'],
+        no_club: [
+          'The group chat has no official club note. Inference was skipped.',
+          '缺少社团正式通知，跳过推理。',
+        ],
+        incomplete: [
+          'A reading was missing or invalid. The review leaves this for a person.',
+          '模型返回不完整或无效，需要人工确认。',
+        ],
+        window: [
+          'The parent may choose a time inside this window.',
+          '家长可在允许的时段内自行选择。',
+        ],
+        cancelled: [
+          'The activity has cancellation evidence. Confirm before changing plans.',
+          '通知中有取消活动的依据，请再确认。',
+        ],
+        same: ['The notice supports the usual time.', '社团通知支持平时的接人时间。'],
+        changed: [
+          'The time appears in the latest club note. Check it before confirming.',
+          '时刻来自最新通知，确认前请对照原文。',
+        ],
+        bad_clock: ['The time is invalid.', '时刻无效。'],
+        start_only: ['This may be a start or arrival time.', '这里写的可能是开始或到场时刻。'],
+        outside: [
+          'Check the date, interval or relative time with the organizer.',
+          '向社团核对日期、时段或相对时间。',
+        ],
+      };
+      function tile(r) {
+        const ok = r.key === r.review;
+        const title = t('Notice ', '通知 ') + r.id.toUpperCase();
+        const other = r.notes
+          .map(([role, body], i) =>
+            i === r.source
+              ? ''
+              : '<small>' +
+                t(role === 'club' ? 'Earlier' : 'Chat', role === 'club' ? '较早通知' : '群聊') +
+                ' · ' +
+                e(body) +
+                '</small>',
+          )
+          .join('');
+        const raw = r.raw.length
+          ? r.raw.map((x) => '<code>' + e(JSON.stringify(x)) + '</code>').join(' → ')
+          : t('skipped', '跳过');
+        const link =
+          run === 0
+            ? '<a href="week.html#' +
+              (zh ? 'zh' : 'en') +
+              '/' +
+              r.id +
+              '">' +
+              t('Review this pickup →', '去复核这条接送 →') +
+              '</a>'
+            : '';
+        let hint = guide[r.reason] || [
+          'The notice and the readings need a human check.',
+          '请人工核对原文和模型回答。',
+        ];
+        if (r.id === 'f08b')
+          hint = [
+            'The first revision missed the outstanding approval. This prompted the next change.',
+            '第一轮修改漏掉了审批条件，这次失败促成了后续修正。',
+          ];
+        if (r.id === 'r15a')
+          hint = [
+            'The child leaves at 17:20. The first guess was unsupported and the second response was invalid. The parent has to check.',
+            '17:20 才结束。第一次回答缺少依据，第二次格式无效，系统把它留给了家长。',
+          ];
+        const parts = [
+          [t('Original', '原版'), r.old],
+          [t('Revision', '此轮版本'), r.review],
+          [t('Expected', '预期'), r.key],
+        ];
+        return (
+          '<article><div class="row"><h2>' +
+          title +
+          '</h2><span class="tag ' +
+          (ok ? '' : 'bad') +
+          '">' +
+          (ok ? t('Matches', '符合预期') : t('Miss', '未命中')) +
+          '</span></div>' +
+          '<blockquote>' +
+          other +
+          (r.source === null ? '' : e(r.notes[r.source][1])) +
+          '</blockquote>' +
+          '<div class="raw">Spark · ' +
+          raw +
+          '</div><dl>' +
+          parts
+            .map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + e(val(v)) + '</dd></div>')
+            .join('') +
+          '</dl>' +
+          '<p class="hint">' +
+          t(...hint) +
+          '</p>' +
+          link +
+          '</article>'
+        );
+      }
+      function render() {
+        const b = runs[run],
+          s = b.stats,
+          n = b.rows.length,
+          wrong = s.review.wrong.concat(s.review.extra);
+        document.documentElement.lang = zh ? 'zh-CN' : 'en';
+        $('title').textContent = t('What exactly was cancelled?', '取消的是车，还是活动？');
+        $('brand').textContent = t('Local run replay', '本地运行回放');
+        $('deck').textContent = t(
+          'A cancelled shuttle can mean a parent needs to leave. Compare the notices, the raw Spark replies and the review decision before anyone confirms a pickup.',
+          '接驳车停运，可能正是家长该出门的时候。逐对比较通知原文、Spark 原始回答和人工确认前的建议。',
+        );
+        $('lang').textContent = zh ? 'English' : '中文';
+        $('pick').textContent = t('Recorded test', '选择测试');
+        $('run').innerHTML = [
+          t('Final check · 36', '最终复核 · 36 条'),
+          t('First follow-up · 32', '首轮复核 · 32 条'),
+          t('Development · 24', '开发样例 · 24 条'),
+        ]
+          .map((v, i) => '<option value="' + i + '">' + v + '</option>')
+          .join('');
+        $('run').value = run;
+        $('score').innerHTML = [
+          [t('First reading', '第一次回答'), s.first],
+          [t('Original review', '原版复核'), s.old],
+          [t('Revised review', '修改后复核'), s.review],
+        ]
+          .map(
+            ([label, o], i) =>
+              '<div><span class="label">' +
+              label +
+              '</span><strong>' +
+              o.exact +
+              '<small> / ' +
+              n +
+              '</small></strong><div class="track"><i class="' +
+              (i === 2 ? 'end' : '') +
+              '" style="width:' +
+              (o.exact / n) * 100 +
+              '%"></i></div></div>',
+          )
+          .join('');
+        $('blurb').textContent = t(
+          'Both notices matched in ' +
+            s.review.pairs +
+            ' of ' +
+            n / 2 +
+            ' pairs. The review made ' +
+            s.review.wrong.length +
+            ' incorrect time or cancellation suggestions and asked for extra confirmation on ' +
+            s.review.extra.length +
+            (s.review.extra.length === 1 ? ' notice.' : ' notices.'),
+          '两条都答对的有 ' +
+            s.review.pairs +
+            ' / ' +
+            n / 2 +
+            ' 组，误报时间或取消 ' +
+            s.review.wrong.length +
+            ' 条，多追问 ' +
+            s.review.extra.length +
+            ' 条。',
+        );
+        $('index').textContent = pair + 1 + ' / ' + n / 2;
+        $('prev').setAttribute('aria-label', t('Previous pair', '上一组'));
+        $('next').setAttribute('aria-label', t('Next pair', '下一组'));
+        $('skip').hidden = !wrong.length;
+        $('skip').textContent = t('See the miss', '查看漏判');
+        $('dots').innerHTML = Array.from({ length: n / 2 }, (_, i) => {
+          const a = b.rows.slice(i * 2, i * 2 + 2);
+          const kind = a.some((r) => r.key !== r.review)
+            ? 'miss'
+            : a.some((r) => r.review !== r.old)
+              ? 'change'
+              : '';
+          const name =
+            t('Pair ', '第 ') +
+            (i + 1) +
+            t('', ' 组') +
+            (kind === 'miss' ? t(', miss', '，漏判') : kind ? t(', changed', '，已改判') : '');
+          return (
+            '<button data-pair="' +
+            i +
+            '" aria-label="' +
+            name +
+            '" class="' +
+            kind +
+            '" aria-current="' +
+            (pair === i) +
+            '">' +
+            (i + 1) +
+            '</button>'
+          );
+        }).join('');
+        $('pair').innerHTML = b.rows
+          .slice(pair * 2, pair * 2 + 2)
+          .map(tile)
+          .join('');
+        $('legend').textContent = t(
+          'Blue marks a changed decision. Rose marks a miss.',
+          '浅蓝表示改判，粉红表示未命中。',
+        );
+        $('limits').textContent = t(
+          'All cases are fictional and self-authored. The 24 were used in development. The next 32 exposed a missed approval. The last 36 were written after that fix. Original and revised rules use the same readings within each comparison. These scores measure the saved examples only.',
+          '全部为自拟虚构样例。开发时用过 24 条，接着的 32 条暴露了审批漏判。修正后再编写最后 36 条。每次对照都使用相同的模型回答，成绩仅适用于这些样例。',
+        );
+        $('method').textContent = t(
+          'Method, answer keys and run records ↗',
+          '方法、预设答案和运行记录 ↗',
+        );
+      }
+      function change(i) {
+        pair = (i + runs[run].rows.length / 2) % (runs[run].rows.length / 2);
+        render();
+      }
+      $('run').onchange = () => {
+        run = Number($('run').value);
+        change(starts[run]);
+      };
+      $('lang').onclick = () => {
+        zh = !zh;
+        render();
+      };
+      $('prev').onclick = () => change(pair - 1);
+      $('next').onclick = () => change(pair + 1);
+      $('skip').onclick = () =>
+        change(Math.floor(runs[run].rows.findIndex((r) => r.review !== r.key) / 2));
+      $('dots').onclick = (ev) => {
+        if (ev.target.dataset.pair !== undefined) {
+          change(Number(ev.target.dataset.pair));
+          $('dots').querySelector('[aria-current=true]').focus({ preventScroll: true });
+        }
+      };
+      render();
+    </script>
+  </body>
+</html>

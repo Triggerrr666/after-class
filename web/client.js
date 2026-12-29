@@ -57,10 +57,31 @@ function conflicts(list) {
 }
 const involves = (c, r) => c.x.id === r.id || c.y.id === r.id;
 const blockers = (r) => conflicts(rows).filter((c) => involves(c, r));
-const label = (r) => r.time || (r.decision === 'off' ? T('Cancelled', '已取消') : T('Check', '待核对'));
+const label = (r) =>
+  r.time || (r.decision === 'off' ? T('Cancelled', '已取消') : T('Check', '待核对'));
 const initials = (i) =>
   '<span class="person" style="' + tone(i) + '"><i></i>' + esc(adults[i]) + '</span>';
 const guide = {
+  approval: [
+    'A change still needs approval. Ask for the final decision before leaving.',
+    '改动还需要批准，出发前请确认最终决定。',
+  ],
+  occasion: [
+    'A time may refer to another session. Confirm this date before using it.',
+    '时刻可能属于另一场活动，请先核对这一次的日期和时间。',
+  ],
+  limit: [
+    'The notice gives a time limit. Ask when the pickup should happen.',
+    '这条通知给的是时间界限，具体什么时候接还需核实。',
+  ],
+  transport: [
+    'Check whether the cancellation covers the ride, the activity or both.',
+    '请核对取消的是接送车、活动，还是两者都取消了。',
+  ],
+  family: [
+    'The ride was cancelled. The club still asks families to collect. Confirm who can go.',
+    '接送车取消了，社团仍要求家长来接。请先确认谁能去。',
+  ],
   place: [
     'The meeting place may have changed. Check the location and update the travel plan before using this pickup.',
     '通知可能更改了接送点。请核实地点，更新路程后再安排。',
@@ -111,6 +132,50 @@ const guide = {
   ],
   same: ['The club notice supports the usual time.', '最新通知与平时的时间一致。'],
 };
+// A draft contains the date and the question only. Even if a label contains a
+// child’s name, it need not be copied along with the club’s private messages.
+function followUp(r) {
+  const day = mday(r.day) + ' (' + weekDay(r.day) + ')';
+  const questions = {
+    place: [
+      'which gate or meeting point should we use, and at what time?',
+      '请问从哪个门或集合点接，具体几点？',
+    ],
+    approval: [
+      'has the change been approved, and what is the final pickup time?',
+      '这次改动获批了吗？最终几点接？',
+    ],
+    pending: [
+      'has the pickup time been settled yet? Where should we meet?',
+      '接送时间定下来了吗？在哪里接？',
+    ],
+    transport: [
+      'is the activity still on? If so, when and where should a parent collect?',
+      '活动还照常进行吗？如果需要家长来接，请问几点、在哪里接？',
+    ],
+    occasion: [
+      'could you confirm the time and location for this specific session?',
+      '请确认这一天的活动几点结束、在哪里接。',
+    ],
+    limit: [
+      'what is the full pickup window? Is there a fixed time?',
+      '可以接人的时段是几点到几点？有指定时间吗？',
+    ],
+    start_only: [
+      'when does the activity finish, and where should we collect?',
+      '活动几点结束，在哪里接？',
+    ],
+    window: [
+      'is the whole pickup window available, and where should we meet?',
+      '整个时段都可以接吗？请问在哪里接？',
+    ],
+  };
+  const q = questions[r.reason] || [
+    'could you confirm the pickup time and meeting place?',
+    '请问几点、在哪里接？',
+  ];
+  return T('For ' + day + ', ' + q[0], '您好，关于' + day + '的活动，' + q[1]);
+}
 function render() {
   document.documentElement.lang = zh ? 'zh-CN' : 'en';
   const approved = rows.filter((x) => x.approved);
@@ -204,11 +269,7 @@ function render() {
   );
   const callbacks = unclear
     .map((r) => {
-      const day = weekDay(r.day) + ' ' + mday(r.day);
-      const q = T(
-        'Could you confirm the pickup time and meeting place for ' + r.name + ' on ' + day + '?',
-        '您好，请问' + day + '的' + r.name + '安排在几点、哪里接？',
-      );
+      const q = followUp(r);
       return (
         '<li><button data-select="' +
         r.id +
@@ -455,7 +516,8 @@ function chooseTime(r) {
     );
   const options = [];
   for (let i = times(first); i <= times(last); i++) {
-    const time = String(Math.floor(i / 60)).padStart(2, '0') + ':' + String(i % 60).padStart(2, '0');
+    const time =
+      String(Math.floor(i / 60)).padStart(2, '0') + ':' + String(i % 60).padStart(2, '0');
     const proposed = rows.map((x) => (x === r ? { ...x, time } : x));
     const blocked = conflicts(proposed).some((c) => involves(c, r));
     options.push(
@@ -538,7 +600,19 @@ function drawDetails() {
         : '') +
       '<p class="reason">' +
       T(...copy) +
-      '</p></div><div class="controls">' +
+      '</p>' +
+      (r.decision === 'ask'
+        ? '<div class="draft"><label for="draft">' +
+          T('Ask the club', '向社团确认') +
+          '</label><textarea id="draft" readonly rows="3">' +
+          esc(followUp(r)) +
+          '</textarea><button id="selectDraft">' +
+          T('Select text', '选中问句') +
+          '</button> · ' +
+          T('Nothing is sent', '不会自动发送') +
+          '</div>'
+        : '') +
+      '</div><div class="controls">' +
       chooseTime(r) +
       (r.time || r.window
         ? '<div class="row"><label for="adult">' +
@@ -690,7 +764,13 @@ function calendar() {
     const start = r.date.replace(/-/g, '') + 'T' + r.time.replace(':', '') + '00';
     lines.push(
       'BEGIN:VEVENT',
-      'UID:' + r.id + '-' + r.date + '-' + proof.inputs[0].sha256.slice(0, 14) + '@after-class.invalid',
+      'UID:' +
+        r.id +
+        '-' +
+        r.date +
+        '-' +
+        proof.inputs[0].sha256.slice(0, 14) +
+        '@after-class.invalid',
       'DTSTAMP:' + stamp,
       'DTSTART:' + start,
       'DURATION:PT5M',
@@ -734,7 +814,8 @@ document.addEventListener('change', (e) => {
   if (e.target.id === 'pickTime' && active.window) {
     const value = e.target.value;
     const [first, last] = active.window;
-    if (value && (!/^([01]\d|2[0-3]):[0-5]\d$/.test(value) || value < first || value > last)) return;
+    if (value && (!/^([01]\d|2[0-3]):[0-5]\d$/.test(value) || value < first || value > last))
+      return;
     Object.assign(active, {
       time: value || null,
       decision: value || 'ask',
@@ -755,6 +836,11 @@ document.addEventListener('click', (e) => {
     return;
   }
   switch (id) {
+    case 'selectDraft':
+      $('draft').focus();
+      $('draft').select();
+      say(T('Selected. Copy to use the question.', '已选中，可自行复制。'));
+      break;
     case 'next': {
       const order = byDay(rows),
         i = order.indexOf(active);
@@ -793,7 +879,11 @@ document.addEventListener('click', (e) => {
         active.approved = !active.approved;
         render();
         focus('#confirm');
-        say(active.name + ' ' + (active.approved ? T('reviewed', '已复核') : T('unchecked', '已撤销')));
+        say(
+          active.name +
+            ' ' +
+            (active.approved ? T('reviewed', '已复核') : T('unchecked', '已撤销')),
+        );
       }
       break;
     case 'lang':
@@ -814,7 +904,8 @@ document.addEventListener('click', (e) => {
       $('proof').close();
       break;
     case 'reset':
-      if (confirm(T('Clear all reviews and changes to this week?', '清空本周复核和分工调整？'))) reset();
+      if (confirm(T('Clear all reviews and changes to this week?', '清空本周复核和分工调整？')))
+        reset();
       break;
     case 'print':
       window.print();
@@ -825,3 +916,6 @@ document.addEventListener('click', (e) => {
   }
 });
 reset();
+if (initialId && active.id === initialId && matchMedia('(max-width:1190px)').matches) {
+  $('detail').scrollIntoView({ block: 'start' });
+}

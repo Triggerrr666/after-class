@@ -2,6 +2,10 @@
 
 [试用中文周计划](https://triggerrr666.github.io/after-class/#zh) · [看约两分钟的实机演示](https://triggerrr666.github.io/after-class/demo/) · [对比三种缓存策略](https://triggerrr666.github.io/after-class/traces/) · [英文说明](README.md)
 
+**接驳车停运，还要去接吗？** [对照两条相似的通知](https://triggerrr666.github.io/after-class/notices/#zh/r07a)，一条留给家长追问，另一条明确要求家长 [17:31 到场](https://triggerrr666.github.io/after-class/notices/week.html#zh/r07b)。遇到换门、审批未决或只给时间上限等情形，复核页会给出具体问句，可自行选中复制。不会自动发消息，问句不带姓名、活动名称或原始通知。
+
+在最后编写的 36 条虚构通知上，旧版和新版用相同的模型回答分别匹配 28 条和 35 条。新版[漏了一条](https://triggerrr666.github.io/after-class/notices/#zh/r15a)，模型没读准结束时间，交给了家长核对。样例由开发者自行编写，结果仅代表这次测试。[复核记录和三轮参考答案](data/notice/)
+
 周一，乐队排练结束时间从 16:00 改成了 16:40，游泳课仍在 16:50 结束。接人和路程需要预留 25 分钟，留给 Alex 的只有 10 分钟。
 
 ## 先动手试一下

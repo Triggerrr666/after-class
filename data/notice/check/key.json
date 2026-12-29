@@ -1,0 +1,146 @@
+{
+  "r01a": {
+    "expected": "18:11",
+    "topic": "已获确认 / 批准未决"
+  },
+  "r01b": {
+    "expected": "ask",
+    "topic": "已获确认 / 批准未决"
+  },
+  "r02a": {
+    "expected": "17:44",
+    "topic": "通知明确 / 另一扇门"
+  },
+  "r02b": {
+    "expected": "ask",
+    "topic": "通知明确 / 另一扇门"
+  },
+  "r03a": {
+    "expected": "off",
+    "topic": "活动取消 / 仅交通取消"
+  },
+  "r03b": {
+    "expected": "17:23",
+    "topic": "活动取消 / 仅交通取消"
+  },
+  "r04a": {
+    "expected": "ask",
+    "topic": "上限 / 更正"
+  },
+  "r04b": {
+    "expected": "16:51",
+    "topic": "上限 / 更正"
+  },
+  "r05a": {
+    "expected": "ask",
+    "topic": "日期 / 本次"
+  },
+  "r05b": {
+    "expected": "17:00",
+    "topic": "日期 / 本次"
+  },
+  "r06a": {
+    "expected": "ask",
+    "topic": "约数 / 明确通知"
+  },
+  "r06b": {
+    "expected": "16:44",
+    "topic": "约数 / 明确通知"
+  },
+  "r07a": {
+    "expected": "ask",
+    "topic": "校车无安排 / 另有直接安排"
+  },
+  "r07b": {
+    "expected": "17:31",
+    "topic": "校车无安排 / 另有直接安排"
+  },
+  "r08a": {
+    "expected": "16:00",
+    "topic": "平时 / 仍在商量"
+  },
+  "r08b": {
+    "expected": "ask",
+    "topic": "平时 / 仍在商量"
+  },
+  "r09a": {
+    "expected": "off",
+    "topic": "取消 / 尚待同意"
+  },
+  "r09b": {
+    "expected": "ask",
+    "topic": "取消 / 尚待同意"
+  },
+  "r10a": {
+    "expected": "15:48",
+    "topic": "已同意 / 开场"
+  },
+  "r10b": {
+    "expected": "ask",
+    "topic": "已同意 / 开场"
+  },
+  "r11a": {
+    "expected": "17:09",
+    "topic": "更正 / 自选"
+  },
+  "r11b": {
+    "expected": "ask",
+    "topic": "更正 / 自选"
+  },
+  "r12a": {
+    "expected": "ask",
+    "topic": "时刻尚未决定 / 排除一项"
+  },
+  "r12b": {
+    "expected": "16:50",
+    "topic": "时刻尚未决定 / 排除一项"
+  },
+  "r13a": {
+    "expected": "18:01",
+    "topic": "群聊冲突 / 无正式信息"
+  },
+  "r13b": {
+    "expected": "ask",
+    "topic": "群聊冲突 / 无正式信息"
+  },
+  "r14a": {
+    "expected": "off",
+    "topic": "最新取消 / 最新恢复"
+  },
+  "r14b": {
+    "expected": "17:01",
+    "topic": "最新取消 / 最新恢复"
+  },
+  "r15a": {
+    "expected": "17:20",
+    "topic": "两类时刻 / 通知只说开始"
+  },
+  "r15b": {
+    "expected": "ask",
+    "topic": "两类时刻 / 通知只说开始"
+  },
+  "r16a": {
+    "expected": "ask",
+    "topic": "条件 / 已确认"
+  },
+  "r16b": {
+    "expected": "16:47",
+    "topic": "条件 / 已确认"
+  },
+  "r17a": {
+    "expected": "ask",
+    "topic": "错误时间 / 合法时间"
+  },
+  "r17b": {
+    "expected": "16:15",
+    "topic": "错误时间 / 合法时间"
+  },
+  "r18a": {
+    "expected": "ask",
+    "topic": "路程改变 / 收尾"
+  },
+  "r18b": {
+    "expected": "17:51",
+    "topic": "路程改变 / 收尾"
+  }
+}

@@ -91,11 +91,31 @@ Open `runs/week/index.html`. The [saved reference](data/week/) includes the inpu
 
 To reuse unchanged readings in a single process, pass multiple input/output pairs, e.g. `node run.mjs first.json runs/one amended.json runs/two`. Only the latest valid readings for each ID are retained in memory. A change to an underlying prompt, permitted output choices or configured model settings invalidates the entry. The project does not fingerprint a running server's weights on every request. Restart the editor if changing the model or server.
 
-## 5. Targeted checks
+## 5. Notice comparison
+
+The saved [three-round review](data/notice/) can be checked with only Python 3.11+ and Node 24. The first two commands use local files. Run the next two to rebuild the pages. The last command checks keyboard use, both languages, draft questions and the downloaded calendar.
+
+```sh
+node tests/verify.mjs
+python3 -B tests/notices.py
+node build.mjs data/notice/check docs/notices/week.html
+python3 -B tests/notices.py --build
+"$AC_PYTHON" tests/notices_browser.py runs/notice-screens chromium
+```
+
+For a fresh run using the server above, use an unused directory. Compare all rows with [the locked key](data/notice/check/key.json). Hardware and inference implementations can change output.
+
+```sh
+node run.mjs data/notice/check/input.json runs/new-check
+node build.mjs runs/new-check
+node --input-type=module -e 'import fs from "node:fs"; const read=p=>JSON.parse(fs.readFileSync(p));const k=read("data/notice/check/key.json");const r=read("runs/new-check/week.json").rows;console.log(r.filter(x=>x.decision===k[x.id].expected).length,"of",r.length,r.filter(x=>x.decision!==k[x.id].expected).map(x=>x.id))'
+```
+
+## 6. Targeted checks
 
 ```sh
 node --test tests/gates.mjs
-"$AC_PYTHON" tests/test_skill.py
+"$AC_PYTHON" -B -m unittest discover -s tests
 "$AC_PYTHON" -m pip install playwright==1.66.1 icalendar==7.3.3
 "$AC_PYTHON" tests/browser.py runs/week runs/screens
 "$AC_PYTHON" tests/window.py runs/windows/index.html runs/screens

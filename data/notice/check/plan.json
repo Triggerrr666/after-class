@@ -1,0 +1,8 @@
+{
+  "version": "9dbf8066034132185b888d187b22de6dbe8acf5a",
+  "time": "2026-12-29T11:12:20.446643+00:00",
+  "purpose": "Self-authored follow-up after freezing code. No tuning on these rows. A single settled pickup at the recorded place warrants a time. Unsettled times, different gates, windows or unclear activity status call for follow-up. An explicit cancellation of the activity means off. Score exact proposals before human review.",
+  "cases": 36,
+  "sample_sha256": "a5765eb8613023625aa83945c13496bb390406ff2a558c0c7718a0bef8979f3d",
+  "key_sha256": "89dcc7935968222060235bb44a6c03427c1dcbbe1cf0b82dfd8ead28d90cc264"
+}

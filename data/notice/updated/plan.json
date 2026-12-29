@@ -1,0 +1,8 @@
+{
+  "version": "bc61905eb7d0e876b947b41cf6bbe0928f783c64",
+  "time": "2026-12-29T11:03:12.678054+00:00",
+  "purpose": "Targeted synthetic tests after reading code. No general accuracy claim. Only a single explicitly settled pickup at the recorded place may produce a clock. Distinguish a cancelled activity from a cancelled vehicle. Evaluate decisions, not delivery to calendar.",
+  "cases": 24,
+  "sample_sha256": "dad039ae2fae5f374e418a18f1cdd041e3e12a92a0d109cdf1c85cd9c3b85fb9",
+  "key_sha256": "573eafac1515cd1118bdfd4a6ecbaf0612623f92de437fd738deedd0fd6dbd60"
+}

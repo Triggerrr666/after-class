@@ -947,3 +947,29 @@ dialog code {
   font-size: 14px;
   font-weight: 600;
 }
+.draft {
+  margin-top: 12px;
+  color: var(--quiet);
+  font-size: 13px;
+}
+.draft label,
+.draft button {
+  font-weight: 650;
+}
+.draft button {
+  color: var(--blue);
+  min-height: 32px;
+}
+#draft {
+  font: inherit;
+  font-size: 15px;
+  display: block;
+  width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 9px;
+  margin-top: 6px;
+  border: 1px solid #9baac0;
+  border-radius: 6px;
+  resize: vertical;
+}

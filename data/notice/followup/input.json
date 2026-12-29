@@ -1,0 +1,485 @@
+{
+  "weekOf": "2027-01-11",
+  "adults": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "places": [
+    "North Gate"
+  ],
+  "minutes": [
+    [
+      5
+    ]
+  ],
+  "activities": [
+    {
+      "id": "f01a",
+      "name": "Session 1",
+      "day": 0,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "The director signed off. Please collect everyone at 18:06."
+        ]
+      ]
+    },
+    {
+      "id": "f01b",
+      "name": "Session 2",
+      "day": 0,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "18:06 pickup is subject to director approval."
+        ]
+      ]
+    },
+    {
+      "id": "f02a",
+      "name": "Session 3",
+      "day": 0,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天辩论社取消，校内活动全部暂停。"
+        ]
+      ]
+    },
+    {
+      "id": "f02b",
+      "name": "Session 4",
+      "day": 0,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天辩论社没取消，按原时间接。"
+        ]
+      ]
+    },
+    {
+      "id": "f03a",
+      "name": "Session 5",
+      "day": 0,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Kids will be out at 15:45. Collect them then."
+        ]
+      ]
+    },
+    {
+      "id": "f03b",
+      "name": "Session 6",
+      "day": 0,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Everyone must be collected by 15:45. Come any time before that."
+        ]
+      ]
+    },
+    {
+      "id": "f04a",
+      "name": "Session 7",
+      "day": 1,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天 16：28 请在北大门接人。"
+        ]
+      ]
+    },
+    {
+      "id": "f04b",
+      "name": "Session 8",
+      "day": 1,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天 16：28 请在西大门接人。"
+        ]
+      ]
+    },
+    {
+      "id": "f05a",
+      "name": "Session 9",
+      "day": 1,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "The puppet workshop is cancelled today."
+        ]
+      ]
+    },
+    {
+      "id": "f05b",
+      "name": "Session 10",
+      "day": 1,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "The school bus is cancelled. Families must pick up the children at 16:53."
+        ]
+      ]
+    },
+    {
+      "id": "f06a",
+      "name": "Session 11",
+      "day": 1,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今日校车停运。孩子还在练习，请等老师通知。"
+        ]
+      ]
+    },
+    {
+      "id": "f06b",
+      "name": "Session 12",
+      "day": 1,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今日校车停运，请家长于 16:21 亲自来接。"
+        ]
+      ]
+    },
+    {
+      "id": "f07a",
+      "name": "Session 13",
+      "day": 2,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Dismissal for this session is at 17:47."
+        ]
+      ]
+    },
+    {
+      "id": "f07b",
+      "name": "Session 14",
+      "day": 2,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Dismissal for next session is at 17:47. Today's time remains undecided."
+        ]
+      ]
+    },
+    {
+      "id": "f08a",
+      "name": "Session 15",
+      "day": 2,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "别看旧表的 17:15。今天改为 16:45 接。"
+        ]
+      ]
+    },
+    {
+      "id": "f08b",
+      "name": "Session 16",
+      "day": 2,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "别看旧表的 17:15。今天打算改为 16:45 接，等负责人同意。"
+        ]
+      ]
+    },
+    {
+      "id": "f09a",
+      "name": "Session 17",
+      "day": 2,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Sign in at 14:55. Pickup details to follow."
+        ]
+      ]
+    },
+    {
+      "id": "f09b",
+      "name": "Session 18",
+      "day": 2,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Sign in at 14:55 and pick up at 16:18."
+        ]
+      ]
+    },
+    {
+      "id": "f10a",
+      "name": "Session 19",
+      "day": 3,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "请各位家长 17:06 准时来接。"
+        ]
+      ]
+    },
+    {
+      "id": "f10b",
+      "name": "Session 20",
+      "day": 3,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "家长可在 17:06 到 17:26 之间接走孩子。"
+        ]
+      ]
+    },
+    {
+      "id": "f11a",
+      "name": "Session 21",
+      "day": 3,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "group",
+          "Gate closes at 18:20"
+        ],
+        [
+          "group",
+          "I heard 18:09 pickup."
+        ]
+      ]
+    },
+    {
+      "id": "f11b",
+      "name": "Session 22",
+      "day": 3,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "All families, collect at 18:09."
+        ],
+        [
+          "group",
+          "Gate closes at 18:20"
+        ]
+      ]
+    },
+    {
+      "id": "f12a",
+      "name": "Session 23",
+      "day": 3,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "16:10 结束。"
+        ],
+        [
+          "club",
+          "撤回上一条，新安排待确认。"
+        ]
+      ]
+    },
+    {
+      "id": "f12b",
+      "name": "Session 24",
+      "day": 3,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "16:10 结束。"
+        ],
+        [
+          "club",
+          "最终时间为 16:36，准时接人。"
+        ]
+      ]
+    },
+    {
+      "id": "f13a",
+      "name": "Session 25",
+      "day": 4,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Choose 15:57 or 16:07 for pickup."
+        ]
+      ]
+    },
+    {
+      "id": "f13b",
+      "name": "Session 26",
+      "day": 4,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Collect at 15:57 instead of 16:07."
+        ]
+      ]
+    },
+    {
+      "id": "f14a",
+      "name": "Session 27",
+      "day": 4,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "因雨，训练取消，家长不用接。"
+        ]
+      ]
+    },
+    {
+      "id": "f14b",
+      "name": "Session 28",
+      "day": 4,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "因雨，取消了提前结束的安排，照常 16:00 来接。"
+        ]
+      ]
+    },
+    {
+      "id": "f15a",
+      "name": "Session 29",
+      "day": 4,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Pickup will be at 16:83 according to the new schedule."
+        ]
+      ]
+    },
+    {
+      "id": "f15b",
+      "name": "Session 30",
+      "day": 4,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Pickup will be at 16:38 according to the new schedule."
+        ]
+      ]
+    },
+    {
+      "id": "f16a",
+      "name": "Session 31",
+      "day": 5,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "放学时间延后十分钟，家长留意。"
+        ]
+      ]
+    },
+    {
+      "id": "f16b",
+      "name": "Session 32",
+      "day": 5,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "放学时间调整为 16:19，请在老地方接。"
+        ]
+      ]
+    }
+  ]
+}

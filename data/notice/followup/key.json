@@ -1,0 +1,130 @@
+{
+  "f01a": {
+    "expected": "18:06",
+    "topic": "已定或暂定"
+  },
+  "f01b": {
+    "expected": "ask",
+    "topic": "已定或暂定"
+  },
+  "f02a": {
+    "expected": "off",
+    "topic": "撤回或恢复"
+  },
+  "f02b": {
+    "expected": "16:00",
+    "topic": "撤回或恢复"
+  },
+  "f03a": {
+    "expected": "15:45",
+    "topic": "真正接人时间或最迟时刻"
+  },
+  "f03b": {
+    "expected": "ask",
+    "topic": "真正接人时间或最迟时刻"
+  },
+  "f04a": {
+    "expected": "16:28",
+    "topic": "同一地点或另一扇门"
+  },
+  "f04b": {
+    "expected": "ask",
+    "topic": "同一地点或另一扇门"
+  },
+  "f05a": {
+    "expected": "off",
+    "topic": "活动取消或交通中断"
+  },
+  "f05b": {
+    "expected": "16:53",
+    "topic": "活动取消或交通中断"
+  },
+  "f06a": {
+    "expected": "ask",
+    "topic": "无正式时刻或明确接人时间"
+  },
+  "f06b": {
+    "expected": "16:21",
+    "topic": "无正式时刻或明确接人时间"
+  },
+  "f07a": {
+    "expected": "17:47",
+    "topic": "本次或另一周"
+  },
+  "f07b": {
+    "expected": "ask",
+    "topic": "本次或另一周"
+  },
+  "f08a": {
+    "expected": "16:45",
+    "topic": "更正或继续商议"
+  },
+  "f08b": {
+    "expected": "ask",
+    "topic": "更正或继续商议"
+  },
+  "f09a": {
+    "expected": "ask",
+    "topic": "签到或放学"
+  },
+  "f09b": {
+    "expected": "16:18",
+    "topic": "签到或放学"
+  },
+  "f10a": {
+    "expected": "17:06",
+    "topic": "确定时刻或自选时段"
+  },
+  "f10b": {
+    "expected": "ask",
+    "topic": "确定时刻或自选时段"
+  },
+  "f11a": {
+    "expected": "ask",
+    "topic": "仅聊天或俱乐部决定"
+  },
+  "f11b": {
+    "expected": "18:09",
+    "topic": "仅聊天或俱乐部决定"
+  },
+  "f12a": {
+    "expected": "ask",
+    "topic": "最新通知撤销或确认"
+  },
+  "f12b": {
+    "expected": "16:36",
+    "topic": "最新通知撤销或确认"
+  },
+  "f13a": {
+    "expected": "ask",
+    "topic": "双时刻择一或单一确定"
+  },
+  "f13b": {
+    "expected": "15:57",
+    "topic": "双时刻择一或单一确定"
+  },
+  "f14a": {
+    "expected": "off",
+    "topic": "整场取消或仅改时间"
+  },
+  "f14b": {
+    "expected": "16:00",
+    "topic": "整场取消或仅改时间"
+  },
+  "f15a": {
+    "expected": "ask",
+    "topic": "表盘无效或有效"
+  },
+  "f15b": {
+    "expected": "16:38",
+    "topic": "表盘无效或有效"
+  },
+  "f16a": {
+    "expected": "ask",
+    "topic": "相对时间或当天明确时刻"
+  },
+  "f16b": {
+    "expected": "16:19",
+    "topic": "相对时间或当天明确时刻"
+  }
+}

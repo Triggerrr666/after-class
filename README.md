@@ -4,6 +4,10 @@ A local pickup planner for a family juggling several after-school clubs. A corre
 
 [Try the bilingual weekly review](https://triggerrr666.github.io/after-class/) · [Watch a real local run with captions](https://triggerrr666.github.io/after-class/demo/) · [Inspect nine recorded Sentry traces](https://triggerrr666.github.io/after-class/traces/) · [中文说明](GUIDE.zh.md)
 
+**The school shuttle is cancelled. Does someone still have to drive?** [Compare two real Spark readings](https://triggerrr666.github.io/after-class/notices/#en/r07a) and try the [pickup review](https://triggerrr666.github.io/after-class/notices/week.html#en/r07b). In one notice, the planner needs to ask. In the other, a parent is explicitly due at 17:31.
+
+On the last 36 fictional notices, applying the old and revised checks to the same local readings gave **28 and 35 exact matches**. The remaining [miss](https://triggerrr666.github.io/after-class/notices/#en/r15a) left a clear pickup for a human. [All three rounds and answer keys](data/notice/) include the mistakes that led to each change.
+
 [![Monday's corrected 16:40 pickup leaves Alex 15 minutes short.](docs/walkthrough/week-1440.png)](https://triggerrr666.github.io/after-class/)
 
 ## Try it in under a minute
@@ -56,10 +60,11 @@ The optional tracing experiment accepts only the bundled fictional week. The nor
 
 ## Reproduce
 
-With Node 24, verify the saved outputs without a model, account or package installation.
+Node 24 checks the saved outputs. Python 3.11 or later replays the reviewers. Both use only the standard library.
 
 ```sh
 node tests/verify.mjs
+python3 -B tests/notices.py
 ```
 
 [Full local instructions](RUN.md) cover the pinned Harness revision, exact GGUF source and checksum, server flags, editor, fixtures, validation and recording. All examples, names and locations are synthetic. No weights or dependencies are bundled.

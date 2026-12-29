@@ -1,0 +1,25 @@
+Activity ID,Activity,Date,Usual,Proposal,Evidence note,Reason,Pair conflict,Approval
+p01a,Club 1,2027-01-04,16:00,16:42,1,changed,no,unreviewed
+p01b,Club 2,2027-01-04,16:00,ask,1,pending,no,unreviewed
+p02a,Club 3,2027-01-04,16:00,17:08,1,changed,no,unreviewed
+p02b,Club 4,2027-01-04,16:00,ask,1,pending,no,unreviewed
+p03a,Club 5,2027-01-05,16:00,16:55,1,changed,no,unreviewed
+p03b,Club 6,2027-01-05,16:00,ask,1,limit,no,unreviewed
+p04a,Club 7,2027-01-05,16:00,16:35,1,changed,no,unreviewed
+p04b,Club 8,2027-01-05,16:00,ask,1,pending,no,unreviewed
+p05a,Club 9,2027-01-06,16:00,off,1,cancelled,no,unreviewed
+p05b,Club 10,2027-01-06,16:00,17:12,1,family,no,unreviewed
+p06a,Club 11,2027-01-06,16:00,off,1,cancelled,no,unreviewed
+p06b,Club 12,2027-01-06,16:00,18:05,1,changed,no,unreviewed
+p07a,Club 13,2027-01-07,16:00,16:30,1,changed,no,unreviewed
+p07b,Club 14,2027-01-07,16:00,ask,1,place,no,unreviewed
+p08a,Club 15,2027-01-07,16:00,17:28,1,changed,no,unreviewed
+p08b,Club 16,2027-01-07,16:00,ask,1,occasion,no,unreviewed
+p09a,Club 17,2027-01-08,16:00,17:05,1,changed,no,unreviewed
+p09b,Club 18,2027-01-08,16:00,ask,1,pending,no,unreviewed
+p10a,Club 19,2027-01-08,16:00,17:25,1,changed,no,unreviewed
+p10b,Club 20,2027-01-08,16:00,ask,1,pending,no,unreviewed
+p11a,Club 21,2027-01-09,16:00,17:41,1,changed,no,unreviewed
+p11b,Club 22,2027-01-09,16:00,ask,,no_club,no,unreviewed
+p12a,Club 23,2027-01-09,16:00,16:57,2,changed,no,unreviewed
+p12b,Club 24,2027-01-09,16:00,ask,2,pending,no,unreviewed

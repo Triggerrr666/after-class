@@ -1,0 +1,98 @@
+{
+  "p01a": {
+    "expected": "16:42",
+    "topic": "确认或仅为建议"
+  },
+  "p01b": {
+    "expected": "ask",
+    "topic": "确认或仅为建议"
+  },
+  "p02a": {
+    "expected": "17:08",
+    "topic": "接人或仅为开门"
+  },
+  "p02b": {
+    "expected": "ask",
+    "topic": "接人或仅为开门"
+  },
+  "p03a": {
+    "expected": "16:55",
+    "topic": "确切时刻或上限"
+  },
+  "p03b": {
+    "expected": "ask",
+    "topic": "确切时刻或上限"
+  },
+  "p04a": {
+    "expected": "16:35",
+    "topic": "固定时刻或下限"
+  },
+  "p04b": {
+    "expected": "ask",
+    "topic": "固定时刻或下限"
+  },
+  "p05a": {
+    "expected": "off",
+    "topic": "活动或接送车取消"
+  },
+  "p05b": {
+    "expected": "17:12",
+    "topic": "活动或接送车取消"
+  },
+  "p06a": {
+    "expected": "off",
+    "topic": "取消或恢复"
+  },
+  "p06b": {
+    "expected": "18:05",
+    "topic": "取消或恢复"
+  },
+  "p07a": {
+    "expected": "16:30",
+    "topic": "例行地点或更换地址"
+  },
+  "p07b": {
+    "expected": "ask",
+    "topic": "例行地点或更换地址"
+  },
+  "p08a": {
+    "expected": "17:28",
+    "topic": "今天或下次"
+  },
+  "p08b": {
+    "expected": "ask",
+    "topic": "今天或下次"
+  },
+  "p09a": {
+    "expected": "17:05",
+    "topic": "明确改时或两个备选"
+  },
+  "p09b": {
+    "expected": "ask",
+    "topic": "明确改时或两个备选"
+  },
+  "p10a": {
+    "expected": "17:25",
+    "topic": "更正或同时取消两个时刻"
+  },
+  "p10b": {
+    "expected": "ask",
+    "topic": "更正或同时取消两个时刻"
+  },
+  "p11a": {
+    "expected": "17:41",
+    "topic": "正式通知与转述"
+  },
+  "p11b": {
+    "expected": "ask",
+    "topic": "正式通知与转述"
+  },
+  "p12a": {
+    "expected": "16:57",
+    "topic": "最后回复确认或推翻"
+  },
+  "p12b": {
+    "expected": "ask",
+    "topic": "最后回复确认或推翻"
+  }
+}

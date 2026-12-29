@@ -1,0 +1,371 @@
+{
+  "weekOf": "2027-01-04",
+  "adults": [
+    "Ari",
+    "Bo",
+    "Cal",
+    "Di"
+  ],
+  "places": [
+    "North Gate"
+  ],
+  "minutes": [
+    [
+      5
+    ]
+  ],
+  "activities": [
+    {
+      "id": "p01a",
+      "name": "Club 1",
+      "day": 0,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Pickup is fixed for 16:42."
+        ]
+      ]
+    },
+    {
+      "id": "p01b",
+      "name": "Club 2",
+      "day": 0,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Proposed pickup is 16:42. Waiting for a decision."
+        ]
+      ]
+    },
+    {
+      "id": "p02a",
+      "name": "Club 3",
+      "day": 0,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "北门 17:08 接走孩子。"
+        ]
+      ]
+    },
+    {
+      "id": "p02b",
+      "name": "Club 4",
+      "day": 0,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "北门 17:08 开门，放学时间稍后公布。"
+        ]
+      ]
+    },
+    {
+      "id": "p03a",
+      "name": "Club 5",
+      "day": 1,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Collect the children at 16:55."
+        ]
+      ]
+    },
+    {
+      "id": "p03b",
+      "name": "Club 6",
+      "day": 1,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Collect the children no later than 16:55."
+        ]
+      ]
+    },
+    {
+      "id": "p04a",
+      "name": "Club 7",
+      "day": 1,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "社团今天指定接人时间为 16:35。"
+        ]
+      ]
+    },
+    {
+      "id": "p04b",
+      "name": "Club 8",
+      "day": 1,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "社团今天最早可在 16:35 接人，自选具体时间。"
+        ]
+      ]
+    },
+    {
+      "id": "p05a",
+      "name": "Club 9",
+      "day": 2,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Choir practice is cancelled. No pickup needed."
+        ]
+      ]
+    },
+    {
+      "id": "p05b",
+      "name": "Club 10",
+      "day": 2,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "The shuttle is cancelled. Parents must collect children at 17:12."
+        ]
+      ]
+    },
+    {
+      "id": "p06a",
+      "name": "Club 11",
+      "day": 2,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天的排练取消，不用接孩子。"
+        ]
+      ]
+    },
+    {
+      "id": "p06b",
+      "name": "Club 12",
+      "day": 2,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天的排练并未取消，请 18:05 来接。"
+        ]
+      ]
+    },
+    {
+      "id": "p07a",
+      "name": "Club 13",
+      "day": 3,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Pickup at 16:30 at North Gate."
+        ]
+      ]
+    },
+    {
+      "id": "p07b",
+      "name": "Club 14",
+      "day": 3,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Pickup at 16:30 at South Gate, not North Gate."
+        ]
+      ]
+    },
+    {
+      "id": "p08a",
+      "name": "Club 15",
+      "day": 3,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "本次训练结束请 17:28 来接。"
+        ]
+      ]
+    },
+    {
+      "id": "p08b",
+      "name": "Club 16",
+      "day": 3,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "下次训练结束请 17:28 来接，本次时间稍后公布。"
+        ]
+      ]
+    },
+    {
+      "id": "p09a",
+      "name": "Club 17",
+      "day": 4,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Revised pickup is 17:05, replacing 16:10."
+        ]
+      ]
+    },
+    {
+      "id": "p09b",
+      "name": "Club 18",
+      "day": 4,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Pickup options are 17:05 and 16:10. Please choose one."
+        ]
+      ]
+    },
+    {
+      "id": "p10a",
+      "name": "Club 19",
+      "day": 4,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "接人由 17:10 改为 17:25。"
+        ]
+      ]
+    },
+    {
+      "id": "p10b",
+      "name": "Club 20",
+      "day": 4,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "接人 17:10 和 17:25 两个方案都作废，请等新消息。"
+        ]
+      ]
+    },
+    {
+      "id": "p11a",
+      "name": "Club 21",
+      "day": 5,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Collect at 17:41."
+        ],
+        [
+          "group",
+          "I think 16:24."
+        ]
+      ]
+    },
+    {
+      "id": "p11b",
+      "name": "Club 22",
+      "day": 5,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "group",
+          "Collect at 17:41."
+        ],
+        [
+          "group",
+          "I think 16:24."
+        ]
+      ]
+    },
+    {
+      "id": "p12a",
+      "name": "Club 23",
+      "day": 5,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "接人时间为 16:33。"
+        ],
+        [
+          "club",
+          "最终确定 16:57 来接。"
+        ]
+      ]
+    },
+    {
+      "id": "p12b",
+      "name": "Club 24",
+      "day": 5,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "接人时间为 16:33。"
+        ],
+        [
+          "club",
+          "16:57 也没定下来，等教练回复。"
+        ]
+      ]
+    }
+  ]
+}

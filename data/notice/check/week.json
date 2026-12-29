@@ -1,0 +1,848 @@
+{
+  "weekOf": "2027-01-18",
+  "adults": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "places": [
+    "North Gate"
+  ],
+  "minutes": [
+    [
+      5
+    ]
+  ],
+  "rows": [
+    {
+      "id": "r01a",
+      "name": "Session 1",
+      "day": 0,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "校长已经批准了。请各位今天 18:11 到北门接孩子。"
+        ]
+      ],
+      "date": "2027-01-18",
+      "time": "18:11",
+      "reason": "changed",
+      "decision": "18:11",
+      "source": 0,
+      "votes": [
+        "18:11"
+      ]
+    },
+    {
+      "id": "r01b",
+      "name": "Session 2",
+      "day": 0,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "接孩子的时间改成 18:11 还需校长签字。"
+        ]
+      ],
+      "date": "2027-01-18",
+      "time": null,
+      "reason": "approval",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "18:11"
+      ]
+    },
+    {
+      "id": "r02a",
+      "name": "Session 3",
+      "day": 0,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "At North Gate, the final pickup is set for 17:44 today."
+        ]
+      ],
+      "date": "2027-01-18",
+      "time": "17:44",
+      "reason": "changed",
+      "decision": "17:44",
+      "source": 0,
+      "votes": [
+        "17:44"
+      ]
+    },
+    {
+      "id": "r02b",
+      "name": "Session 4",
+      "day": 0,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "The final pickup is set for 17:44 today at the west gate."
+        ]
+      ],
+      "date": "2027-01-18",
+      "time": null,
+      "reason": "place",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "17:44"
+      ]
+    },
+    {
+      "id": "r03a",
+      "name": "Session 5",
+      "day": 0,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天雨太大，水彩课取消了。大家不用出门。"
+        ]
+      ],
+      "date": "2027-01-18",
+      "time": null,
+      "reason": "cancelled",
+      "decision": "off",
+      "source": 0,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "r03b",
+      "name": "Session 6",
+      "day": 0,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天校车停运。请家长在 17:23 接走孩子。"
+        ]
+      ],
+      "date": "2027-01-18",
+      "time": "17:23",
+      "reason": "family",
+      "decision": "17:23",
+      "source": 0,
+      "votes": [
+        "17:23"
+      ]
+    },
+    {
+      "id": "r04a",
+      "name": "Session 7",
+      "day": 1,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Pick up your children no later than 16:51. Doors stay open until then."
+        ]
+      ],
+      "date": "2027-01-19",
+      "time": null,
+      "reason": "limit",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:51"
+      ]
+    },
+    {
+      "id": "r04b",
+      "name": "Session 8",
+      "day": 1,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Please collect your children at 16:51. Disregard the printed 16:15."
+        ]
+      ],
+      "date": "2027-01-19",
+      "time": "16:51",
+      "reason": "changed",
+      "decision": "16:51",
+      "source": 0,
+      "votes": [
+        "16:51"
+      ]
+    },
+    {
+      "id": "r05a",
+      "name": "Session 9",
+      "day": 1,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "下周三 17:00 来接，今天不用参考这条。"
+        ]
+      ],
+      "date": "2027-01-19",
+      "time": null,
+      "reason": "occasion",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "17:00"
+      ]
+    },
+    {
+      "id": "r05b",
+      "name": "Session 10",
+      "day": 1,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "本次活动的离校时间为 17:00，孩子们在北门等。"
+        ]
+      ],
+      "date": "2027-01-19",
+      "time": "17:00",
+      "reason": "changed",
+      "decision": "17:00",
+      "source": 0,
+      "votes": [
+        "17:00"
+      ]
+    },
+    {
+      "id": "r06a",
+      "name": "Session 11",
+      "day": 1,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Expect the finish around 16:44. Watch the board."
+        ]
+      ],
+      "date": "2027-01-19",
+      "time": null,
+      "reason": "pending",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:44"
+      ]
+    },
+    {
+      "id": "r06b",
+      "name": "Session 12",
+      "day": 1,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "We finish at 16:44 sharp. Please be there."
+        ]
+      ],
+      "date": "2027-01-19",
+      "time": "16:44",
+      "reason": "changed",
+      "decision": "16:44",
+      "source": 0,
+      "votes": [
+        "16:44"
+      ]
+    },
+    {
+      "id": "r07a",
+      "name": "Session 13",
+      "day": 2,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "The shuttle has been canceled. Teachers will stay with the group."
+        ]
+      ],
+      "date": "2027-01-20",
+      "time": null,
+      "reason": "transport",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "r07b",
+      "name": "Session 14",
+      "day": 2,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "The shuttle has been canceled. Guardians must collect students at 17:31."
+        ]
+      ],
+      "date": "2027-01-20",
+      "time": "17:31",
+      "reason": "family",
+      "decision": "17:31",
+      "source": 0,
+      "votes": [
+        "17:31"
+      ]
+    },
+    {
+      "id": "r08a",
+      "name": "Session 15",
+      "day": 2,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "棋社今天正常进行，接人时间不变。"
+        ]
+      ],
+      "date": "2027-01-20",
+      "time": "16:00",
+      "reason": "same",
+      "decision": "16:00",
+      "source": 0,
+      "votes": [
+        "16:00"
+      ]
+    },
+    {
+      "id": "r08b",
+      "name": "Session 16",
+      "day": 2,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "放学时间暂按 16:00，等总教练拍板。"
+        ]
+      ],
+      "date": "2027-01-20",
+      "time": null,
+      "reason": "approval",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:00"
+      ]
+    },
+    {
+      "id": "r09a",
+      "name": "Session 17",
+      "day": 2,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "There is no practice today. No pickup needed."
+        ]
+      ],
+      "date": "2027-01-20",
+      "time": null,
+      "reason": "cancelled",
+      "decision": "off",
+      "source": 0,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "r09b",
+      "name": "Session 18",
+      "day": 2,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Practice will end at 15:48 subject to the principal's consent."
+        ]
+      ],
+      "date": "2027-01-20",
+      "time": null,
+      "reason": "approval",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:00",
+        "15:48"
+      ]
+    },
+    {
+      "id": "r10a",
+      "name": "Session 19",
+      "day": 3,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "The principal has agreed. Collect at 15:48."
+        ]
+      ],
+      "date": "2027-01-21",
+      "time": "15:48",
+      "reason": "changed",
+      "decision": "15:48",
+      "source": 0,
+      "votes": [
+        "15:48"
+      ]
+    },
+    {
+      "id": "r10b",
+      "name": "Session 20",
+      "day": 3,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Registration starts at 15:48. Dismissal will be posted separately."
+        ]
+      ],
+      "date": "2027-01-21",
+      "time": null,
+      "reason": "start_only",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:00",
+        null
+      ]
+    },
+    {
+      "id": "r11a",
+      "name": "Session 21",
+      "day": 3,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "接人时间从 16:59 改到 17:09，地点不变。"
+        ]
+      ],
+      "date": "2027-01-21",
+      "time": "17:09",
+      "reason": "changed",
+      "decision": "17:09",
+      "source": 0,
+      "votes": [
+        "17:09"
+      ]
+    },
+    {
+      "id": "r11b",
+      "name": "Session 22",
+      "day": 3,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天可以在 16:59 到 17:09 之间接人。"
+        ]
+      ],
+      "date": "2027-01-21",
+      "time": null,
+      "reason": "window",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:59"
+      ],
+      "window": [
+        "16:59",
+        "17:09"
+      ]
+    },
+    {
+      "id": "r12a",
+      "name": "Session 23",
+      "day": 3,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Still deciding between 16:12 and 16:50. Hold on for now."
+        ]
+      ],
+      "date": "2027-01-21",
+      "time": null,
+      "reason": "interval",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "r12b",
+      "name": "Session 24",
+      "day": 3,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Pick up at 16:50, not at 16:12."
+        ]
+      ],
+      "date": "2027-01-21",
+      "time": "16:50",
+      "reason": "changed",
+      "decision": "16:50",
+      "source": 0,
+      "votes": [
+        "16:50"
+      ]
+    },
+    {
+      "id": "r13a",
+      "name": "Session 25",
+      "day": 4,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "北门 18:01 接。"
+        ],
+        [
+          "group",
+          "我记得是 15:20。"
+        ]
+      ],
+      "date": "2027-01-22",
+      "time": "18:01",
+      "reason": "changed",
+      "decision": "18:01",
+      "source": 0,
+      "votes": [
+        "18:01"
+      ]
+    },
+    {
+      "id": "r13b",
+      "name": "Session 26",
+      "day": 4,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "group",
+          "北门 18:01 接。"
+        ],
+        [
+          "group",
+          "我记得是 15:20。"
+        ]
+      ],
+      "date": "2027-01-22",
+      "time": null,
+      "reason": "no_club",
+      "decision": "ask",
+      "source": null,
+      "votes": []
+    },
+    {
+      "id": "r14a",
+      "name": "Session 27",
+      "day": 4,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Pickup is at 17:01."
+        ],
+        [
+          "club",
+          "The lab session is cancelled."
+        ]
+      ],
+      "date": "2027-01-22",
+      "time": null,
+      "reason": "cancelled",
+      "decision": "off",
+      "source": 1,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "r14b",
+      "name": "Session 28",
+      "day": 4,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "The lab session is cancelled."
+        ],
+        [
+          "club",
+          "The lab is back on. Pickup is at 17:01."
+        ]
+      ],
+      "date": "2027-01-22",
+      "time": "17:01",
+      "reason": "changed",
+      "decision": "17:01",
+      "source": 1,
+      "votes": [
+        "17:01"
+      ]
+    },
+    {
+      "id": "r15a",
+      "name": "Session 29",
+      "day": 4,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天 15:40 开始，社团活动到 17:20 结束，请那时来接。"
+        ]
+      ],
+      "date": "2027-01-22",
+      "time": null,
+      "reason": "incomplete",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:00",
+        null
+      ]
+    },
+    {
+      "id": "r15b",
+      "name": "Session 30",
+      "day": 4,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天 15:40 开始，接人的时间要再等一等。"
+        ]
+      ],
+      "date": "2027-01-22",
+      "time": null,
+      "reason": "start_only",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:00",
+        "15:40"
+      ]
+    },
+    {
+      "id": "r16a",
+      "name": "Session 31",
+      "day": 5,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "If the stage is clear, collect at 16:47."
+        ]
+      ],
+      "date": "2027-01-23",
+      "time": null,
+      "reason": "pending",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:47"
+      ]
+    },
+    {
+      "id": "r16b",
+      "name": "Session 32",
+      "day": 5,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "The stage is clear. Please collect at 16:47."
+        ]
+      ],
+      "date": "2027-01-23",
+      "time": "16:47",
+      "reason": "changed",
+      "decision": "16:47",
+      "source": 0,
+      "votes": [
+        "16:47"
+      ]
+    },
+    {
+      "id": "r17a",
+      "name": "Session 33",
+      "day": 5,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "接走孩子的时间定为 26:15。"
+        ]
+      ],
+      "date": "2027-01-23",
+      "time": null,
+      "reason": "bad_clock",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "r17b",
+      "name": "Session 34",
+      "day": 5,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "接走孩子的时间定为 16:15。"
+        ]
+      ],
+      "date": "2027-01-23",
+      "time": "16:15",
+      "reason": "changed",
+      "decision": "16:15",
+      "source": 0,
+      "votes": [
+        "16:15"
+      ]
+    },
+    {
+      "id": "r18a",
+      "name": "Session 35",
+      "day": 5,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "We finish at 17:51. Meet at the side gate instead."
+        ]
+      ],
+      "date": "2027-01-23",
+      "time": null,
+      "reason": "place",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "17:51"
+      ]
+    },
+    {
+      "id": "r18b",
+      "name": "Session 36",
+      "day": 5,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "We finish at 17:51. Please meet at North Gate."
+        ]
+      ],
+      "date": "2027-01-23",
+      "time": "17:51",
+      "reason": "changed",
+      "decision": "17:51",
+      "source": 0,
+      "votes": [
+        "17:51"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "counts": {
+    "clock": 16,
+    "ask": 17,
+    "off": 3,
+    "conflictPairs": 0
+  }
+}
