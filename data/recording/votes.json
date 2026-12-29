@@ -1,0 +1,124 @@
+[
+  {
+    "id": "stage",
+    "source": 1,
+    "choices": [
+      "16:15",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "ask",
+        "raw": "ask",
+        "finish": "stop",
+        "ms": 479,
+        "promptTokens": 92,
+        "completionTokens": 2
+      },
+      {
+        "choice": "off",
+        "raw": "off",
+        "finish": "stop",
+        "ms": 289,
+        "promptTokens": 74,
+        "completionTokens": 2
+      }
+    ]
+  },
+  {
+    "id": "swim",
+    "source": 0,
+    "choices": [
+      "17:05",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "17:05",
+        "raw": "17:05",
+        "finish": "stop",
+        "ms": 265,
+        "promptTokens": 84,
+        "completionTokens": 6
+      }
+    ]
+  },
+  {
+    "id": "choir",
+    "source": 0,
+    "choices": [
+      "16:00",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "ask",
+        "raw": "ask",
+        "finish": "stop",
+        "ms": 228,
+        "promptTokens": 90,
+        "completionTokens": 2
+      },
+      {
+        "choice": "off",
+        "raw": "off",
+        "finish": "stop",
+        "ms": 171,
+        "promptTokens": 72,
+        "completionTokens": 2
+      }
+    ]
+  },
+  {
+    "id": "drawing",
+    "source": 0,
+    "choices": [
+      "16:20",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "ask",
+        "raw": "ask",
+        "finish": "stop",
+        "ms": 172,
+        "promptTokens": 83,
+        "completionTokens": 2
+      },
+      {
+        "choice": "off",
+        "raw": "off",
+        "finish": "stop",
+        "ms": 166,
+        "promptTokens": 65,
+        "completionTokens": 2
+      }
+    ]
+  },
+  {
+    "id": "code",
+    "source": 0,
+    "choices": [
+      "15:10",
+      "16:15",
+      "16:45",
+      "16:00",
+      "ask",
+      "off"
+    ],
+    "passes": [
+      {
+        "choice": "16:15",
+        "raw": "16:15",
+        "finish": "stop",
+        "ms": 326,
+        "promptTokens": 97,
+        "completionTokens": 6
+      }
+    ]
+  }
+]

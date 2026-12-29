@@ -1,0 +1,80 @@
+[
+  [
+    0.0,
+    "The parent meeting is cancelled. The children still have practice.",
+    "家长会取消了。孩子仍然要参加排练。",
+    "notice"
+  ],
+  [
+    3.965024249977432,
+    "Five fictional club notices go to Spark on this Mac.",
+    "这台 Mac 上的 Spark 开始读取五项虚构活动的通知。",
+    "local"
+  ],
+  [
+    9.019414166919887,
+    "Eight local calls. The Harness runs the review and checks the files.",
+    "本地模型调用了八次。Harness 执行复核并核对交付文件。",
+    ""
+  ],
+  [
+    13.51590908295475,
+    "Theatre needs a reply. Look at the two readings.",
+    "戏剧社的接送安排还要确认。先看看模型两次读到了什么。",
+    "readings"
+  ],
+  [
+    16.262973916949704,
+    "Spark goes from ask to off. Only the meeting was cancelled.",
+    "模型先说待核实，第二次说不用接。通知取消的只是家长会。",
+    ""
+  ],
+  [
+    22.68920395791065,
+    "The planner keeps the question open. Nothing is sent.",
+    "接送表保留了待确认的问题，没有发出任何消息。",
+    ""
+  ],
+  [
+    27.88686816697009,
+    "Imagine a direct reply. Monday at North Gate, 16:55.",
+    "假设社团直接回复了，周一 16:55 在北门接。",
+    "reply"
+  ],
+  [
+    30.969557707896456,
+    "Check the reply. Saving it still leaves the pickup unconfirmed.",
+    "先核实这条回复。保存之后还要单独确认接送。",
+    ""
+  ],
+  [
+    33.98145899991505,
+    "Swim is at 17:05. Alex has ten minutes for a 25-minute trip.",
+    "游泳社 17:05 接人。Alex 只有 10 分钟，实际需要 25 分钟。",
+    "conflict"
+  ],
+  [
+    38.5258929169504,
+    "Move Swim to Jo. Check that Jo can actually go.",
+    "把游泳社交给 Jo。实际使用时还要本人确认有空。",
+    ""
+  ],
+  [
+    41.19312520790845,
+    "Confirm Swim and Theatre separately.",
+    "分开确认游泳社和戏剧社的接送安排。",
+    "review"
+  ],
+  [
+    46.82459495798685,
+    "Export the two checked pickups. Leave the other three out.",
+    "导出两个核实过的接送安排，另外三项不进日历。",
+    "calendar"
+  ],
+  [
+    50.28122274996713,
+    "A separate calendar reader finds both trips. Only Theatre was entered by hand.",
+    "独立日历解析器读回两项，只有戏剧社标明是手动录入。",
+    ""
+  ]
+]

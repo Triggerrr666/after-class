@@ -2,9 +2,29 @@
 
 [试用中文周计划](https://triggerrr666.github.io/after-class/#zh) · [看约两分钟的实机演示](https://triggerrr666.github.io/after-class/demo/) · [对比三种缓存策略](https://triggerrr666.github.io/after-class/traces/) · [英文说明](README.md)
 
+## 家长会取消了，孩子还要接吗
+
+[看 56 秒实机录屏](https://triggerrr666.github.io/after-class/scope/reply.html#zh) · [自己填一次回复](https://triggerrr666.github.io/after-class/scope/week.html#zh/stage/reply) · [逐条核对实验](https://triggerrr666.github.io/after-class/scope/#zh)
+
+1. 戏剧社说家长会取消，孩子照常排练。Spark 先答待核实，第二次答不用接。复核页标出“家长会”，把接送问题留给家长确认。
+2. 假设社团直接回复周一 16:55 在北门接。把这个时间填入空栏，核对社团、日期、地点，再保存。游泳社 17:05 接人，只隔 10 分钟，接送和行车需要 25 分钟。冲突没解决前无法确认。
+3. 换 Jo 接游泳社，逐项确认两趟。录屏最后用另一个程序读回导出的日历。只有两项进入日历，16:55 标明是手动录入，聊天内容不会跟着导出。
+
+录入回复只适用于同一天、同一地点。变更日期或地点要先改周计划和路程。回复和确认只留在当前页面，刷新会清空。录屏和交互练习的输入相同，分别运行过一次，模型原文和计划一致，耗时不同。[录屏运行文件](data/recording/) · [练习运行文件](data/scope/demo/)
+
+## 新版在哪些地方有帮助
+
+固定复核代码后，再看两组共 84 条新虚构通知。旧版和新版复用同样的 108 次本地模型调用结果，正确判断从 54 条增至 62 条。原本有 6 次时间建议错误，新版在这些题上都改成了追问。有 14 条从错变对，也有 6 条从对变错。两版都没有错误地建议取消接送。
+
+**需要追问 30 次，新版实际追问 52 次。** 有明确答案的 54 条里，它只给出 32 条正确建议。比如[不知道孩子年级时会先问](https://triggerrr666.github.io/after-class/scope/#zh/n37)，但[提醒顺便看看失物箱](https://triggerrr666.github.io/after-class/scope/#zh/m30)也会让它漏掉明确的 16:50。所有建议都需要本人确认。
+
+这些题由不同的 Codex 子任务和 Claude Opus 5.5 按约定条件分别编写。另一位只看输入和命题条件的 Codex 复读者与两份答案一致。没有拿真实家庭的通知做验证。开发过程另有 24 条针对性案例和 480 条迭代用例，都保留了初次结果。[完整方法、对照与局限](data/scope/) · [复现步骤](RUN.md#6-check-the-reply-and-the-larger-study)
+
+## 之前的周计划和接驳车实验
+
 **接驳车停运，还要去接吗？** [对照两条相似的通知](https://triggerrr666.github.io/after-class/notices/#zh/r07a)，一条留给家长追问，另一条明确要求家长 [17:31 到场](https://triggerrr666.github.io/after-class/notices/week.html#zh/r07b)。遇到换门、审批未决或只给时间上限等情形，复核页会给出具体问句，可自行选中复制。不会自动发消息，问句不带姓名、活动名称或原始通知。
 
-在最后编写的 36 条虚构通知上，旧版和新版用相同的模型回答分别匹配 28 条和 35 条。新版[漏了一条](https://triggerrr666.github.io/after-class/notices/#zh/r15a)，模型没读准结束时间，交给了家长核对。样例由开发者自行编写，结果仅代表这次测试。[复核记录和三轮参考答案](data/notice/)
+在上一轮的 36 条虚构通知上，旧版和新版用相同的模型回答分别匹配 28 条和 35 条。新版[漏了一条](https://triggerrr666.github.io/after-class/notices/#zh/r15a)，模型没读准结束时间，交给了家长核对。样例由开发者自行编写，结果仅代表这次测试。[复核记录和三轮参考答案](data/notice/)
 
 周一，乐队排练结束时间从 16:00 改成了 16:40，游泳课仍在 16:50 结束。接人和路程需要预留 25 分钟，留给 Alex 的只有 10 分钟。
 

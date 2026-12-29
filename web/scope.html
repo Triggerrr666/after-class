@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#f7f8fb">
+<meta name="description" content="Watch two identical local Spark readings turn into different family pickup decisions. Read the full bilingual experiment, including every mistake.">
+<link rel="icon" href="data:,">
+<title>After Class · What got cancelled?</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" id="home" href="../index.html">
+      <svg viewBox="0 0 40 42" width="33" aria-hidden="true"><path d="M19 5a3 3 0 0 0-3 3Q7 11 9 20L6 25l-3 4h32l-3-4-2-4Q31 11 22 8a3 3 0 0 0-3-3Z" fill="currentColor" transform="rotate(-12 19 22)"/><path d="M17 34a5 5 0 0 0 9-2M26 4l1-2m5 8 4-3m-3 9h4" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" fill="none"/><path d="m10 23 14-3" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      After Class
+    </a>
+    <nav><a id="previous" href="../notices/index.html" data-zh="上轮实验">Earlier test</a><button id="jump" data-zh="全部结果">Results</button><button id="lang">中文</button></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div class="intro">
+      <div class="kicker"><i></i><span data-zh="端侧实测　/　课后接送">Local Spark study &nbsp; / &nbsp; School pickup</span></div>
+      <h1 id="title" data-zh="取消的是哪件事？">What got cancelled?</h1>
+      <p class="lede" data-zh="社团发了两条不同的通知。小模型两次都改口说不用接。读完原话，家长该怎么做？">Two club notices. On its second reading of each, Spark says no pickup. Only one family should stay home.</p>
+      <div class="tasters" role="group" aria-label="Examples">
+        <button id="attendance" aria-pressed="true" data-zh="取消活动">Cancellation</button>
+        <button id="weather" aria-pressed="false" data-zh="天气条件">Weather</button>
+      </div>
+    </div>
+    <div class="notebook">
+      <div class="spiral" aria-hidden="true"></div>
+      <div class="caption"><span data-zh="开发样例　/　原始通知">Development pair &nbsp; / &nbsp; Original notes</span><span id="pairId"></span></div>
+      <div id="pair" aria-live="polite"></div>
+      <button class="textBtn" id="inspect" data-zh="逐条查原始输出 ↓">Inspect the raw readings ↓</button>
+    </div>
+  </section>
+  <section class="practice">
+    <svg class="schedule" viewBox="0 0 167 80" aria-hidden="true">
+     <rect x="3" y="8" rx="9" width="161" height="68" fill="#1746a8" stroke="#7195ee" stroke-width="1.5"/>
+     <path d="M20 46H146" stroke="#accaff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 6"/>
+     <circle cx="32" cy="46" r="5" fill="#ffd36c"/><circle cx="131" cy="46" r="5" fill="#fff"/>
+     <path d="M62 28l-2 9H52a4 4 0 0 0-4 4v6h27v-7l-5-1-4-11Z" transform="translate(20 -4)" fill="#ffd36c" stroke="#ffd36c" stroke-width="3" stroke-linejoin="round"/>
+     <path d="M84 28l3 6h-5v-6Z" fill="#1746a8"/>
+     <path d="M66 31h-7m7 5H55" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+     <circle cx="74" cy="44" r="3.7" fill="#153777" stroke="#fff" stroke-width="1.6"/><circle cx="90" cy="44" r="3.7" fill="#153777" stroke="#fff" stroke-width="1.6"/>
+     <g text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#fff"><text x="32" y="65">16:55</text><text x="131" y="65">17:05</text></g>
+     <path d="M18 3v11m131-11v11" stroke="#ffd36c" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <div><h2 data-zh="社团回话了，16:55 在北门接。">The club replies. North Gate at 16:55.</h2>
+    <p data-zh="在戏剧社记录这条模拟回复。离下一站只有 10 分钟，接人和开车要 25 分钟。换 Jo 接一趟，再分别确认。">Record the fictional reply for Theatre. Swim pickup is at 17:05. Alex has 10 minutes but needs 25 for pickup and travel. Give one trip to Jo, then confirm each pickup.</p></div>
+    <div class="actions">
+      <a class="primary" id="try" href="week.html#en/stage/reply" data-zh="打开接送表 →">Try the reply →</a>
+      <a id="watch" href="reply.html#en" data-zh="看 56 秒实机录像">Watch the 56s demo</a>
+    </div>
+  </section>
+  <section class="study" id="results" aria-labelledby="resultsHeading">
+    <div class="leadRow">
+      <div><div class="kicker" id="series"></div><h2 id="resultsHeading" tabindex="-1" data-zh="逐条核对模型建议">Check the decisions</h2></div>
+      <label class="choice"><span data-zh="选择测试集">Test set</span><select id="setPicker"></select></label>
+    </div>
+    <p id="method"></p>
+    <div id="ledger"></div>
+    <p class="takeaway" id="summary"></p>
+    <details class="method">
+      <summary data-zh="怎么计分？模型运行了几次？">How was this scored? What actually ran?</summary>
+      <div id="scoring"></div>
+    </details>
+    <div id="browse">
+      <div id="filters" role="group" aria-label="Filter"></div>
+      <div class="pager">
+        <button id="prev" aria-label="Previous">←</button>
+        <select id="casePicker" aria-label="Notice"></select>
+        <button id="next" aria-label="Next">→</button>
+      </div>
+      <div id="empty" hidden data-zh="这组筛选条件下没有记录。">No records match these filters.</div>
+      <div id="record" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <p data-zh="所有通知都是虚构的。此页来自本地运行存档，不接收数据，也不发消息。">All notices are fictional. This page reads saved local results. It collects no data and sends no messages.</p>
+  <button id="up" data-zh="回到顶部 ↑">Back to top ↑</button>
+</div></footer>
+<script type="application/json" id="studyData">__DATA__</script>
+<script>/* CLIENT */</script>
+</body>
+</html>

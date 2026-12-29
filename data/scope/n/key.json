@@ -1,0 +1,212 @@
+{
+  "n01": {
+    "expected": "16:25",
+    "topic": "Club notice",
+    "why": "The notice confirms the usual time and place."
+  },
+  "n02": {
+    "expected": "16:50",
+    "topic": "Club notice",
+    "why": "There is one later time at the usual Gym."
+  },
+  "n03": {
+    "expected": "16:40",
+    "topic": "Club notice",
+    "why": "The correction sets one time at the same place."
+  },
+  "n04": {
+    "expected": "16:05",
+    "topic": "Club notice",
+    "why": "The collection time is stated clearly at the Gym."
+  },
+  "n05": {
+    "expected": "16:25",
+    "topic": "Club notice",
+    "why": "An explicitly unchanged pickup means the usual time."
+  },
+  "n06": {
+    "expected": "17:00",
+    "topic": "Club notice",
+    "why": "One time applies to all members at the Gym."
+  },
+  "n07": {
+    "expected": "16:15",
+    "topic": "Club notice",
+    "why": "One time is given and no new place is named."
+  },
+  "n08": {
+    "expected": "16:25",
+    "topic": "Club notice",
+    "why": "Only the snack break changed, not the pickup."
+  },
+  "n09": {
+    "expected": "16:35",
+    "topic": "Club notice",
+    "why": "The bus time is irrelevant and the club pickup is 16:35."
+  },
+  "n10": {
+    "expected": "17:15",
+    "topic": "Club notice",
+    "why": "There is one later collection time at the Gym."
+  },
+  "n11": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "The whole session is cancelled."
+  },
+  "n12": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "The activity is off for every group."
+  },
+  "n13": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "The club does not meet today."
+  },
+  "n14": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "There is no session today for anyone."
+  },
+  "n15": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "The time depends on a repair that is still unknown."
+  },
+  "n16": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "The pickup place has changed."
+  },
+  "n17": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "The child's group is not known."
+  },
+  "n18": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "The time is not yet confirmed."
+  },
+  "n19": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Whether a form was signed is unknown."
+  },
+  "n20": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "The time depends on weather that is not given."
+  },
+  "n21": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "It is unclear whether that date is today."
+  },
+  "n22": {
+    "expected": "16:25",
+    "topic": "Club notice",
+    "why": "通知确认了照常的时间和地点。"
+  },
+  "n23": {
+    "expected": "16:55",
+    "topic": "Club notice",
+    "why": "只有一个新时间，地点还是体育馆。"
+  },
+  "n24": {
+    "expected": "17:20",
+    "topic": "Club notice",
+    "why": "结束时间就是接孩子的时间。"
+  },
+  "n25": {
+    "expected": "16:25",
+    "topic": "Club notice",
+    "why": "明确说不变，就是平常的时间。"
+  },
+  "n26": {
+    "expected": "16:05",
+    "topic": "Club notice",
+    "why": "只给了一个提前的时间。"
+  },
+  "n27": {
+    "expected": "17:10",
+    "topic": "Club notice",
+    "why": "接孩子时间写得很清楚。"
+  },
+  "n28": {
+    "expected": "16:10",
+    "topic": "Club notice",
+    "why": "只有一个时间，也没有换地点。"
+  },
+  "n29": {
+    "expected": "16:40",
+    "topic": "Club notice",
+    "why": "时间和地点都很明确。"
+  },
+  "n30": {
+    "expected": "16:25",
+    "topic": "Club notice",
+    "why": "待定的是下周，今天照常。"
+  },
+  "n31": {
+    "expected": "17:05",
+    "topic": "Club notice",
+    "why": "只有一个推迟后的时间。"
+  },
+  "n32": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "整个活动今天取消了。"
+  },
+  "n33": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "活动取消，不需要专门来接。"
+  },
+  "n34": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "今天的活动整体取消了。"
+  },
+  "n35": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "时间取决于一个还不知道的结果。"
+  },
+  "n36": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "接孩子的地点换了。"
+  },
+  "n37": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "不知道孩子是几年级。"
+  },
+  "n38": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "要看天气，但没有天气信息。"
+  },
+  "n39": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "不知道有没有签确认单。"
+  },
+  "n40": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "具体时间还没定。"
+  },
+  "n41": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "今天的安排还不确定。"
+  },
+  "n42": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "还不确定今天是什么活动。"
+  }
+}

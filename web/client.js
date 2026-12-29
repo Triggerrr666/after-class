@@ -1,4 +1,3 @@
-'use strict';
 const $ = (id) => document.getElementById(id);
 const { plan, proof, votes } = JSON.parse($('payload').textContent);
 const { adults, places, minutes, weekOf } = plan;
@@ -18,9 +17,11 @@ const dayAt = (i) => new Date(Date.parse(weekOf + 'T00:00Z') + 86400000 * i);
 const people = ['#164cb4', '#096e61', '#944177', '#824804', '#424eaf', '#803734'];
 const paper = ['#e6efff', '#dff4ee', '#fae6f0', '#fff1cb', '#edeafa', '#fde9e1'];
 const tone = (i) => '--tint:' + people[i] + ';--wash:' + paper[i];
-const [preferredLanguage, initialId] = location.hash.slice(1).split('/');
+const [preferredLanguage, initialId, initialView] = location.hash.slice(1).split('/');
 let zh = preferredLanguage === 'zh' || (!preferredLanguage && navigator.language.startsWith('zh'));
 let rows, active;
+const sampleLink = $('studyLink');
+const replySample = sampleLink?.dataset.replySample === 'yes';
 const T = (en, cn) => (zh ? cn : en);
 function reset() {
   rows = plan.rows.map((r) => {
@@ -83,117 +84,6 @@ const label = (r) =>
   r.time || (r.decision === 'off' ? T('No pickup', '无需接送') : T('Check', '待核对'));
 const initials = (i) =>
   '<span class="person" style="' + tone(i) + '"><i></i>' + esc(adults[i]) + '</span>';
-const guide = {
-  sequence: [
-    'A pickup appears to come before the activity ends. Check both times with the club.',
-    '接送时刻似乎早于活动结束时间。请向社团核对两个时刻。',
-  ],
-  urgent: [
-    'This may need a response now. Read the whole notice and contact the club directly before using this plan.',
-    '这条消息可能需要立即处理。请先读完通知，直接联系社团核实。',
-  ],
-  focused: [
-    'The highlighted time comes from the family pickup instruction. Check the other details in this note before confirming.',
-    '标出的时刻出自家长接送安排。确认前，再核对一下这条通知的其他内容。',
-  ],
-  group: [
-    'Different groups can have different arrangements. This plan does not know which group applies.',
-    '不同分组的安排可能不同。这里没有孩子所在组的信息。',
-  ],
-  subject: [
-    'This notice may concern a separate event or an item to collect. Check whether your child needs a ride.',
-    '通知可能说的是另一件事或领取物品。请核实孩子的活动和接送安排。',
-  ],
-  condition: [
-    'The arrangement depends on a condition or another update. Confirm it first.',
-    '接送安排还取决于某个条件或后续通知，请先核实。',
-  ],
-  multiple: [
-    'The notice gives more than one possible time. Confirm which applies to this pickup.',
-    '通知里有多个时刻，请确认哪一个适用于这次接送。',
-  ],
-  withdrawn: [
-    'A prior instruction was withdrawn. Check for a replacement before leaving.',
-    '原通知已撤回或作废，出发前请确认新安排。',
-  ],
-  not_pickup: [
-    'This time may refer to a different task or the start of an activity. Confirm the pickup time.',
-    '模型选出的时间可能是旧通知或活动开始的时间。',
-  ],
-  approval: [
-    'A change still needs approval. Ask for the final decision before leaving.',
-    '改动还需要批准，出发前请确认最终决定。',
-  ],
-  occasion: [
-    'A time may refer to another session. Confirm this date before using it.',
-    '时刻可能属于另一场活动，请先核对这一次的日期和时间。',
-  ],
-  limit: [
-    'The notice gives a time limit. Ask when the pickup should happen.',
-    '这条通知给的是时间界限，具体什么时候接还需核实。',
-  ],
-  transport: [
-    'Check whether your child has a ride or still needs to be collected.',
-    '请核对孩子是否已安排车辆，还需不需要家长接。',
-  ],
-  family: [
-    'The ride was cancelled. The club still asks families to collect. Confirm who can go.',
-    '接送车取消了，社团仍要求家长来接。请先确认谁能去。',
-  ],
-  place: [
-    'The meeting place may have changed. Check the location and update the travel plan before using this pickup.',
-    '通知可能更改了接送点。请核实地点，更新路程后再安排。',
-  ],
-  start_only: [
-    'The time may be for another task or the start of an activity. Ask when to collect.',
-    '这个时刻可能是其他安排或活动开始时间，请确认何时来接。',
-  ],
-  interval: [
-    'A time interval needs clarification. Ask the club for a pickup time.',
-    '这条通知给出了一段时间，请向社团确认具体接送时间。',
-  ],
-  window: [
-    'The club gives a pickup window. Pick a time yourself or leave it for follow-up.',
-    '通知允许在一段时间内接送，请自行选定时刻或保留待核对。',
-  ],
-  reply: [
-    'You entered this after speaking to the club. Review it separately from the original notice.',
-    '这是你向社团核实后手动记录的安排，需单独复核。原通知保留不变。',
-  ],
-  picked: [
-    'You chose a time within the window. Confirm the arrangement before export.',
-    '你在允许的时段内选择了时间。请核实安排后再导出。',
-  ],
-  held: [
-    'You put this suggestion on hold. Ask the club before adding it to your calendar.',
-    '你已搁置这条建议，请先向社团确认。',
-  ],
-  no_cancel: [
-    'No clear cancellation in the notice. Verify with the club.',
-    '原文没有明确取消，请联系社团。',
-  ],
-  rejected: ['The notice explicitly rejects this time.', '建议的时间已被通知明确否定。'],
-  no_club: ['Only chat messages. Ask the organizer for a time.', '只有群友消息，请和组织者确认。'],
-  pending: ['There is a question or an unresolved change.', '时间还在讨论中，请联系组织者。'],
-  bad_clock: ['The announced clock time is invalid.', '通知里有无效的时间。'],
-  outside: [
-    'A change is outside this planner’s same-day, 24-hour format.',
-    '可能涉及跨日、相对时间或场地变化，请人工核对。',
-  ],
-  incomplete: ['The model did not return a usable choice.', '模型未能给出可用的答案。'],
-  split: ['The two readings disagree. Ask before making a plan.', '两次判断不一致，请先核对。'],
-  unclear: ['No firm pickup time could be confirmed.', '无法确定接送时间。'],
-  unsupported: ['The time is missing from the notice.', '建议时间缺少原文依据。'],
-  cancelled: [
-    'A family pickup may no longer be needed. Check directly with the organizer.',
-    '这次可能无需家长接送。请直接向社团核实。',
-  ],
-  changed: [
-    'The latest club notice changes the usual time. Check it before accepting.',
-    '最新通知与平时时间不同，请先核对。',
-  ],
-  same: ['The club notice supports the usual time.', '最新通知与平时的时间一致。'],
-};
 // A draft contains the date and the question only. Even if a label contains a
 // child’s name, it need not be copied along with the club’s private messages.
 function followUp(r) {
@@ -212,8 +102,8 @@ function followUp(r) {
       '请问我们按哪一组的安排，几点、在哪里接？',
     ],
     subject: [
-      'does the activity still run? Do we need to pick up the children, and when?',
-      '孩子的活动还照常吗？需要家长来接吗？如果需要，请问几点接？',
+      'do the children need a family pickup? If so, when and where should we meet?',
+      '请问孩子需要家长来接吗？如果需要，几点、在哪里接？',
     ],
     condition: [
       'which arrangement is now in effect? When and where should we meet?',
@@ -300,6 +190,12 @@ function render() {
   const picks = approved.filter((x) => x.time);
   const unclear = byDay(rows.filter((x) => x.decision === 'ask'));
   const issues = conflicts(rows);
+  if (sampleLink) {
+    sampleLink.href = sampleLink.dataset.page + '#' + (zh ? 'zh' : 'en');
+    sampleLink.textContent = replySample
+      ? T('← Back to the 84 new notices', '← 返回 84 条新题')
+      : T('Try a reply and see the latest results →', '试着记录回复，查看最新测试 →');
+  }
   $('trace').textContent = T('Run evidence', '运行记录');
   $('lang').textContent = T('中文', 'English');
   $('print').textContent = T('Print', '打印');
@@ -538,12 +434,18 @@ function drawRoute(issues, selectedIssues) {
   if (!c) {
     const unresolved = rows.filter((r) => r.decision === 'ask');
     const scheduled = rows.filter((r) => r.time).length;
-    const clear = scheduled
-      ? T(
-          'No conflicts among ' + scheduled + ' timed pickups',
-          '已排时间的 ' + scheduled + ' 项接送没有路程冲突',
-        )
-      : T('No timed pickups yet', '暂时没有确定的接送时间');
+    const clear =
+      scheduled === 1
+        ? T(
+            'One pickup has a time. A route needs two stops',
+            '只有一项接送有时间，还无法比较两站路程',
+          )
+        : scheduled
+          ? T(
+              'No conflicts among ' + scheduled + ' timed pickups',
+              '已排时间的 ' + scheduled + ' 项接送没有路程冲突',
+            )
+          : T('No timed pickups yet', '暂时没有确定的接送时间');
     const notice = unresolved.length
       ? T(
           'Route check incomplete · ' + unresolved.length + ' unresolved',
@@ -740,6 +642,18 @@ function replyControls(r) {
     );
   if (r.decision !== 'ask' || r.window) return '';
   return (
+    (replySample && r.id === 'stage'
+      ? '<div class="inbox"><strong>' +
+        T('Fictional reply · Theatre', '模拟回复 · 戏剧社') +
+        '</strong><p>' +
+        T('“Please collect at North Gate at 16:55 on Monday.”', '“请周一 16:55 到北门接。”') +
+        '</p><small>' +
+        T(
+          'Enter 16:55 below to check the trip to Swim club.',
+          '在下方录入 16:55，看看赶不赶得上下一站。',
+        ) +
+        '</small></div>'
+      : '') +
     '<details class="reply" id="reply"><summary>' +
     T('Record a reply from the club', '记录社团的回复') +
     '</summary><p>' +
@@ -750,9 +664,9 @@ function replyControls(r) {
     '</p><label for="replyKind">' +
     T('What did the club confirm?', '社团确认的安排') +
     '</label><select id="replyKind"><option value="time">' +
-    T('Pickup at this location', '仍在这里接') +
+    T('Pick up here', '仍在这里接') +
     '</option><option value="off">' +
-    T('No family pickup needed', '家长无需接送') +
+    T('No family pickup', '家长无需接送') +
     '</option></select><div id="clockEntry"><label for="replyAt">' +
     T('Local time (24 h)', '接送时间（24 小时制）') +
     '</label><input id="replyAt" autocomplete="off" autocapitalize="none" type="text" placeholder="HH:mm" required pattern="([01][0-9]|2[0-3]):[0-5][0-9]" aria-describedby="clockHint"><small id="clockHint">' +
@@ -896,6 +810,11 @@ function drawDetails() {
                 '不会自动通知任何人，请直接确认分工。',
               )) +
       '</small>' +
+      (blocked
+        ? '<button class="toRoute" id="viewRoute">' +
+          T('View travel conflict ↑', '查看路程冲突 ↑') +
+          '</button>'
+        : '') +
       extra +
       '</div>',
   );
@@ -1060,6 +979,15 @@ function calendar() {
   setTimeout(() => URL.revokeObjectURL(url), 5000);
   say(T('Calendar download requested', '已请求下载日历文件'));
 }
+function showConflict() {
+  const route = $('route');
+  route.scrollIntoView({ block: 'start' });
+  const heading = route.querySelector('h3');
+  if (heading) {
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }
+}
 function choose(r, scroll = true) {
   active = r;
   render();
@@ -1069,6 +997,19 @@ function choose(r, scroll = true) {
   )
     $('detail').scrollIntoView({ block: 'nearest' });
   say(r.name + ' ' + label(r));
+}
+// Stay on the same day's route when there is another time to confirm.
+// Starting a different day can leave half the repaired journey unreviewed.
+function nextUnreviewed() {
+  const order = byDay(rows),
+    i = order.indexOf(active);
+  const rest = [...order.slice(i + 1), ...order.slice(0, i)].filter((x) => !x.approved);
+  return (
+    rest.find((x) => x.day === active.day && x.time && !blockers(x).length) ||
+    rest.find((x) => x.day === active.day && x.reply) ||
+    rest[0] ||
+    active
+  );
 }
 function assign(r, i) {
   r.adult = i;
@@ -1115,7 +1056,7 @@ document.addEventListener('change', (e) => {
     $('pickTime').focus({ preventScroll: true });
   }
 });
-// Saving replaces the form and can leave a different control under the
+// Saving or reassigning can leave a different control under the
 // finger. A repeated tap there must not confirm, discard or export a pickup.
 // WebKit can report both taps as detail=1. Keep keyboard review independent.
 let lastSave;
@@ -1156,7 +1097,8 @@ document.addEventListener('click', (e) => {
         reason: 'reply',
       });
       assign(active, active.adult);
-      focus('#detailName');
+      if (active.time && blockers(active).length) showConflict();
+      else focus('#detailName');
       say(
         T(
           'Manual entry. Check the new plan before confirming.',
@@ -1192,11 +1134,16 @@ document.addEventListener('click', (e) => {
       $('draft').select();
       say(T('Selected. Copy to use the question.', '已选中，可自行复制。'));
       break;
+    case 'viewRoute':
+      showConflict();
+      break;
     case 'next': {
-      const order = byDay(rows),
-        i = order.indexOf(active);
-      choose([...order.slice(i + 1), ...order.slice(0, i + 1)].find((x) => !x.approved) || active);
-      focus('#next');
+      choose(nextUnreviewed());
+      if (active.time && blockers(active).length) showConflict();
+      else {
+        $('detail').scrollIntoView({ block: 'nearest' });
+        focus('#detailName');
+      }
       break;
     }
     case 'hold': {
@@ -1242,6 +1189,7 @@ document.addEventListener('click', (e) => {
       render();
       break;
     case 'reassign':
+      lastSave = e.detail > 0 ? { x: e.clientX, y: e.clientY, at: performance.now() } : null;
       assign(
         rows.find((r) => r.id === b.dataset.id),
         Number(b.dataset.adult),
@@ -1266,7 +1214,21 @@ document.addEventListener('click', (e) => {
       break;
   }
 });
+// When there is room, keep the timetable visible beside a long reply form.
+// A full week taller than the screen must still scroll normally.
+const book = document.querySelector('.book');
+function sizeBook() {
+  book.classList.toggle('keepWeek', book.offsetHeight + 36 <= innerHeight);
+}
+if ('ResizeObserver' in window) {
+  new ResizeObserver(sizeBook).observe(book);
+  window.addEventListener('resize', sizeBook);
+}
 reset();
-if (initialId && active.id === initialId && matchMedia('(max-width:1190px)').matches) {
+sizeBook();
+if (replySample && initialId === 'stage' && initialView === 'reply' && $('reply')) {
+  $('reply').open = true;
+  document.querySelector('.inbox').scrollIntoView({ block: 'center' });
+} else if (initialId && active.id === initialId && matchMedia('(max-width:1190px)').matches) {
   $('detail').scrollIntoView({ block: 'start' });
 }

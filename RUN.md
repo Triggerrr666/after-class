@@ -111,7 +111,36 @@ node build.mjs runs/new-check
 node --input-type=module -e 'import fs from "node:fs"; const read=p=>JSON.parse(fs.readFileSync(p));const k=read("data/notice/check/key.json");const r=read("runs/new-check/week.json").rows;console.log(r.filter(x=>x.decision===k[x.id].expected).length,"of",r.length,r.filter(x=>x.decision!==k[x.id].expected).map(x=>x.id))'
 ```
 
-## 6. Targeted checks
+## 6. Check the reply and the larger study
+
+[Watch the short run](https://triggerrr666.github.io/after-class/scope/reply.html#en) or [open the five-activity exercise](https://triggerrr666.github.io/after-class/scope/week.html#en/stage/reply). The text in the yellow box is a fictional reply to type yourself. The exercise deliberately starts with a blank field. A private page does not include that hint. Use **Record a reply from the club** only for the same day and meeting point, after a direct confirmation. A change of place or day needs an updated schedule and travel allowances. Recording a reply clears affected approvals. The original readings, evidence and CSV remain unchanged. Refreshing a page clears local edits.
+
+These commands verify the [published runs and protocol](data/scope/) without any dependencies beyond Node and Python. They include original first trials and replays of the old and new reviewers on the same local outputs. `comparisons.py` reports additional comparisons made after the main study. `movie.py` verifies [the recording run](data/recording/) separately.
+
+```sh
+node tests/scope_runs.mjs
+python3 -B tests/scope.py
+python3 -B tests/comparisons.py --rows
+python3 -B tests/movie.py
+```
+
+For a fresh comparison on the two final batches, start the model with the pinned settings above and use two unused directories. Each command starts a separate process, so no readings carry over. Scores and elapsed times may differ from the saved runs. This is a reproduction on public data, which can no longer be treated as unseen.
+
+```sh
+node run.mjs data/scope/m/input.json runs/set-m
+node run.mjs data/scope/n/input.json runs/set-n
+python3 -B tests/comparisons.py --runs runs/set-m runs/set-n --rows
+```
+
+To rebuild the new pages from the saved results, run the following in a working copy. This overwrites generated HTML and caption files.
+
+```sh
+node build.mjs data/scope/demo docs/scope/week.html
+python3 -B tests/scope.py --build
+python3 -B tests/movie.py --build
+```
+
+## 7. Targeted checks
 
 ```sh
 node --test tests/gates.mjs
@@ -120,9 +149,14 @@ node --test tests/gates.mjs
 "$AC_PYTHON" tests/browser.py runs/week runs/screens
 "$AC_PYTHON" tests/window.py runs/windows/index.html runs/screens
 "$AC_PYTHON" tests/site.py runs/site-check
+"$AC_PYTHON" -B tests/handoff_browser.py chromium
+"$AC_PYTHON" -B tests/scope_browser.py chromium
+"$AC_PYTHON" -B tests/reply_browser.py chromium
 ```
 
-The three browser checks use a local Chrome installation on macOS. Elsewhere set `AC_BROWSER` to the executable path or install the corresponding Playwright Chromium. The first checks six viewport widths, revocation after reassignment, deferred questions, offline operation, export gating, and a calendar readback with a separate parser. The second checks both time pickers, export revocation, independent readback and a venue change. The third serves the static files on loopback, including media byte ranges, and tests chapter seeking and all nine trace views.
+The browser checks use local Chrome on macOS. Elsewhere set `AC_BROWSER` to the executable path or install the corresponding Playwright Chromium. The first checks six viewport widths, revocation after reassignment, deferred questions, offline operation, export gating and a calendar readback with a separate parser. The second checks both time pickers, export revocation, independent readback and a venue change. The third serves the static files on loopback, including media byte ranges, and tests both videos and all nine trace views. The last three check handoffs, all saved decision rows and recording a direct reply. They also accept `webkit` as a second argument after installing the matching Playwright engine.
+
+To record the short walkthrough again, install the Playwright recording dependency below, start a fresh local editor with the model running, then run `"$AC_PYTHON" -B tests/reply_movie.py runs/new-recording`. It asserts the same local readings and five decisions. The resulting WebM and captions retain the timing of that particular run.
 
 To repeat the screen recording, run `"$AC_PYTHON" -m playwright install ffmpeg` once, start the editor, then run `"$AC_PYTHON" tests/walkthrough.py runs/movie`. It saves a WebM, caption timing, selected frames, a downloaded calendar and a readback. The published MP4 uses H.264 with English and Chinese WebVTT tracks. The local demonstration and Sentry comparison are independent live runs.
 

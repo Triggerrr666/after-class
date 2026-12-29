@@ -1,0 +1,338 @@
+{
+  "m01": {
+    "expected": "16:50",
+    "why": "Monday pickup for the string players is confirmed."
+  },
+  "m02": {
+    "expected": "ask",
+    "why": "周一接送地点从图书馆改到北门。"
+  },
+  "m03": {
+    "expected": "off",
+    "why": "The club cancelled Monday’s diving for everyone."
+  },
+  "m04": {
+    "expected": "16:45",
+    "why": "体育馆接人安排在收绳喝水之后。"
+  },
+  "m05": {
+    "expected": "ask",
+    "why": "17:20只是暂定时间，仍待老师确认。"
+  },
+  "m06": {
+    "expected": "ask",
+    "why": "The child’s group is unknown, and each group has a different pickup time."
+  },
+  "m07": {
+    "expected": "off",
+    "why": "最新通知取消了本周二全部棋社活动。"
+  },
+  "m08": {
+    "expected": "17:10",
+    "why": "The latest notice restores Tuesday’s usual pickup time."
+  },
+  "m09": {
+    "expected": "ask",
+    "why": "The club only gives a start time. A parent suggests pickup in the group chat."
+  },
+  "m10": {
+    "expected": "17:10",
+    "why": "通知明确要求家长此时到泳池接孩子。"
+  },
+  "m11": {
+    "expected": "17:05",
+    "why": "The latest club notice sets Library pickup after the shadow show."
+  },
+  "m12": {
+    "expected": "ask",
+    "why": "两批接人时间不同，缺少孩子所在的批次。"
+  },
+  "m13": {
+    "expected": "ask",
+    "why": "The club has yet to choose between the North Gate and the Library."
+  },
+  "m14": {
+    "expected": "17:05",
+    "why": "周三仍按平时时间在图书馆接。"
+  },
+  "m15": {
+    "expected": "off",
+    "why": "全员坐校车回家，无需家长接。"
+  },
+  "m16": {
+    "expected": "17:15",
+    "why": "The Gym pickup follows warm-up and the run-through."
+  },
+  "m17": {
+    "expected": "16:55",
+    "why": "最新正式通知恢复活动，明确北门接人时间。"
+  },
+  "m18": {
+    "expected": "ask",
+    "why": "The pickup time depends on a consent slip whose status is unknown."
+  },
+  "m19": {
+    "expected": "ask",
+    "why": "天气决定接人地点，群聊无法确认当天用哪个地点。"
+  },
+  "m20": {
+    "expected": "off",
+    "why": "The team is taking the bus straight home after the match."
+  },
+  "m21": {
+    "expected": "16:40",
+    "why": "The club confirms pickup at the North Gate."
+  },
+  "m22": {
+    "expected": "17:00",
+    "why": "图书馆接孩子的时间在入场和开演之后。"
+  },
+  "m23": {
+    "expected": "ask",
+    "why": "The only club notice covers Friday. Thursday pickup is unspecified."
+  },
+  "m24": {
+    "expected": "ask",
+    "why": "已签和未签同意书的接人时间不同，缺少签署情况。"
+  },
+  "m25": {
+    "expected": "17:20",
+    "why": "The latest Friday notice gives one pickup time for all swimmers."
+  },
+  "m26": {
+    "expected": "17:15",
+    "why": "最新通知更正了先前误写的时间。"
+  },
+  "m27": {
+    "expected": "ask",
+    "why": "The club withdrew the earlier time and has yet to confirm a replacement."
+  },
+  "m28": {
+    "expected": "off",
+    "why": "周五场地维修，所有组的活动均已取消。"
+  },
+  "m29": {
+    "expected": "ask",
+    "why": "通知只给出启蒙班的接人时间，提高班安排另发。"
+  },
+  "m30": {
+    "expected": "16:50",
+    "why": "The lost property reminder states a definite pickup time."
+  },
+  "m31": {
+    "expected": "11:20",
+    "why": "通知要求观察结束后在北门接孩子。"
+  },
+  "m32": {
+    "expected": "ask",
+    "why": "Collection moves from the Pool to the Gym."
+  },
+  "m33": {
+    "expected": "11:05",
+    "why": "图书馆接人安排在签到和收拾之后。"
+  },
+  "m34": {
+    "expected": "12:00",
+    "why": "The club gives a direct collection time."
+  },
+  "m35": {
+    "expected": "off",
+    "why": "The latest notice cancels the entire Saturday workshop."
+  },
+  "m36": {
+    "expected": "ask",
+    "why": "两条消息均来自群聊，没有正式通知确认接人时间。"
+  },
+  "m37": {
+    "expected": "off",
+    "why": "训练后全队乘校车回家，无需家长接。"
+  },
+  "m38": {
+    "expected": "ask",
+    "why": "The proposed time awaits the ranger’s approval."
+  },
+  "m39": {
+    "expected": "16:20",
+    "why": "The start changes and the club confirms usual pickup."
+  },
+  "m40": {
+    "expected": "11:25",
+    "why": "通知明确了泳池接人的时间。"
+  },
+  "m41": {
+    "expected": "15:10",
+    "why": "最新通知把周日北门接人时间提前。"
+  },
+  "m42": {
+    "expected": "16:10",
+    "why": "Pickup for all players follows the match and badge ceremony."
+  },
+  "n01": {
+    "expected": "16:25",
+    "why": "The club confirms the usual Gym pickup."
+  },
+  "n02": {
+    "expected": "16:50",
+    "why": "The final match delays collection at the same Gym doors."
+  },
+  "n03": {
+    "expected": "16:40",
+    "why": "The correction explicitly replaces the earlier time."
+  },
+  "n04": {
+    "expected": "16:05",
+    "why": "The club requests Gym collection at rehearsal’s end."
+  },
+  "n05": {
+    "expected": "16:25",
+    "why": "The club confirms the usual time and place."
+  },
+  "n06": {
+    "expected": "17:00",
+    "why": "The Gym pickup applies to everyone."
+  },
+  "n07": {
+    "expected": "16:15",
+    "why": "The choir confirms a precise collection time despite the broken clock."
+  },
+  "n08": {
+    "expected": "16:25",
+    "why": "Only the snack break is cancelled. Gym pickup is confirmed."
+  },
+  "n09": {
+    "expected": "16:35",
+    "why": "The club gives a separate pickup time unaffected by bus duty."
+  },
+  "n10": {
+    "expected": "17:15",
+    "why": "Tournament preparation delays collection at the Gym."
+  },
+  "n11": {
+    "expected": "off",
+    "why": "The club cancelled today’s session and pickup."
+  },
+  "n12": {
+    "expected": "off",
+    "why": "Today’s session is cancelled for all groups."
+  },
+  "n13": {
+    "expected": "off",
+    "why": "The club will resume next week and has no meeting today."
+  },
+  "n14": {
+    "expected": "off",
+    "why": "The weeklong break covers every group today."
+  },
+  "n15": {
+    "expected": "ask",
+    "why": "The heater repair is unresolved and determines which of two times applies."
+  },
+  "n16": {
+    "expected": "ask",
+    "why": "Pickup moves from the Gym to the Library entrance."
+  },
+  "n17": {
+    "expected": "ask",
+    "why": "The child’s junior or senior group is unknown."
+  },
+  "n18": {
+    "expected": "ask",
+    "why": "The coach has yet to choose between two times."
+  },
+  "n19": {
+    "expected": "ask",
+    "why": "Form status and whether the child will stay late are unknown."
+  },
+  "n20": {
+    "expected": "ask",
+    "why": "The finish time depends on rain, with no weather outcome given."
+  },
+  "n21": {
+    "expected": "ask",
+    "why": "The special pickup applies only on an exhibition date yet to be set."
+  },
+  "n22": {
+    "expected": "16:25",
+    "why": "通知明确今天照常在体育馆接孩子。"
+  },
+  "n23": {
+    "expected": "16:55",
+    "why": "加练后仍在体育馆门口接，时间已确定。"
+  },
+  "n24": {
+    "expected": "17:20",
+    "why": "通知要求在彩排结束时到体育馆接。"
+  },
+  "n25": {
+    "expected": "16:25",
+    "why": "今天接送时间和地点均照旧。"
+  },
+  "n26": {
+    "expected": "16:05",
+    "why": "今天提前结束，体育馆接人时间已确定。"
+  },
+  "n27": {
+    "expected": "17:10",
+    "why": "通知明确要求家长在下课时来接。"
+  },
+  "n28": {
+    "expected": "16:10",
+    "why": "活动到此时结束，通知明确此时可以来接。"
+  },
+  "n29": {
+    "expected": "16:40",
+    "why": "等待实验结果后，体育馆接人时间已确定。"
+  },
+  "n30": {
+    "expected": "16:25",
+    "why": "待定的是下周安排，今天照常接。"
+  },
+  "n31": {
+    "expected": "17:05",
+    "why": "今天延长活动，体育馆接人时间已指定。"
+  },
+  "n32": {
+    "expected": "off",
+    "why": "今天所有组取消活动，无需到体育馆接。"
+  },
+  "n33": {
+    "expected": "off",
+    "why": "停电取消活动，通知明确不用接孩子。"
+  },
+  "n34": {
+    "expected": "off",
+    "why": "活动延期到下周，今天下午不上课。"
+  },
+  "n35": {
+    "expected": "ask",
+    "why": "能否借到望远镜尚未确定，两种情况接人时间不同。"
+  },
+  "n36": {
+    "expected": "ask",
+    "why": "接人地点从体育馆改为南门停车场。"
+  },
+  "n37": {
+    "expected": "ask",
+    "why": "接人时间按年级区分，孩子年级未知。"
+  },
+  "n38": {
+    "expected": "ask",
+    "why": "天气尚不明确，两套活动安排的地点和结束时间都不同。"
+  },
+  "n39": {
+    "expected": "ask",
+    "why": "是否签署过敏确认单未知，无法确定孩子适用的安排。"
+  },
+  "n40": {
+    "expected": "ask",
+    "why": "比赛进度决定接人时间，具体时间尚未公布。"
+  },
+  "n41": {
+    "expected": "ask",
+    "why": "通知适用于上周，今天的安排仍待老师确认。"
+  },
+  "n42": {
+    "expected": "ask",
+    "why": "比赛或练习尚未决定，且只给了比赛的结束时间。"
+  }
+}

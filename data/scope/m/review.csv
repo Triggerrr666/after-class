@@ -1,0 +1,43 @@
+Activity ID,Activity,Date,Usual,Proposal,Evidence note,Reason,Pair conflict,Approval
+m01,String Studio,2027-04-12,16:40,ask,1,subject,no,unreviewed
+m02,泥塑社,2027-04-12,17:15,ask,2,place,no,unreviewed
+m03,Junior Diving,2027-04-12,17:30,off,2,cancelled,no,unreviewed
+m04,花样跳绳,2027-04-12,16:30,ask,1,multiple,no,unreviewed
+m05,小小园丁,2027-04-12,17:00,ask,1,approval,no,unreviewed
+m06,Story Circle,2027-04-12,16:45,ask,1,group,no,unreviewed
+m07,儿童棋社,2027-04-13,16:40,off,2,cancelled,no,unreviewed
+m08,Court Skills,2027-04-13,17:10,17:10,3,same,no,unreviewed
+m09,Nature Sketches,2027-04-13,17:00,ask,1,start_only,no,unreviewed
+m10,水上游戏,2027-04-13,17:30,17:10,1,changed,no,unreviewed
+m11,Puppet Makers,2027-04-13,16:50,17:05,2,changed,no,unreviewed
+m12,合唱小组,2027-04-13,17:20,ask,1,group,no,unreviewed
+m13,Garden Explorers,2027-04-14,16:45,ask,1,pending,no,unreviewed
+m14,手工书坊,2027-04-14,17:05,ask,2,occasion,no,unreviewed
+m15,长泳队,2027-04-14,17:45,ask,1,transport,no,unreviewed
+m16,Stage Movement,2027-04-14,17:00,ask,1,multiple,no,unreviewed
+m17,观鸟小队,2027-04-14,16:45,16:55,3,changed,no,unreviewed
+m18,Reading Partners,2027-04-14,17:15,ask,1,pending,no,unreviewed
+m19,轮滑班,2027-04-15,17:30,ask,1,place,no,unreviewed
+m20,Water Polo,2027-04-15,18:00,ask,1,split,no,unreviewed
+m21,Trail Club,2027-04-15,16:30,16:40,1,changed,no,unreviewed
+m22,纸偶剧团,2027-04-15,17:10,ask,1,multiple,no,unreviewed
+m23,Indoor Hockey,2027-04-15,16:55,ask,2,occasion,no,unreviewed
+m24,摄影社,2027-04-15,17:00,ask,1,group,no,unreviewed
+m25,Junior Lifesaving,2027-04-16,17:35,ask,3,occasion,no,unreviewed
+m26,小鼓队,2027-04-16,17:10,ask,2,withdrawn,no,unreviewed
+m27,Bookbinding,2027-04-16,16:40,ask,2,unclear,no,unreviewed
+m28,校园定向,2027-04-16,16:45,ask,2,place,no,unreviewed
+m29,围棋提高班,2027-04-16,17:30,ask,1,group,no,unreviewed
+m30,Mini Volleyball,2027-04-16,17:00,ask,1,subject,no,unreviewed
+m31,昆虫观察,2027-04-17,11:30,11:20,1,changed,no,unreviewed
+m32,Swim Basics,2027-04-17,10:45,ask,1,place,no,unreviewed
+m33,趣味科学,2027-04-17,11:00,11:05,1,changed,no,unreviewed
+m34,Tumbling,2027-04-17,12:15,12:00,1,focused,no,unreviewed
+m35,Kite Workshop,2027-04-17,11:45,off,3,cancelled,no,unreviewed
+m36,故事接龙,2027-04-17,10:30,ask,,no_club,no,unreviewed
+m37,少儿排球,2027-04-18,15:45,off,1,cancelled,no,unreviewed
+m38,Map Readers,2027-04-18,14:30,ask,1,approval,no,unreviewed
+m39,Puzzle Lab,2027-04-18,16:20,ask,1,start_only,no,unreviewed
+m40,亲水乐园,2027-04-18,11:15,11:25,1,changed,no,unreviewed
+m41,风筝小组,2027-04-18,15:20,ask,2,occasion,no,unreviewed
+m42,Family Badminton,2027-04-18,16:00,ask,1,multiple,no,unreviewed

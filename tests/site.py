@@ -9,9 +9,9 @@ out.mkdir(parents=True,exist_ok=True)
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
     def do_GET(self):
-        if self.path!='/demo/after-class.mp4':
+        if self.path not in ('/demo/after-class.mp4','/scope/reply.mp4'):
             return super().do_GET()
-        file=folder/'demo'/'after-class.mp4'
+        file=folder/self.path[1:]
         size=file.stat().st_size
         request=re.fullmatch(r'bytes=(\d+)-(\d*)', self.headers.get('Range',''))
         start,end=(int(request[1]),int(request[2] or size-1)) if request else (0,size-1)
@@ -81,6 +81,32 @@ with sync_playwright() as pw:
             snap('playing')
             loc('button[data-start="119"]').click()
             until("document.querySelector('video').currentTime>119.2")
+        p.goto(origin+'/scope/index.html#en')
+        loc('#watch').click()
+        until("document.querySelector('video').readyState>=1")
+        assert p.evaluate("document.querySelector('video').duration") == 56
+        assert loc('.chapter').count() == 7
+        assert loc('#transcript p').count() == 13
+        assert p.evaluate("""() => Array.from(document.querySelector('video').textTracks, t=>{
+            t.mode='hidden'
+            return [t.language,t.cues.length]
+        })""")==[['en',13],['zh',13]]
+        noOverflow()
+        loc('.chapter').nth(4).click()
+        until("document.querySelector('video').currentTime>33.6")
+        p.evaluate("document.querySelector('video').pause()")
+        assert "17:05" in loc('#caption').inner_text()
+        loc('#lang').click()
+        assert "游泳社" in loc('#caption').inner_text()
+        assert loc('#subtitles').get_attribute('href') == 'reply-zh.vtt'
+        noOverflow()
+        loc('.chapter').last.click()
+        until("document.querySelector('video').currentTime>50.2")
+        assert "独立日历解析器" in loc('#caption').inner_text()
+        loc('#try').click()
+        assert p.url.endswith('week.html#zh/stage/reply')
+        assert loc('#recordReply').is_disabled()
+        noOverflow()
         p.goto(origin+'/')
         assert loc('#confirm').is_disabled()
         loc('#reassign').click()

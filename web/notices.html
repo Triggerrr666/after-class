@@ -385,6 +385,7 @@
       <footer>
         <strong id="legend"></strong>
         <p id="limits"></p>
+        <a id="latest" href="../scope/index.html"></a><br>
         <a id="method" href="https://github.com/Triggerrr666/after-class/tree/main/data/notice"></a>
       </footer>
     </main>
@@ -634,6 +635,8 @@
           'All cases are fictional and self-authored. The 24 were used in development. The next 32 exposed a missed approval. The last 36 were written after that fix. Original and revised rules use the same readings within each comparison. These scores measure the saved examples only.',
           '全部为自拟虚构样例。开发时用过 24 条，接着的 32 条暴露了审批漏判。修正后再编写最后 36 条。每次对照都使用相同的模型回答，成绩仅适用于这些样例。',
         );
+        $('latest').href='../scope/index.html#'+(document.documentElement.lang.startsWith('zh')?'zh':'en');
+        $('latest').textContent = t('New study · 84 notices and the club’s reply →','新实验 · 84 条通知和社团的回复 →');
         $('method').textContent = t(
           'Method, answer keys and run records ↗',
           '方法、预设答案和运行记录 ↗',

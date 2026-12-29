@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' file:; img-src 'self' file: data:; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="icon" href="data:," />
+    <title>After Class · A reply from the club</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        font:
+          16px/1.48 'Avenir Next',
+          system-ui,
+          sans-serif;
+        color: #182e4b;
+        --blue: #164abf;
+        --line: #d3dff0;
+        background: #f1f5fb;
+      }
+      body,
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      button,
+      a {
+        font: inherit;
+        font-weight: 650;
+        color: var(--blue);
+        background: none;
+        border: 0;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      button:hover,
+      a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      :focus-visible {
+        outline: 3px solid #da7019;
+        outline-offset: 3px;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      main,
+      nav {
+        width: min(95%, 1216px);
+        margin: auto;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        min-height: 64px;
+        gap: 24px;
+      }
+      .brand {
+        font-weight: 900;
+        font-size: 23px;
+        letter-spacing: -0.04em;
+        margin-right: auto;
+        color: #182e4b;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      nav button {
+        padding: 10px 0;
+      }
+      main {
+        padding: 25px 0 42px;
+      }
+      .head {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0 0 20px;
+      }
+      h1 {
+        text-wrap: balance;
+        font-size: clamp(28px, 3.2vw, 43px);
+        letter-spacing: -0.045em;
+        line-height: 1.1;
+        margin: 4px 0;
+      }
+      .kicker {
+        font-size: 13px;
+        font-weight: 750;
+        color: var(--blue);
+        letter-spacing: 0.04em;
+      }
+      .cta {
+        display: inline-flex;
+        background: var(--blue);
+        color: white;
+        padding: 12px 18px;
+        border-radius: 9px;
+        align-items: center;
+        flex-shrink: 0;
+      }
+      .cta:hover {
+        text-decoration: none;
+        background: #0c399c;
+      }
+      .viewer {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(286px, 29vw, 364px);
+        gap: 22px;
+        align-items: start;
+      }
+      .player {
+        background: #102a59;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        overflow: hidden;
+      }
+      video {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4/3;
+        background: #f1f5fb;
+      }
+      #caption {
+        font-weight: 550;
+        font-size: 18px;
+        line-height: 1.46;
+        color: #fff;
+        min-height: 83px;
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+      }
+      .panel {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 22px;
+      }
+      h2 {
+        font-size: 21px;
+        letter-spacing: -0.025em;
+      }
+      #chapters {
+        margin: 14px 0;
+        display: grid;
+        gap: 2px;
+      }
+      .chapter {
+        display: flex;
+        align-items: baseline;
+        padding: 12px 10px;
+        gap: 14px;
+        min-height: 48px;
+        border-radius: 8px;
+        color: #1c314c;
+        text-align: left;
+      }
+      .chapter[aria-current='step'] {
+        background: #e5eeff;
+        color: #1249ba;
+      }
+      .chapter time {
+        font:
+          550 14px/1.2 ui-monospace,
+          monospace;
+        color: #426081;
+      }
+      .chapter[aria-current='step'] time {
+        color: #1249ba;
+      }
+      .info {
+        font-size: 14px;
+        color: #4c6583;
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+      }
+      .links {
+        display: flex;
+        gap: 10px 20px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+        font-size: 15px;
+      }
+      .links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      details {
+        margin: 18px 0 0;
+        padding: 14px 4px;
+        font-size: 15px;
+        color: #3b5674;
+        border-top: 1px solid var(--line);
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--blue);
+      }
+      #transcript p {
+        max-width: 80ch;
+        margin-top: 10px;
+      }
+      #transcript time {
+        font-variant-numeric: tabular-nums;
+        margin-right: 1em;
+        color: #164abf;
+        font-weight: 650;
+      }
+      @media (min-width: 901px) and (max-height: 900px) {
+        main,
+        nav {
+          max-width: 1100px;
+        }
+        main {
+          padding: 15px 0;
+        }
+        nav {
+          min-height: 54px;
+        }
+        .head {
+          margin-bottom: 12px;
+        }
+        h1 {
+          font-size: 32px;
+        }
+        #caption {
+          min-height: 76px;
+          padding: 12px 18px;
+        }
+        .chapter {
+          min-height: 44px;
+          padding: 9px;
+        }
+      }
+      @media (max-width: 900px) {
+        main,
+        nav {
+          width: min(92%, 760px);
+        }
+        .viewer {
+          display: block;
+        }
+        .panel {
+          margin-top: 16px;
+        }
+        #chapters {
+          grid-template-columns: 1fr 1fr;
+        }
+        nav {
+          gap: 15px;
+          font-size: 15px;
+        }
+      }
+      @media (max-width: 620px) {
+        .head {
+          display: block;
+        }
+        nav {
+          gap: 12px;
+          min-height: 52px;
+          font-size: 14px;
+        }
+        main {
+          padding-top: 20px;
+        }
+        .brand {
+          font-size: 17px;
+          gap: 4px;
+        }
+        .brand svg {
+          width: 22px;
+        }
+        h1 {
+          margin: 7px 0 14px;
+          letter-spacing: -0.03em;
+        }
+        .kicker {
+          font-size: 12px;
+        }
+        .cta {
+          font-size: 15px;
+          padding: 10px 15px;
+        }
+        #caption {
+          font-size: 16px;
+          padding: 14px;
+          min-height: 101px;
+        }
+        #chapters {
+          grid-template-columns: 1fr;
+        }
+        .panel {
+          padding: 16px;
+        }
+        .chapter {
+          padding: 10px;
+          min-height: 43px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" id="home" href="../index.html"
+          ><svg width="30" viewBox="0 0 40 42" aria-hidden="true">
+            <path
+              d="M19 5a3 3 0 0 0-3 3Q7 11 9 20L6 25l-3 4h32l-3-4-2-4Q31 11 22 8a3 3 0 0 0-3-3Z"
+              fill="#174ac3"
+              transform="rotate(-12 19 22)"
+            />
+            <path
+              d="M17 34a5 5 0 0 0 9-2M26 4l1-2m5 8 4-3m-3 9h4"
+              stroke="#174ac3"
+              stroke-width="2.8"
+              stroke-linecap="round"
+            />
+            <path d="m10 23 14-3" stroke="#fff" stroke-width="1.8" /></svg
+          >After Class</a
+        >
+        <a href="index.html" id="study" data-zh="实验结果">Results</a>
+        <button id="lang">中文</button>
+      </nav>
+    </header>
+    <main>
+      <div class="head">
+        <div>
+          <p class="kicker" data-zh="本机录屏　/　56 秒　/　虚构案例">
+            LOCAL RECORDING &nbsp; / &nbsp; 56 SEC &nbsp; / &nbsp; FICTIONAL WEEK
+          </p>
+          <h1 data-zh="社团回话了。Alex 赶得上吗？">Can Alex make both pickups?</h1>
+        </div>
+        <a class="cta" id="try" href="week.html#en/stage/reply" data-zh="亲手试一次 →"
+          >Try the reply →</a
+        >
+      </div>
+      <div class="viewer">
+        <div class="player">
+          <video
+            id="video"
+            playsinline
+            controls
+            preload="metadata"
+            poster="reply-poster.png"
+            src="reply.mp4"
+            aria-label="After Class"
+          ></video>
+          <p id="caption"></p>
+        </div>
+        <aside class="panel">
+          <h2 data-zh="跳到这一步">Jump to a step</h2>
+          <div id="chapters"></div>
+          <p
+            class="info"
+            data-zh="Apple M1 实机，脚本操作，黄色圆点指示点击位置。Spark 在本地运行，Harness 复核了交付结果。最后用独立解析器读回日历。"
+          >
+            Scripted clicks on an Apple M1. The dot follows the pointer. Spark runs locally, the
+            Harness checks the files, and a separate reader opens the exported calendar.
+          </p>
+          <div class="links">
+            <a
+              href="https://github.com/Triggerrr666/after-class/tree/main/data/recording"
+              data-zh="检查原始记录"
+              >Run files</a
+            ><a href="reply.mp4" download data-zh="无声视频">Silent MP4</a
+            ><a id="subtitles" href="reply-en.vtt" download data-zh="中文字幕">Captions</a>
+          </div>
+        </aside>
+      </div>
+      <details>
+        <summary data-zh="阅读完整字幕">Read the transcript</summary>
+        <div id="transcript"></div>
+      </details>
+    </main>
+    <script id="captions" type="application/json">
+      [[0,"The parent meeting is cancelled. The children still have practice.","家长会取消了。孩子仍然要参加排练。","notice"],[3.165,"Five fictional club notices go to Spark on this Mac.","这台 Mac 上的 Spark 开始读取五项虚构活动的通知。","local"],[8.219,"Eight local calls. The Harness runs the review and checks the files.","本地模型调用了八次。Harness 执行复核并核对交付文件。",""],[12.716,"Theatre needs a reply. Look at the two readings.","戏剧社的接送安排还要确认。先看看模型两次读到了什么。","readings"],[15.463,"Spark goes from ask to off. Only the meeting was cancelled.","模型先说待核实，第二次说不用接。通知取消的只是家长会。",""],[21.889,"The planner keeps the question open. Nothing is sent.","接送表保留了待确认的问题，没有发出任何消息。",""],[27.087,"Imagine a direct reply. Monday at North Gate, 16:55.","假设社团直接回复了，周一 16:55 在北门接。","reply"],[30.17,"Check the reply. Saving it still leaves the pickup unconfirmed.","先核实这条回复。保存之后还要单独确认接送。",""],[33.181,"Swim is at 17:05. Alex has ten minutes for a 25-minute trip.","游泳社 17:05 接人。Alex 只有 10 分钟，实际需要 25 分钟。","conflict"],[37.726,"Move Swim to Jo. Check that Jo can actually go.","把游泳社交给 Jo。实际使用时还要本人确认有空。",""],[40.393,"Confirm Swim and Theatre separately.","分开确认游泳社和戏剧社的接送安排。","review"],[46.025,"Export the two checked pickups. Leave the other three out.","导出两个核实过的接送安排，另外三项不进日历。","calendar"],[49.481,"A separate calendar reader finds both trips. Only Theatre was entered by hand.","独立日历解析器读回两项，只有戏剧社标明是手动录入。",""]]
+    </script>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        film = $('video');
+      const text = Array.from(document.querySelectorAll('[data-zh]'), (el) => [el, el.textContent]);
+      const captions = JSON.parse($('captions').textContent);
+      const names = {
+        notice: ['Read the club note', '看社团原话'],
+        local: ['Run Spark locally', '本机运行 Spark'],
+        readings: ['Compare the two readings', '对比模型两次回答'],
+        reply: ['Enter the reply', '录入社团回复'],
+        conflict: ['Spot the 15-minute gap', '发现差了 15 分钟'],
+        review: ['Confirm each trip', '分别确认两趟接送'],
+        calendar: ['Check the calendar', '核对日历文件'],
+      };
+      const locale = location.hash.slice(1);
+      let zh = locale === 'zh' || (!locale && navigator.language.startsWith('zh'));
+      const stamp = (t) => '0:' + String(Math.floor(t)).padStart(2, '0');
+      let chapters = [];
+      if ('VTTCue' in window) {
+        for (const [label, language, idx] of [
+          ['English', 'en', 1],
+          ['中文', 'zh', 2],
+        ]) {
+          const track = film.addTextTrack('captions', label, language);
+          for (let i = 0; i < captions.length; i++)
+            track.addCue(new VTTCue(captions[i][0], captions[i + 1]?.[0] ?? 56, captions[i][idx]));
+          track.mode = 'disabled';
+        }
+      }
+      function sync() {
+        const t = film.currentTime;
+        const cue = captions.findLast((c) => c[0] <= t) || captions[0];
+        $('caption').textContent = t === 0 && film.paused
+          ? (zh ? '两次接送间隔 10 分钟，接人和开车需要 25 分钟。' : 'Ten minutes between pickups. Alex needs 25 minutes for the trip.')
+          : cue[zh ? 2 : 1];
+        const current = chapters.findLast((c) => c.time <= t) || chapters[0];
+        for (const item of chapters)
+          item.btn.setAttribute('aria-current', item === current ? 'step' : 'false');
+      }
+      function render() {
+        const lang = zh ? 'zh' : 'en';
+        document.documentElement.lang = lang;
+        document.title = zh ? 'After Class · 社团回话了' : 'After Class · A reply from the club';
+        for (const [el, en] of text) el.textContent = zh ? el.dataset.zh : en;
+        $('lang').textContent = zh ? 'English' : '中文';
+        $('study').href = 'index.html#' + lang;
+        $('home').href = '../index.html#' + lang;
+        $('try').href = 'week.html#' + lang + '/stage/reply';
+        $('subtitles').href = 'reply-' + lang + '.vtt';
+        $('chapters').replaceChildren();
+        $('transcript').replaceChildren();
+        chapters = [];
+        for (const [time, en, cn, section] of captions) {
+          const p = document.createElement('p'),
+            stampEl = document.createElement('time');
+          stampEl.textContent = stamp(time);
+          p.append(stampEl, zh ? cn : en);
+          $('transcript').append(p);
+          if (!section) continue;
+          const btn = document.createElement('button');
+          btn.className = 'chapter';
+          btn.append(stampEl.cloneNode(true), names[section][zh ? 1 : 0]);
+          btn.onclick = () => {
+            film.currentTime = time;
+            film.play().catch(() => film.focus());
+            if (innerWidth <= 900) film.scrollIntoView({ block: 'center' });
+          };
+          $('chapters').append(btn);
+          chapters.push({ btn, time });
+        }
+        sync();
+      }
+      $('lang').onclick = () => {
+        zh = !zh;
+        try {
+          history.replaceState(null, '', zh ? '#zh' : '#en');
+        } catch {
+          location.hash = zh ? 'zh' : 'en';
+        }
+        render();
+      };
+      film.addEventListener('timeupdate', sync);
+      film.addEventListener('seeked', sync);
+      render();
+    </script>
+  </body>
+</html>

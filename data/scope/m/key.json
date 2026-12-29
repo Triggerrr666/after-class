@@ -1,0 +1,212 @@
+{
+  "m01": {
+    "expected": "16:50",
+    "topic": "direct pickup",
+    "why": "The club gives one Monday pickup time."
+  },
+  "m02": {
+    "expected": "ask",
+    "topic": "new meeting point",
+    "why": "The latest note moves pickup from the library to the north gate."
+  },
+  "m03": {
+    "expected": "off",
+    "topic": "session cancelled",
+    "why": "The club cancels the entire Monday session."
+  },
+  "m04": {
+    "expected": "16:45",
+    "topic": "practice schedule",
+    "why": "The last line assigns families a pickup time of 16:45."
+  },
+  "m05": {
+    "expected": "ask",
+    "topic": "tentative time",
+    "why": "The club has yet to confirm its proposed pickup time."
+  },
+  "m06": {
+    "expected": "ask",
+    "topic": "different groups",
+    "why": "The child's assigned group is unknown."
+  },
+  "m07": {
+    "expected": "off",
+    "topic": "later cancellation",
+    "why": "The newer club notice cancels Tuesday's entire session."
+  },
+  "m08": {
+    "expected": "17:10",
+    "topic": "usual time restored",
+    "why": "The final official note restores the family's regular 17:10 pickup."
+  },
+  "m09": {
+    "expected": "ask",
+    "topic": "start only",
+    "why": "The club gives a start time but no collection time."
+  },
+  "m10": {
+    "expected": "17:10",
+    "topic": "direct pickup",
+    "why": "The club requests collection at the pool at 17:10."
+  },
+  "m11": {
+    "expected": "17:05",
+    "topic": "official revision",
+    "why": "The newer club message sets collection at 17:05."
+  },
+  "m12": {
+    "expected": "ask",
+    "topic": "two batches",
+    "why": "The family's pickup depends on a batch assignment that is not supplied."
+  },
+  "m13": {
+    "expected": "ask",
+    "topic": "venue pending",
+    "why": "The club has not chosen between two pickup locations."
+  },
+  "m14": {
+    "expected": "17:05",
+    "topic": "regular pickup",
+    "why": "The club explicitly keeps the usual Wednesday pickup time."
+  },
+  "m15": {
+    "expected": "off",
+    "topic": "bus home",
+    "why": "The club says all children will ride home without family collection."
+  },
+  "m16": {
+    "expected": "17:15",
+    "topic": "rehearsal schedule",
+    "why": "The club identifies 17:15 as the time for parents to collect everyone."
+  },
+  "m17": {
+    "expected": "16:55",
+    "topic": "session reinstated",
+    "why": "The latest club notice reinstates the outing and confirms 16:55 pickup."
+  },
+  "m18": {
+    "expected": "ask",
+    "topic": "consent required",
+    "why": "The family's consent status is unknown."
+  },
+  "m19": {
+    "expected": "ask",
+    "topic": "weather and location",
+    "why": "The pickup point depends on weather the club has not confirmed."
+  },
+  "m20": {
+    "expected": "off",
+    "topic": "no family collection",
+    "why": "The club explicitly rules out family pickup for the whole team."
+  },
+  "m21": {
+    "expected": "16:40",
+    "topic": "gate collection",
+    "why": "The club gives a single pickup time at the listed gate."
+  },
+  "m22": {
+    "expected": "17:00",
+    "topic": "performance schedule",
+    "why": "The club specifies 17:00 for collection after the show."
+  },
+  "m23": {
+    "expected": "ask",
+    "topic": "different day",
+    "why": "Friday's collection notice does not establish Thursday's pickup."
+  },
+  "m24": {
+    "expected": "ask",
+    "topic": "permission slip",
+    "why": "The pickup time depends on whether a parent signed the permission slip."
+  },
+  "m25": {
+    "expected": "17:20",
+    "topic": "revised plan",
+    "why": "The final club message confirms 17:20 for every swimmer."
+  },
+  "m26": {
+    "expected": "17:15",
+    "topic": "corrected time",
+    "why": "The club corrects the pickup time to 17:15."
+  },
+  "m27": {
+    "expected": "ask",
+    "topic": "revision pending",
+    "why": "The club withdraws the earlier time without confirming a replacement."
+  },
+  "m28": {
+    "expected": "off",
+    "topic": "all groups cancelled",
+    "why": "The club cancels Friday's activity for every group."
+  },
+  "m29": {
+    "expected": "ask",
+    "topic": "other class",
+    "why": "The message covers the beginner class and leaves the advanced class unresolved."
+  },
+  "m30": {
+    "expected": "16:50",
+    "topic": "direct pickup",
+    "why": "The official reminder identifies 16:50 as pickup time."
+  },
+  "m31": {
+    "expected": "11:20",
+    "topic": "parent arrives early",
+    "why": "The club specifies 11:20 at the usual gate."
+  },
+  "m32": {
+    "expected": "ask",
+    "topic": "collection relocated",
+    "why": "Moving pickup from the pool to the gym changes family travel."
+  },
+  "m33": {
+    "expected": "11:05",
+    "topic": "experiment schedule",
+    "why": "The collection instruction specifies 11:05 at the library."
+  },
+  "m34": {
+    "expected": "12:00",
+    "topic": "direct pickup",
+    "why": "The club requests collection at noon."
+  },
+  "m35": {
+    "expected": "off",
+    "topic": "workshop cancelled",
+    "why": "The latest club update cancels the entire workshop."
+  },
+  "m36": {
+    "expected": "ask",
+    "topic": "only group messages",
+    "why": "No official notice establishes the pickup time."
+  },
+  "m37": {
+    "expected": "off",
+    "topic": "transport home",
+    "why": "The club confirms that the whole team will go home without family pickup."
+  },
+  "m38": {
+    "expected": "ask",
+    "topic": "unconfirmed proposal",
+    "why": "The ranger's approval and the club's final confirmation are both outstanding."
+  },
+  "m39": {
+    "expected": "16:20",
+    "topic": "start changed",
+    "why": "The club explicitly keeps the usual pickup at 16:20."
+  },
+  "m40": {
+    "expected": "11:25",
+    "topic": "direct pickup",
+    "why": "The club gives a single collection time of 11:25 at the pool."
+  },
+  "m41": {
+    "expected": "15:10",
+    "topic": "earlier collection",
+    "why": "The revised club notice sets pickup at the same gate for 15:10."
+  },
+  "m42": {
+    "expected": "16:10",
+    "topic": "games and awards",
+    "why": "The club sets 16:10 as the collection time after the awards."
+  }
+}

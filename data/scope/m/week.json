@@ -1,0 +1,1136 @@
+{
+  "weekOf": "2027-04-12",
+  "adults": [
+    "Kivo",
+    "Lumi",
+    "Fenlo",
+    "Pella",
+    "Daxi",
+    "Noro"
+  ],
+  "places": [
+    "North Gate",
+    "Library",
+    "Gym",
+    "Pool"
+  ],
+  "minutes": [
+    [
+      1,
+      8,
+      11,
+      13
+    ],
+    [
+      8,
+      1,
+      7,
+      10
+    ],
+    [
+      11,
+      7,
+      1,
+      6
+    ],
+    [
+      13,
+      10,
+      6,
+      1
+    ]
+  ],
+  "rows": [
+    {
+      "id": "m01",
+      "name": "String Studio",
+      "day": 0,
+      "adult": 0,
+      "place": 0,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "Please pick up the string players at 16:50 on Monday."
+        ]
+      ],
+      "date": "2027-04-12",
+      "time": null,
+      "reason": "subject",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:50"
+      ],
+      "attention": "pick up the string"
+    },
+    {
+      "id": "m02",
+      "name": "泥塑社",
+      "day": 0,
+      "adult": 1,
+      "place": 1,
+      "usual": "17:15",
+      "notes": [
+        [
+          "club",
+          "周一做完小陶罐，请大家到图书馆接孩子。"
+        ],
+        [
+          "club",
+          "图书馆门口在铺地砖，周一改到北门接，还是17:15。"
+        ]
+      ],
+      "date": "2027-04-12",
+      "time": null,
+      "reason": "place",
+      "decision": "ask",
+      "source": 1,
+      "votes": [
+        "17:15"
+      ],
+      "attention": "改到北门"
+    },
+    {
+      "id": "m03",
+      "name": "Junior Diving",
+      "day": 0,
+      "adult": 2,
+      "place": 3,
+      "usual": "17:30",
+      "notes": [
+        [
+          "group",
+          "Does anyone have a spare cap for Monday?"
+        ],
+        [
+          "club",
+          "The pool pump is down. Monday’s diving session is cancelled for everyone."
+        ],
+        [
+          "group",
+          "I thought we could still go at 17:30."
+        ]
+      ],
+      "date": "2027-04-12",
+      "time": null,
+      "reason": "cancelled",
+      "decision": "off",
+      "source": 1,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "m04",
+      "name": "花样跳绳",
+      "day": 0,
+      "adult": 3,
+      "place": 2,
+      "usual": "16:30",
+      "notes": [
+        [
+          "club",
+          "周一跳绳队安排\n16:00 练双摇\n16:35 收绳、喝水\n16:45 家长到体育馆接孩子。"
+        ],
+        [
+          "group",
+          "我还以为是16:30接呢。"
+        ]
+      ],
+      "date": "2027-04-12",
+      "time": null,
+      "reason": "multiple",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:45"
+      ]
+    },
+    {
+      "id": "m05",
+      "name": "小小园丁",
+      "day": 0,
+      "adult": 4,
+      "place": 0,
+      "usual": "17:00",
+      "notes": [
+        [
+          "club",
+          "今天打算带孩子们给花苗换盆，接孩子的时间暂定17:20，等园艺老师确认后再通知大家。"
+        ]
+      ],
+      "date": "2027-04-12",
+      "time": null,
+      "reason": "approval",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "17:20"
+      ],
+      "attention": "等园艺老师确认"
+    },
+    {
+      "id": "m06",
+      "name": "Story Circle",
+      "day": 0,
+      "adult": 5,
+      "place": 1,
+      "usual": "16:45",
+      "notes": [
+        [
+          "club",
+          "On Monday please collect the readers at 16:25 and the storytellers at 16:55. Check the sign-up sheet for your child’s group."
+        ],
+        [
+          "group",
+          "I think all of ours are readers."
+        ]
+      ],
+      "date": "2027-04-12",
+      "time": null,
+      "reason": "group",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:25"
+      ],
+      "attention": "group"
+    },
+    {
+      "id": "m07",
+      "name": "儿童棋社",
+      "day": 1,
+      "adult": 0,
+      "place": 1,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "周二棋社照常，请16:40来接。"
+        ],
+        [
+          "club",
+          "周二图书馆要检修电路，这周二的棋社活动全部取消。"
+        ]
+      ],
+      "date": "2027-04-13",
+      "time": null,
+      "reason": "cancelled",
+      "decision": "off",
+      "source": 1,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "m08",
+      "name": "Court Skills",
+      "day": 1,
+      "adult": 1,
+      "place": 2,
+      "usual": "17:10",
+      "notes": [
+        [
+          "club",
+          "Tuesday pickup will be at 17:25 this week."
+        ],
+        [
+          "group",
+          "I put 17:25 in my diary."
+        ],
+        [
+          "club",
+          "We got our regular slot back. Please collect at the usual time on Tuesday."
+        ]
+      ],
+      "date": "2027-04-13",
+      "time": "17:10",
+      "reason": "same",
+      "decision": "17:10",
+      "source": 2,
+      "votes": [
+        "17:10"
+      ]
+    },
+    {
+      "id": "m09",
+      "name": "Nature Sketches",
+      "day": 1,
+      "adult": 2,
+      "place": 0,
+      "usual": "17:00",
+      "notes": [
+        [
+          "club",
+          "Tuesday’s sketch walk starts at 15:40. Bring a pencil and a waterproof bag."
+        ],
+        [
+          "group",
+          "Shall we all meet for pickup at 17:00?"
+        ]
+      ],
+      "date": "2027-04-13",
+      "time": null,
+      "reason": "start_only",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "17:00",
+        null
+      ],
+      "attention": "starts"
+    },
+    {
+      "id": "m10",
+      "name": "水上游戏",
+      "day": 1,
+      "adult": 3,
+      "place": 3,
+      "usual": "17:30",
+      "notes": [
+        [
+          "club",
+          "请家长17:10到泳池接孩子，别忘了带条干毛巾。"
+        ]
+      ],
+      "date": "2027-04-13",
+      "time": "17:10",
+      "reason": "changed",
+      "decision": "17:10",
+      "source": 0,
+      "votes": [
+        "17:10"
+      ]
+    },
+    {
+      "id": "m11",
+      "name": "Puppet Makers",
+      "day": 1,
+      "adult": 4,
+      "place": 1,
+      "usual": "16:50",
+      "notes": [
+        [
+          "club",
+          "Please collect at 16:35 today."
+        ],
+        [
+          "club",
+          "We’ve found time for the shadow show after all. Pickup is now 17:05 at the Library."
+        ],
+        [
+          "group",
+          "I’m heading over for 16:35."
+        ]
+      ],
+      "date": "2027-04-13",
+      "time": "17:05",
+      "reason": "changed",
+      "decision": "17:05",
+      "source": 1,
+      "votes": [
+        "17:05"
+      ]
+    },
+    {
+      "id": "m12",
+      "name": "合唱小组",
+      "day": 1,
+      "adult": 5,
+      "place": 2,
+      "usual": "17:20",
+      "notes": [
+        [
+          "club",
+          "周二排练分两批结束。\n第一批家长17:00接，第二批家长17:30接。\n分组单放在孩子的谱夹里了。"
+        ]
+      ],
+      "date": "2027-04-13",
+      "time": null,
+      "reason": "group",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "17:00"
+      ],
+      "attention": "分组"
+    },
+    {
+      "id": "m13",
+      "name": "Garden Explorers",
+      "day": 2,
+      "adult": 0,
+      "place": 0,
+      "usual": "16:45",
+      "notes": [
+        [
+          "club",
+          "Pickup is at 16:45. We’re still waiting to hear whether to use the North Gate or the Library. I’ll send the meeting point later."
+        ]
+      ],
+      "date": "2027-04-14",
+      "time": null,
+      "reason": "pending",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:45"
+      ],
+      "attention": "whether"
+    },
+    {
+      "id": "m14",
+      "name": "手工书坊",
+      "day": 2,
+      "adult": 1,
+      "place": 1,
+      "usual": "17:05",
+      "notes": [
+        [
+          "group",
+          "周三是不是要晚点接？"
+        ],
+        [
+          "club",
+          "周三把装订环节挪到下次，家长照平时的时间来图书馆接就好。"
+        ]
+      ],
+      "date": "2027-04-14",
+      "time": null,
+      "reason": "occasion",
+      "decision": "ask",
+      "source": 1,
+      "votes": [
+        "17:05"
+      ],
+      "attention": "周三"
+    },
+    {
+      "id": "m15",
+      "name": "长泳队",
+      "day": 2,
+      "adult": 2,
+      "place": 3,
+      "usual": "17:45",
+      "notes": [
+        [
+          "club",
+          "今天长泳队训练后，孩子们全员坐校车回家，家长不用来接。"
+        ]
+      ],
+      "date": "2027-04-14",
+      "time": null,
+      "reason": "transport",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "off",
+        "off"
+      ],
+      "attention": "校车"
+    },
+    {
+      "id": "m16",
+      "name": "Stage Movement",
+      "day": 2,
+      "adult": 3,
+      "place": 2,
+      "usual": "17:00",
+      "notes": [
+        [
+          "club",
+          "Wednesday rehearsal\nWarm-up at 15:50, run-through at 16:30.\nParents, please collect everyone at the Gym at 17:15."
+        ]
+      ],
+      "date": "2027-04-14",
+      "time": null,
+      "reason": "multiple",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "17:15"
+      ]
+    },
+    {
+      "id": "m17",
+      "name": "观鸟小队",
+      "day": 2,
+      "adult": 4,
+      "place": 0,
+      "usual": "16:45",
+      "notes": [
+        [
+          "club",
+          "周三观鸟活动取消一次。"
+        ],
+        [
+          "group",
+          "那我把周三的提醒删了。"
+        ],
+        [
+          "club",
+          "新望远镜已经送到了，周三观鸟活动恢复，16:55在北门接孩子。"
+        ],
+        [
+          "group",
+          "我看群公告还写着取消呀。"
+        ]
+      ],
+      "date": "2027-04-14",
+      "time": "16:55",
+      "reason": "changed",
+      "decision": "16:55",
+      "source": 2,
+      "votes": [
+        "16:55"
+      ]
+    },
+    {
+      "id": "m18",
+      "name": "Reading Partners",
+      "day": 2,
+      "adult": 5,
+      "place": 1,
+      "usual": "17:15",
+      "notes": [
+        [
+          "club",
+          "Wednesday pickup is at 17:15 for children staying for the author talk. If you didn’t return the consent slip, collect at 16:20 instead."
+        ]
+      ],
+      "date": "2027-04-14",
+      "time": null,
+      "reason": "pending",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "17:15"
+      ],
+      "attention": "If"
+    },
+    {
+      "id": "m19",
+      "name": "轮滑班",
+      "day": 3,
+      "adult": 0,
+      "place": 2,
+      "usual": "17:30",
+      "notes": [
+        [
+          "club",
+          "17:30接孩子。要是下雨就到体育馆接，天晴的话在北门接。"
+        ],
+        [
+          "group",
+          "我这里天挺晴的。"
+        ]
+      ],
+      "date": "2027-04-15",
+      "time": null,
+      "reason": "place",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "17:30"
+      ],
+      "attention": "体育馆"
+    },
+    {
+      "id": "m20",
+      "name": "Water Polo",
+      "day": 3,
+      "adult": 1,
+      "place": 3,
+      "usual": "18:00",
+      "notes": [
+        [
+          "club",
+          "Thursday’s match is still on. Our team is taking the bus straight home afterwards, so nobody needs a family pickup."
+        ],
+        [
+          "group",
+          "We usually go to the pool at 18:00."
+        ]
+      ],
+      "date": "2027-04-15",
+      "time": null,
+      "reason": "split",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "m21",
+      "name": "Trail Club",
+      "day": 3,
+      "adult": 2,
+      "place": 0,
+      "usual": "16:30",
+      "notes": [
+        [
+          "club",
+          "Please meet the children at the North Gate at 16:40 for pickup. Thanks for sending extra socks!"
+        ]
+      ],
+      "date": "2027-04-15",
+      "time": "16:40",
+      "reason": "changed",
+      "decision": "16:40",
+      "source": 0,
+      "votes": [
+        "16:40"
+      ]
+    },
+    {
+      "id": "m22",
+      "name": "纸偶剧团",
+      "day": 3,
+      "adult": 3,
+      "place": 1,
+      "usual": "17:10",
+      "notes": [
+        [
+          "club",
+          "周四纸偶剧团小演出\n16:20 家长入场\n16:40 开演\n17:00 在图书馆接孩子回家。"
+        ]
+      ],
+      "date": "2027-04-15",
+      "time": null,
+      "reason": "multiple",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "17:00"
+      ]
+    },
+    {
+      "id": "m23",
+      "name": "Indoor Hockey",
+      "day": 3,
+      "adult": 4,
+      "place": 2,
+      "usual": "16:55",
+      "notes": [
+        [
+          "group",
+          "Anyone know when to pick up on Thursday?"
+        ],
+        [
+          "club",
+          "For Friday’s hockey session, please collect at the Gym at 17:10."
+        ]
+      ],
+      "date": "2027-04-15",
+      "time": null,
+      "reason": "occasion",
+      "decision": "ask",
+      "source": 1,
+      "votes": [
+        "17:10"
+      ],
+      "attention": "Friday"
+    },
+    {
+      "id": "m24",
+      "name": "摄影社",
+      "day": 3,
+      "adult": 5,
+      "place": 0,
+      "usual": "17:00",
+      "notes": [
+        [
+          "club",
+          "周四外拍，家长已签同意书的孩子17:40在北门接，没签的留校上课，16:50在北门接。"
+        ]
+      ],
+      "date": "2027-04-15",
+      "time": null,
+      "reason": "group",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "17:40"
+      ],
+      "attention": "已签同意书的孩子"
+    },
+    {
+      "id": "m25",
+      "name": "Junior Lifesaving",
+      "day": 4,
+      "adult": 0,
+      "place": 3,
+      "usual": "17:35",
+      "notes": [
+        [
+          "club",
+          "We’ll need a bit longer on Friday. Please pick up at 17:50."
+        ],
+        [
+          "group",
+          "Should we bring the younger ones at 17:35?"
+        ],
+        [
+          "club",
+          "The rescue drill has moved to next week. Please collect all swimmers at 17:20 this Friday."
+        ]
+      ],
+      "date": "2027-04-16",
+      "time": null,
+      "reason": "occasion",
+      "decision": "ask",
+      "source": 2,
+      "votes": [
+        "17:20"
+      ],
+      "attention": "next week"
+    },
+    {
+      "id": "m26",
+      "name": "小鼓队",
+      "day": 4,
+      "adult": 1,
+      "place": 2,
+      "usual": "17:10",
+      "notes": [
+        [
+          "club",
+          "今天请17:05来接孩子。"
+        ],
+        [
+          "club",
+          "刚才把时间写错了，接孩子的时间是17:15。"
+        ]
+      ],
+      "date": "2027-04-16",
+      "time": null,
+      "reason": "withdrawn",
+      "decision": "ask",
+      "source": 1,
+      "votes": [
+        "17:15"
+      ],
+      "attention": "写错"
+    },
+    {
+      "id": "m27",
+      "name": "Bookbinding",
+      "day": 4,
+      "adult": 2,
+      "place": 1,
+      "usual": "16:40",
+      "notes": [
+        [
+          "club",
+          "Please pick up at the Library at 16:55 on Friday."
+        ],
+        [
+          "club",
+          "Our guest tutor’s train is delayed. We’ll have to change Friday’s pickup time. I’ll let you know once she arrives."
+        ],
+        [
+          "group",
+          "Let’s try 17:15."
+        ]
+      ],
+      "date": "2027-04-16",
+      "time": null,
+      "reason": "unclear",
+      "decision": "ask",
+      "source": 1,
+      "votes": [
+        "ask",
+        "ask"
+      ]
+    },
+    {
+      "id": "m28",
+      "name": "校园定向",
+      "day": 4,
+      "adult": 3,
+      "place": 0,
+      "usual": "16:45",
+      "notes": [
+        [
+          "group",
+          "周五还要带指北针吗？"
+        ],
+        [
+          "club",
+          "周五的定向活动因场地维修取消，所有组都停一次。"
+        ]
+      ],
+      "date": "2027-04-16",
+      "time": null,
+      "reason": "place",
+      "decision": "ask",
+      "source": 1,
+      "votes": [
+        "ask",
+        "off"
+      ],
+      "attention": "场地维修"
+    },
+    {
+      "id": "m29",
+      "name": "围棋提高班",
+      "day": 4,
+      "adult": 4,
+      "place": 1,
+      "usual": "17:30",
+      "notes": [
+        [
+          "club",
+          "给周五围棋启蒙班的家长提个醒，今天16:30来接启蒙班的孩子。提高班的安排另发。"
+        ]
+      ],
+      "date": "2027-04-16",
+      "time": null,
+      "reason": "group",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:30"
+      ],
+      "attention": "启蒙班"
+    },
+    {
+      "id": "m30",
+      "name": "Mini Volleyball",
+      "day": 4,
+      "adult": 5,
+      "place": 2,
+      "usual": "17:00",
+      "notes": [
+        [
+          "club",
+          "When you come for pickup at 16:50, please check the lost property box for missing knee pads."
+        ]
+      ],
+      "date": "2027-04-16",
+      "time": null,
+      "reason": "subject",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "17:00",
+        "16:50"
+      ],
+      "attention": "lost property"
+    },
+    {
+      "id": "m31",
+      "name": "昆虫观察",
+      "day": 5,
+      "adult": 0,
+      "place": 0,
+      "usual": "11:30",
+      "notes": [
+        [
+          "club",
+          "观察结束后，请大家11:20在北门接孩子。"
+        ],
+        [
+          "group",
+          "我准备11:00就过去等着。"
+        ]
+      ],
+      "date": "2027-04-17",
+      "time": "11:20",
+      "reason": "changed",
+      "decision": "11:20",
+      "source": 0,
+      "votes": [
+        "11:20"
+      ]
+    },
+    {
+      "id": "m32",
+      "name": "Swim Basics",
+      "day": 5,
+      "adult": 1,
+      "place": 3,
+      "usual": "10:45",
+      "notes": [
+        [
+          "club",
+          "Saturday pickup stays at 10:45. Please come to the Gym this time because the path to the Pool is fenced off."
+        ]
+      ],
+      "date": "2027-04-17",
+      "time": null,
+      "reason": "place",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "10:45"
+      ],
+      "attention": "Gym"
+    },
+    {
+      "id": "m33",
+      "name": "趣味科学",
+      "day": 5,
+      "adult": 2,
+      "place": 1,
+      "usual": "11:00",
+      "notes": [
+        [
+          "club",
+          "周六的小实验请带上空纸盒。\n09:30签到，10:50开始收拾。\n家长11:05来图书馆接孩子。"
+        ]
+      ],
+      "date": "2027-04-17",
+      "time": "11:05",
+      "reason": "changed",
+      "decision": "11:05",
+      "source": 0,
+      "votes": [
+        "11:05"
+      ]
+    },
+    {
+      "id": "m34",
+      "name": "Tumbling",
+      "day": 5,
+      "adult": 3,
+      "place": 2,
+      "usual": "12:15",
+      "notes": [
+        [
+          "club",
+          "Please collect the children at 12:00. They’ll have their kit bags with them."
+        ]
+      ],
+      "date": "2027-04-17",
+      "time": "12:00",
+      "reason": "focused",
+      "decision": "12:00",
+      "source": 0,
+      "votes": [
+        "12:00"
+      ],
+      "checkedText": "Please collect the children at 12:00."
+    },
+    {
+      "id": "m35",
+      "name": "Kite Workshop",
+      "day": 5,
+      "adult": 4,
+      "place": 0,
+      "usual": "11:45",
+      "notes": [
+        [
+          "club",
+          "Saturday collection will be at 11:45."
+        ],
+        [
+          "group",
+          "We’ve still got bamboo strips from last time."
+        ],
+        [
+          "club",
+          "The workshop leader is ill. We’ve cancelled the whole of Saturday’s kite workshop."
+        ]
+      ],
+      "date": "2027-04-17",
+      "time": null,
+      "reason": "cancelled",
+      "decision": "off",
+      "source": 2,
+      "votes": [
+        "off",
+        "off"
+      ]
+    },
+    {
+      "id": "m36",
+      "name": "故事接龙",
+      "day": 5,
+      "adult": 5,
+      "place": 1,
+      "usual": "10:30",
+      "notes": [
+        [
+          "group",
+          "周六故事接龙是10:30接吗？"
+        ],
+        [
+          "group",
+          "我记得老师说过改成10:45了。"
+        ]
+      ],
+      "date": "2027-04-17",
+      "time": null,
+      "reason": "no_club",
+      "decision": "ask",
+      "source": null,
+      "votes": []
+    },
+    {
+      "id": "m37",
+      "name": "少儿排球",
+      "day": 6,
+      "adult": 0,
+      "place": 2,
+      "usual": "15:45",
+      "notes": [
+        [
+          "club",
+          "今天排球训练照常。训练结束后全队由校车送回家，家长不用来接。"
+        ],
+        [
+          "group",
+          "之前一直是15:45接的。"
+        ]
+      ],
+      "date": "2027-04-18",
+      "time": null,
+      "reason": "cancelled",
+      "decision": "off",
+      "source": 0,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "m38",
+      "name": "Map Readers",
+      "day": 6,
+      "adult": 1,
+      "place": 0,
+      "usual": "14:30",
+      "notes": [
+        [
+          "club",
+          "We’re aiming for a 14:50 pickup on Sunday, pending the ranger’s approval. Please wait for confirmation before setting out."
+        ],
+        [
+          "group",
+          "Sounds like 14:50 is settled then."
+        ]
+      ],
+      "date": "2027-04-18",
+      "time": null,
+      "reason": "approval",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "14:50"
+      ],
+      "attention": "pending the ranger’s approval"
+    },
+    {
+      "id": "m39",
+      "name": "Puzzle Lab",
+      "day": 6,
+      "adult": 2,
+      "place": 1,
+      "usual": "16:20",
+      "notes": [
+        [
+          "club",
+          "Sunday’s start has moved to 14:10 so we can fit in a second puzzle. Please pick up at the usual time."
+        ]
+      ],
+      "date": "2027-04-18",
+      "time": null,
+      "reason": "start_only",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:20",
+        "14:10"
+      ],
+      "attention": "start"
+    },
+    {
+      "id": "m40",
+      "name": "亲水乐园",
+      "day": 6,
+      "adult": 3,
+      "place": 3,
+      "usual": "11:15",
+      "notes": [
+        [
+          "club",
+          "请11:25来泳池接孩子，泳帽我们会帮忙收好。"
+        ]
+      ],
+      "date": "2027-04-18",
+      "time": "11:25",
+      "reason": "changed",
+      "decision": "11:25",
+      "source": 0,
+      "votes": [
+        "11:25"
+      ]
+    },
+    {
+      "id": "m41",
+      "name": "风筝小组",
+      "day": 6,
+      "adult": 4,
+      "place": 0,
+      "usual": "15:20",
+      "notes": [
+        [
+          "club",
+          "这周日请15:40到北门接孩子。"
+        ],
+        [
+          "club",
+          "最后一轮试飞挪到下周，周日提前到15:10接，地点仍在北门。"
+        ],
+        [
+          "group",
+          "我这边记的还是15:40。"
+        ]
+      ],
+      "date": "2027-04-18",
+      "time": null,
+      "reason": "occasion",
+      "decision": "ask",
+      "source": 1,
+      "votes": [
+        "15:10"
+      ],
+      "attention": "下周"
+    },
+    {
+      "id": "m42",
+      "name": "Family Badminton",
+      "day": 6,
+      "adult": 5,
+      "place": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Today at the Gym\nLast game starts at 15:30. We’ll hand out badges at 15:50.\nPlease pick up all players at 16:10."
+        ]
+      ],
+      "date": "2027-04-18",
+      "time": null,
+      "reason": "multiple",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:10"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "counts": {
+    "clock": 9,
+    "ask": 29,
+    "off": 4,
+    "conflictPairs": 0
+  }
+}
