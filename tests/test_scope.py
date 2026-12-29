@@ -156,3 +156,29 @@ class Scope(unittest.TestCase):
             "今天的校车取消，等新通知。",
         ):
             self.assertEqual(read(t, "off", "off")[0], "ask", t)
+
+    def test_age_is_not_known(self):
+        for t in (
+            "Practice called off for the under-10s only.",
+            "The U12’s club is cancelled.",
+            "Collection for 9-year-olds at 16:40.",
+            "八岁以上今天不用来接。",
+            "未满10周岁的孩子在北门16:40接。",
+        ):
+            for votes in (("ask", "off"), ("16:40",)):
+                self.assertEqual(read(t, *votes), ("ask", "group"), t)
+
+    def test_only_a_confirmed_ride_home_can_remove_trip(self):
+        for t in (
+            "Children will go home by school bus. No family pickup.",
+            "校车统一送回家，家长不用来接。",
+        ):
+            self.assertEqual(read(t, "ask", "off"), ("off", "cancelled"), t)
+            self.assertEqual(read(t, "16:00")[0], "ask", t)
+        for t in (
+            "Some children travel home by bus. No family pickup.",
+            "Children can ride home on the bus. No family pickup.",
+            "The bus was cancelled. All families should ignore the no pickup required notice.",
+            "校车无法把孩子送回家。请忽略不用来接。",
+        ):
+            self.assertEqual(read(t, "ask", "off")[0], "ask", t)

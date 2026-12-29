@@ -141,10 +141,12 @@ LANDMARK = re.compile(
 )
 SUBSET = re.compile(
     r"\b(?:groups?|teams?|grades?|cohorts?|squads?|juniors?|seniors?|beginners?|"
-    r"advanced|varsity|kindergarten|under[- ]?\d+|u[- ]?\d{1,2}|years? \d+|"
+    r"advanced|varsity|kindergarten|(?:under|over|u)[- ]?\d{1,2}(?:['’]?s)?|years? \d+|"
+    r"ages? \d{1,2}|aged \d{1,2}|\d{1,2}[- ]year[- ]olds?|"
     r"(?:class|section|lane|bus|route) (?:[a-z]|\d{1,2})|except|only for|all others|everyone else|other families|children with|students with|those (?:with|who)|walkers|riders|bus riders|remaining children)\b"
     r"|(?:[甲乙丙丁一二三四五六七八九十上下大小高中低初高红橙黄绿蓝紫黑白单双快慢新老\dA-Z]|"
     r"基础|进阶|提高|竞赛|新手|初级|高级|周末|启蒙|实验|校)(?:年级|班|组|队|段)"
+    r"|(?:[一二三四五六七八九十\d]+周?岁|低龄|幼儿|学龄前|未满|年龄段)"
     r"|分组|分批|分场|分别接|分时段|分年级|走读|寄宿生|其余家长|其他家长|年级|仅限|只限|除外|其余|其他同学|其他孩子|留校生|走读生",
     re.I,
 )
@@ -577,13 +579,16 @@ def evaluate(activity, record, place, raw_text, text, slots):
             not slots
             and no_family
             and not negative
+            and not SERVICE_OFF.search(text)
+            and not SUBSET.search(ALL_GROUPS.sub("", text))
             and re.search(
-                r"\b(?:all|every) (?:families|parents?|guardians?|students?|children)\b|所有家长|全体家长",
+                r"\b(?:all|every) (?:families|parents?|guardians?|students?|children)\b|所有家长|全体家长"
+                r"|\bwill (?:travel|go|ride|be taken|be brought|be driven|take (?:the )?(?:children|students|kids)) (?:directly )?home\b|(?:孩子|学生|统一|直接).{0,5}送回家",
                 text,
                 re.I,
             )
             and not re.search(
-                r"\b(?:except|instead|but|not|unless)\b|除外|但是|不过|改由|仍需|还要",
+                r"\b(?:except|instead|but|not|unless|some|only|can|may|could|optional|failed|unable|ignore|disregard|previous|used to|excluding)\b|除外|但是|不过|改由|仍需|还要|部分|仅|可以|可选|自愿|不能|无法|未能|忽略|原计划|原定",
                 text,
                 re.I,
             )

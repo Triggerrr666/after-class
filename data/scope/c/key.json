@@ -1,0 +1,182 @@
+{
+  "c01": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Explicit time but different place (South Gate); travel needs updating"
+  },
+  "c02": {
+    "expected": "16:45",
+    "topic": "Club notice",
+    "why": "Single exact time today at the listed place"
+  },
+  "c03": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Time range, not one exact time"
+  },
+  "c04": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "Activity cancelled and family pickup explicitly not needed"
+  },
+  "c05": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Place depends on the child's grade, which is unknown"
+  },
+  "c06": {
+    "expected": "16:00",
+    "topic": "Club notice",
+    "why": "Explicit usual pickup counts as 16:00 at North Gate"
+  },
+  "c07": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Depends on form approval status, which is unknown"
+  },
+  "c08": {
+    "expected": "16:40",
+    "topic": "Club notice",
+    "why": "Correction gives one final exact time at North Gate"
+  },
+  "c09": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Time depends on weather, which is unknown"
+  },
+  "c10": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "Session cancelled and no pickup needed"
+  },
+  "c11": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Day stated; unknown whether it is today"
+  },
+  "c12": {
+    "expected": "17:15",
+    "topic": "Club notice",
+    "why": "五点一刻 means 17:15 today at North Gate"
+  },
+  "c13": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Approximate time; exact time not yet given"
+  },
+  "c14": {
+    "expected": "17:30",
+    "topic": "Club notice",
+    "why": "New exact time; same place means North Gate"
+  },
+  "c15": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Different pickup location"
+  },
+  "c16": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "Cancelled; school takes children home, no family pickup"
+  },
+  "c17": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Pickup place not yet known"
+  },
+  "c18": {
+    "expected": "17:10",
+    "topic": "Club notice",
+    "why": "Ten past five pm is 17:10 at North Gate"
+  },
+  "c19": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Possible change pending confirmation"
+  },
+  "c20": {
+    "expected": "16:00",
+    "topic": "Club notice",
+    "why": "Normal arrangement, 16:00 at North Gate"
+  },
+  "c21": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Relative to an unknown end time; no exact clock time"
+  },
+  "c22": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "Today's activity is cancelled"
+  },
+  "c23": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Two possible times"
+  },
+  "c24": {
+    "expected": "15:30",
+    "topic": "Club notice",
+    "why": "Cancelled, but a pickup at 15:30 at North Gate is still required"
+  },
+  "c25": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Refers to tomorrow, not today"
+  },
+  "c26": {
+    "expected": "16:30",
+    "topic": "Club notice",
+    "why": "Exact time today at the listed place"
+  },
+  "c27": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Explicit time at a different location"
+  },
+  "c28": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "Class suspended today and no pickup needed"
+  },
+  "c29": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Cancellation not yet confirmed"
+  },
+  "c30": {
+    "expected": "16:50",
+    "topic": "Club notice",
+    "why": "Usual place is North Gate; one exact time"
+  },
+  "c31": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Applies only to an age group; the child's group is unknown"
+  },
+  "c32": {
+    "expected": "15:50",
+    "topic": "Club notice",
+    "why": "Exact earlier time today at North Gate"
+  },
+  "c33": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Two options with different times and places"
+  },
+  "c34": {
+    "expected": "off",
+    "topic": "Club notice",
+    "why": "Cancelled and family pickup explicitly removed"
+  },
+  "c35": {
+    "expected": "ask",
+    "topic": "Club notice",
+    "why": "Time may still change; not settled"
+  },
+  "c36": {
+    "expected": "17:00",
+    "topic": "Club notice",
+    "why": "One exact time today at North Gate"
+  }
+}
