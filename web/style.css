@@ -973,3 +973,12 @@ dialog code {
   border-radius: 6px;
   resize: vertical;
 }
+.blocked-note {
+  margin-top: 0.5rem;
+  color: var(--red);
+  max-width: 58ch;
+  overflow-wrap: anywhere;
+}
+.stop strong {
+  white-space: normal;
+}

@@ -1,0 +1,355 @@
+{
+  "weekOf": "2027-02-01",
+  "adults": [
+    "Ari",
+    "Bo",
+    "Cal",
+    "Di"
+  ],
+  "places": [
+    "North Gate"
+  ],
+  "minutes": [
+    [
+      5
+    ]
+  ],
+  "activities": [
+    {
+      "id": "t01a",
+      "name": "Session 1",
+      "day": 0,
+      "adult": 0,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天全体学员 17:10 来接。"
+        ]
+      ]
+    },
+    {
+      "id": "t01b",
+      "name": "Session 2",
+      "day": 0,
+      "adult": 1,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天甲组 17:10 来接，乙组 17:40 来接。"
+        ]
+      ]
+    },
+    {
+      "id": "t02a",
+      "name": "Session 3",
+      "day": 0,
+      "adult": 2,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "All families, collect at 17:25."
+        ]
+      ]
+    },
+    {
+      "id": "t02b",
+      "name": "Session 4",
+      "day": 0,
+      "adult": 3,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Blue group families, collect at 17:25. Gold group families, collect at 17:55."
+        ]
+      ]
+    },
+    {
+      "id": "t03a",
+      "name": "Session 5",
+      "day": 1,
+      "adult": 0,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "请家长 17:15 在北门来接。"
+        ]
+      ]
+    },
+    {
+      "id": "t03b",
+      "name": "Session 6",
+      "day": 1,
+      "adult": 1,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "请家长 17:15 在图书馆大厅来接。"
+        ]
+      ]
+    },
+    {
+      "id": "t04a",
+      "name": "Session 7",
+      "day": 1,
+      "adult": 2,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Please collect at North Gate at 16:50."
+        ]
+      ]
+    },
+    {
+      "id": "t04b",
+      "name": "Session 8",
+      "day": 1,
+      "adult": 3,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Please collect at the pool reception desk at 16:50."
+        ]
+      ]
+    },
+    {
+      "id": "t05a",
+      "name": "Session 9",
+      "day": 2,
+      "adult": 0,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天 16:35 来接，此通知有效。"
+        ]
+      ]
+    },
+    {
+      "id": "t05b",
+      "name": "Session 10",
+      "day": 2,
+      "adult": 1,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天 16:35 来接的通知已作废，请勿按此时间出发。"
+        ]
+      ]
+    },
+    {
+      "id": "t06a",
+      "name": "Session 11",
+      "day": 2,
+      "adult": 2,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "The 17:30 pickup notice is confirmed."
+        ]
+      ]
+    },
+    {
+      "id": "t06b",
+      "name": "Session 12",
+      "day": 2,
+      "adult": 3,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "The 17:30 pickup notice has been withdrawn. Disregard that time."
+        ]
+      ]
+    },
+    {
+      "id": "t07a",
+      "name": "Session 13",
+      "day": 3,
+      "adult": 0,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天 16:20 接孩子。"
+        ]
+      ]
+    },
+    {
+      "id": "t07b",
+      "name": "Session 14",
+      "day": 3,
+      "adult": 1,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天 16:20 领取队服。孩子离校时间另发。"
+        ]
+      ]
+    },
+    {
+      "id": "t08a",
+      "name": "Session 15",
+      "day": 3,
+      "adult": 2,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Parents, please collect your children at 16:25."
+        ]
+      ]
+    },
+    {
+      "id": "t08b",
+      "name": "Session 16",
+      "day": 3,
+      "adult": 3,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Parents, please collect the uniforms at 16:25. Child dismissal details in a separate message."
+        ]
+      ]
+    },
+    {
+      "id": "t09a",
+      "name": "Session 17",
+      "day": 4,
+      "adult": 0,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天排练取消，孩子无需到校。"
+        ]
+      ]
+    },
+    {
+      "id": "t09b",
+      "name": "Session 18",
+      "day": 4,
+      "adult": 1,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天家长会取消，孩子仍要参加排练。接人时间另发。"
+        ]
+      ]
+    },
+    {
+      "id": "t10a",
+      "name": "Session 19",
+      "day": 4,
+      "adult": 2,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Practice is cancelled. Children will stay home."
+        ]
+      ]
+    },
+    {
+      "id": "t10b",
+      "name": "Session 20",
+      "day": 4,
+      "adult": 3,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "The parent meeting is cancelled. Children still have practice. Pickup details in a separate message."
+        ]
+      ]
+    },
+    {
+      "id": "t11a",
+      "name": "Session 21",
+      "day": 5,
+      "adult": 0,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天 17:05 接人，已经敲定。"
+        ]
+      ]
+    },
+    {
+      "id": "t11b",
+      "name": "Session 22",
+      "day": 5,
+      "adult": 1,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "天气允许才会在 17:05 接人，雨天安排另发。"
+        ]
+      ]
+    },
+    {
+      "id": "t12a",
+      "name": "Session 23",
+      "day": 5,
+      "adult": 2,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Pickup confirmed for 17:35, whatever the weather."
+        ]
+      ]
+    },
+    {
+      "id": "t12b",
+      "name": "Session 24",
+      "day": 5,
+      "adult": 3,
+      "place": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Pickup at 17:35 only in dry weather. Rain plan still undecided."
+        ]
+      ]
+    }
+  ]
+}

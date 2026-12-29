@@ -1,0 +1,1035 @@
+{
+  "weekOf": "2027-02-08",
+  "adults": [
+    "Ari",
+    "Bo",
+    "Cal",
+    "Di",
+    "Eli",
+    "Fay"
+  ],
+  "places": [
+    "North Gate"
+  ],
+  "minutes": [
+    [
+      5
+    ]
+  ],
+  "rows": [
+    {
+      "id": "a01",
+      "name": "Club 1",
+      "day": 0,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "回执单上写的16:55印错了，今天请15:55接孩子。"
+        ]
+      ],
+      "date": "2027-02-08",
+      "time": null,
+      "reason": "multiple",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "15:55"
+      ]
+    },
+    {
+      "id": "a02",
+      "name": "Club 2",
+      "day": 0,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天下课后老师统一带孩子去晚托班，家长不用来接。"
+        ]
+      ],
+      "date": "2027-02-08",
+      "time": null,
+      "reason": "cancelled",
+      "decision": "off",
+      "source": 0,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "a03",
+      "name": "Club 3",
+      "day": 0,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Green badges, pickup at 16:10. Blue badges, pickup at 16:40. Please have badges ready."
+        ]
+      ],
+      "date": "2027-02-08",
+      "time": null,
+      "reason": "multiple",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:10"
+      ]
+    },
+    {
+      "id": "a04",
+      "name": "Club 4",
+      "day": 0,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "If it rains, collect at 15:50. Otherwise, pickup at 16:20."
+        ],
+        [
+          "group",
+          "Sunny here, so I'll go at 16:20."
+        ]
+      ],
+      "date": "2027-02-08",
+      "time": null,
+      "reason": "pending",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:20"
+      ]
+    },
+    {
+      "id": "a05",
+      "name": "Club 5",
+      "day": 0,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Loan instruments are ready for pickup at 15:40. Bring a case if you have one."
+        ]
+      ],
+      "date": "2027-02-08",
+      "time": null,
+      "reason": "pending",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "15:40"
+      ]
+    },
+    {
+      "id": "a06",
+      "name": "Club 6",
+      "day": 0,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "预警已经解除，今天正常上课。请家长16:20准时接孩子。"
+        ]
+      ],
+      "date": "2027-02-08",
+      "time": null,
+      "reason": "start_only",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:20"
+      ]
+    },
+    {
+      "id": "a07",
+      "name": "Club 7",
+      "day": 1,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "两队都在16:25接孩子。红队在北门，白队在西门，请家长看清队别。"
+        ]
+      ],
+      "date": "2027-02-09",
+      "time": null,
+      "reason": "place",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:25"
+      ]
+    },
+    {
+      "id": "a08",
+      "name": "Club 8",
+      "day": 1,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "We're cancelling club today."
+        ],
+        [
+          "club",
+          "Good news, we've found a room. Club is back on and pickup is at 16:15."
+        ],
+        [
+          "group",
+          "I still have the cancellation on my calendar."
+        ]
+      ],
+      "date": "2027-02-09",
+      "time": "16:15",
+      "reason": "changed",
+      "decision": "16:15",
+      "source": 1,
+      "votes": [
+        "16:15"
+      ]
+    },
+    {
+      "id": "a09",
+      "name": "Club 9",
+      "day": 1,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天场地检修，社团暂停一天，孩子们今天不上社团课。"
+        ],
+        [
+          "group",
+          "不是说16:00来接吗？"
+        ]
+      ],
+      "date": "2027-02-09",
+      "time": null,
+      "reason": "split",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "a10",
+      "name": "Club 10",
+      "day": 1,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Staff training today. All after-school clubs are cancelled, including ours."
+        ]
+      ],
+      "date": "2027-02-09",
+      "time": null,
+      "reason": "cancelled",
+      "decision": "off",
+      "source": 0,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "a11",
+      "name": "Club 11",
+      "day": 1,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天上课改到二楼画室。记得给孩子带围裙。"
+        ]
+      ],
+      "date": "2027-02-09",
+      "time": null,
+      "reason": "place",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "a12",
+      "name": "Club 12",
+      "day": 1,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "It's an open studio today. Collect your child whenever suits you between 15:45 and 16:30."
+        ]
+      ],
+      "date": "2027-02-09",
+      "time": null,
+      "reason": "window",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "15:45"
+      ],
+      "window": [
+        "15:45",
+        "16:30"
+      ]
+    },
+    {
+      "id": "a13",
+      "name": "Club 13",
+      "day": 2,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天只取消加练，社团课正常上。请各位家长16:30来接孩子。"
+        ]
+      ],
+      "date": "2027-02-10",
+      "time": null,
+      "reason": "unclear",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:30"
+      ]
+    },
+    {
+      "id": "a14",
+      "name": "Club 14",
+      "day": 2,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "The show starts at 16:10. If you can't stay to watch, that's fine. Pickup for everyone is at 16:45."
+        ]
+      ],
+      "date": "2027-02-10",
+      "time": null,
+      "reason": "pending",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:45"
+      ]
+    },
+    {
+      "id": "a15",
+      "name": "Club 15",
+      "day": 2,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "比赛要用场地，今天的社团活动不办了。已经报名的同学也不用来。"
+        ]
+      ],
+      "date": "2027-02-10",
+      "time": null,
+      "reason": "split",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "a16",
+      "name": "Club 16",
+      "day": 2,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Green badges, pickup at 16:10. Blue badges, pickup at 16:10 too. Please have badges ready."
+        ]
+      ],
+      "date": "2027-02-10",
+      "time": "16:10",
+      "reason": "changed",
+      "decision": "16:10",
+      "source": 0,
+      "votes": [
+        "16:10"
+      ]
+    },
+    {
+      "id": "a17",
+      "name": "Club 17",
+      "day": 2,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Pick up at 16:20 today."
+        ],
+        [
+          "club",
+          "The hall has flooded. We've called off today's club session."
+        ]
+      ],
+      "date": "2027-02-10",
+      "time": null,
+      "reason": "split",
+      "decision": "ask",
+      "source": 1,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "a18",
+      "name": "Club 18",
+      "day": 2,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "原定的家长会取消。孩子们15:30开始排练，结束时间待定。"
+        ]
+      ],
+      "date": "2027-02-10",
+      "time": null,
+      "reason": "pending",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "ask",
+        "ask"
+      ]
+    },
+    {
+      "id": "a19",
+      "name": "Club 19",
+      "day": 3,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天社团课和加练都取消，家长不用过来接了。"
+        ]
+      ],
+      "date": "2027-02-11",
+      "time": null,
+      "reason": "cancelled",
+      "decision": "off",
+      "source": 0,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "a20",
+      "name": "Club 20",
+      "day": 3,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "North Gate is being painted. Please collect all children at South Gate at 16:05 today."
+        ]
+      ],
+      "date": "2027-02-11",
+      "time": null,
+      "reason": "place",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:05"
+      ]
+    },
+    {
+      "id": "a21",
+      "name": "Club 21",
+      "day": 3,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "小班的家长请在15:40来接。大班的接送安排稍后发。"
+        ]
+      ],
+      "date": "2027-02-11",
+      "time": null,
+      "reason": "group",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "15:40"
+      ]
+    },
+    {
+      "id": "a22",
+      "name": "Club 22",
+      "day": 3,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Pickup will be at 16:30."
+        ],
+        [
+          "club",
+          "Today's club is cancelled as our instructor is off sick."
+        ],
+        [
+          "group",
+          "I heard a substitute is coming. See you at 16:30!"
+        ]
+      ],
+      "date": "2027-02-11",
+      "time": null,
+      "reason": "cancelled",
+      "decision": "off",
+      "source": 1,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "a23",
+      "name": "Club 23",
+      "day": 3,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "两队都在16:25接孩子。红队和白队今天统一在北门集合等家长。"
+        ]
+      ],
+      "date": "2027-02-11",
+      "time": null,
+      "reason": "group",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:25"
+      ]
+    },
+    {
+      "id": "a24",
+      "name": "Club 24",
+      "day": 3,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天接孩子的时间是16:10。"
+        ],
+        [
+          "group",
+          "老师说可能要改到17:00。"
+        ],
+        [
+          "club",
+          "时间定了，全体家长16:50来接孩子。"
+        ],
+        [
+          "group",
+          "我还以为是16:10呢。"
+        ]
+      ],
+      "date": "2027-02-11",
+      "time": "16:50",
+      "reason": "changed",
+      "decision": "16:50",
+      "source": 2,
+      "votes": [
+        "16:50"
+      ]
+    },
+    {
+      "id": "a25",
+      "name": "Club 25",
+      "day": 4,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "If it rains, collect at 15:50. Otherwise, pickup at 16:20."
+        ],
+        [
+          "club",
+          "We've checked the pitch and we're going ahead outdoors. Pickup is confirmed for 16:20."
+        ]
+      ],
+      "date": "2027-02-12",
+      "time": "16:20",
+      "reason": "changed",
+      "decision": "16:20",
+      "source": 1,
+      "votes": [
+        "16:20"
+      ]
+    },
+    {
+      "id": "a26",
+      "name": "Club 26",
+      "day": 4,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Our volunteers will walk every child home after club. No family pickup is needed today."
+        ]
+      ],
+      "date": "2027-02-12",
+      "time": null,
+      "reason": "split",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "a27",
+      "name": "Club 27",
+      "day": 4,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "The museum bus has been cancelled. Club will run at school instead. We'll send pickup details shortly."
+        ]
+      ],
+      "date": "2027-02-12",
+      "time": null,
+      "reason": "transport",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "ask",
+        "ask"
+      ]
+    },
+    {
+      "id": "a28",
+      "name": "Club 28",
+      "day": 4,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "因场馆临时停电，今天的社团活动取消。给大家添麻烦了。"
+        ]
+      ],
+      "date": "2027-02-12",
+      "time": null,
+      "reason": "cancelled",
+      "decision": "off",
+      "source": 0,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "a29",
+      "name": "Club 29",
+      "day": 4,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "The museum bus has been cancelled. Club will run at school instead. Pick the kids up at 16:25."
+        ]
+      ],
+      "date": "2027-02-12",
+      "time": null,
+      "reason": "transport",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:25"
+      ]
+    },
+    {
+      "id": "a30",
+      "name": "Club 30",
+      "day": 4,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "group",
+          "这周照常接吧？"
+        ],
+        [
+          "club",
+          "老师请假，这周的社团课停一次，下周见！"
+        ]
+      ],
+      "date": "2027-02-12",
+      "time": null,
+      "reason": "occasion",
+      "decision": "ask",
+      "source": 1,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "a31",
+      "name": "Club 31",
+      "day": 5,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "帮忙布展的家长15:20到就行。所有孩子还是按平时的时间接。"
+        ]
+      ],
+      "date": "2027-02-13",
+      "time": "15:20",
+      "reason": "changed",
+      "decision": "15:20",
+      "source": 0,
+      "votes": [
+        "16:00",
+        "15:20"
+      ]
+    },
+    {
+      "id": "a32",
+      "name": "Club 32",
+      "day": 5,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Team photo at 15:15. Come for pickup at the usual time, please."
+        ],
+        [
+          "group",
+          "Does that mean they come out at 15:15?"
+        ]
+      ],
+      "date": "2027-02-13",
+      "time": null,
+      "reason": "group",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:00",
+        null
+      ]
+    },
+    {
+      "id": "a33",
+      "name": "Club 33",
+      "day": 5,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Today's workshop has been moved to next week. There'll be no club today."
+        ]
+      ],
+      "date": "2027-02-13",
+      "time": null,
+      "reason": "occasion",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "a34",
+      "name": "Club 34",
+      "day": 5,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "如果大风预警解除，大家16:20来接孩子。预警没解除就停课。等学校通知。"
+        ]
+      ],
+      "date": "2027-02-13",
+      "time": null,
+      "reason": "condition",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:20"
+      ]
+    },
+    {
+      "id": "a35",
+      "name": "Club 35",
+      "day": 5,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天上课改到二楼画室，接孩子的时间和地点都照旧。"
+        ]
+      ],
+      "date": "2027-02-13",
+      "time": null,
+      "reason": "place",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:00"
+      ]
+    },
+    {
+      "id": "a36",
+      "name": "Club 36",
+      "day": 5,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Staff will use South Gate during painting. Families, collect your children at North Gate at 16:05."
+        ]
+      ],
+      "date": "2027-02-13",
+      "time": null,
+      "reason": "place",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:05"
+      ]
+    },
+    {
+      "id": "a37",
+      "name": "Club 37",
+      "day": 6,
+      "place": 0,
+      "adult": 0,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "All club members are staying for the overnight camp. There is no parent pickup today."
+        ]
+      ],
+      "date": "2027-02-14",
+      "time": null,
+      "reason": "split",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "ask",
+        "off"
+      ]
+    },
+    {
+      "id": "a38",
+      "name": "Club 38",
+      "day": 6,
+      "place": 0,
+      "adult": 1,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Correction to the flyer. Pickup is at 16:35, not 16:15. Sorry for the mix-up!"
+        ]
+      ],
+      "date": "2027-02-14",
+      "time": "16:35",
+      "reason": "changed",
+      "decision": "16:35",
+      "source": 0,
+      "votes": [
+        "16:35"
+      ]
+    },
+    {
+      "id": "a39",
+      "name": "Club 39",
+      "day": 6,
+      "place": 0,
+      "adult": 2,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "Please collect at 16:55."
+        ],
+        [
+          "club",
+          "Please ignore the pickup time we just sent. We'll confirm it once the coach calls."
+        ],
+        [
+          "group",
+          "I think 16:55 is still right."
+        ]
+      ],
+      "date": "2027-02-14",
+      "time": null,
+      "reason": "unclear",
+      "decision": "ask",
+      "source": 1,
+      "votes": [
+        "ask",
+        "ask"
+      ]
+    },
+    {
+      "id": "a40",
+      "name": "Club 40",
+      "day": 6,
+      "place": 0,
+      "adult": 3,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天可能要晚一点，估计16:35左右能接，先别出门，等我确认。"
+        ]
+      ],
+      "date": "2027-02-14",
+      "time": null,
+      "reason": "approval",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:35"
+      ]
+    },
+    {
+      "id": "a41",
+      "name": "Club 41",
+      "day": 6,
+      "place": 0,
+      "adult": 4,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "16:15下课，孩子们还要换衣服。请家长16:40来接。"
+        ]
+      ],
+      "date": "2027-02-14",
+      "time": null,
+      "reason": "multiple",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:40"
+      ]
+    },
+    {
+      "id": "a42",
+      "name": "Club 42",
+      "day": 6,
+      "place": 0,
+      "adult": 5,
+      "usual": "16:00",
+      "notes": [
+        [
+          "club",
+          "今天请家长15:10带孩子到北门签到，别忘了带水杯。"
+        ]
+      ],
+      "date": "2027-02-14",
+      "time": null,
+      "reason": "start_only",
+      "decision": "ask",
+      "source": 0,
+      "votes": [
+        "16:00",
+        "15:10"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "counts": {
+    "clock": 6,
+    "ask": 31,
+    "off": 5,
+    "conflictPairs": 0
+  }
+}

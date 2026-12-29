@@ -98,7 +98,7 @@ def place_mismatch(text, place):
         NEW_PLACE.search(text)
         or PLACE_CONTRAST.search(text)
         or len(mentioned) > 1
-        or (mentioned and expected and mentioned != expected)
+        or (mentioned and mentioned != expected)
     )
 
 
@@ -106,7 +106,7 @@ VEHICLE = re.compile(
     r"\b(?:bus|shuttle|van|transport|coach service)\b|班车|接驳车|校车|巴士", re.I
 )
 SERVICE_OFF = re.compile(
-    r"(?:^|[.!,:，。！：;；])\s*(?:(?:the )?(?:school )?(?:bus|shuttle|van|transport)"
+    r"(?:^|[.!,:，。！：;；])\s*(?:(?:the )?(?:(?:school|museum|club|team|return) )?(?:bus|shuttle|van|transport)"
     r"(?: service)? (?:is |was |has been )?cancel(?:led|ed)\b"
     r"|(?:今日|今天)?(?:班车|接驳车|校车|巴士)(?:服务)?(?:今天|今日)?(?:已|将)?(?:取消|停运|停开))"
     r"(?=$|[.!,:，。！：;；])",
@@ -115,6 +115,7 @@ SERVICE_OFF = re.compile(
 FAMILY_CLOCK = re.compile(
     rf"\b(?:parents?|guardians?|families)\s+(?:must |please |should |need to )?"
     rf"(?:collect|pick up)(?: (?:the |your )?(?:kids|children|students|child|them))? at {SPAN}(?!\d)"
+    rf"|\b(?:please )?pick (?:the |your )?(?:kids|children|child|students) up at {SPAN}(?!\d)"
     rf"|(?:请)?家长(?:请|务必)?(?:于|在)?\s*{SPAN}\s*(?:自行|亲自)?(?:来接|接人|接走|接孩子)",
     re.I,
 )
@@ -193,13 +194,134 @@ CANCELLABLE = re.compile(
 )
 
 
+# Identify a direct family instruction in a separate sentence. Never discard
+# an ordinary competing schedule, unresolved permission or group restriction.
+NO_FAMILY = re.compile(
+    r"\bno (?:(?:family|parent|parental|guardian) )?pick[- ]?up"
+    r"(?: (?:is )?(?:needed|required|necessary)| (?:today|this (?:time|week))\b|[.!]|$)"
+    r"|\b(?:parents?|families|guardians?) (?:do not|don['’]t|won['’]t) need to (?:collect|pick up)\b"
+    r"|(?:家长)?(?:不用|不必|无需|不需要)(?:家长)?(?:过来|来|去)?接(?:送|孩子|人|学生|走)?(?=[了啦哦。！；，,\s]|$)",
+    re.I,
+)
+CALLED_OFF = re.compile(
+    r"\b(?:called off|(?:club|workshop|lesson|rehearsal|practice|class|session|training) (?:is |has been )?(?:called off|cancell?ed|off today)|"
+    r"no (?:after[- ]school )?(?:club|activity|training|lesson|workshop|meeting|game|match)(?: today| this week|[.!]|$))\b"
+    r"|(?:活动|班|社团|课|排练|比赛|训练).{0,8}?(?:暂停|停办|不办|停一[天次]|不上|停上|停训|停练)|停课|停训",
+    re.I,
+)
+PICKUP_USUAL = re.compile(
+    r"\b(?:pick[- ]?up|collect(?:ion)?)\b.{0,20}\b(?:usual|regular|normal|unchanged|as planned)\b"
+    r"|\b(?:usual|regular|normal) (?:time for )?pick[- ]?up\b"
+    r"|(?:按|还是|照|与)(?:照)?(?:原来?|平时|以往|往常)(?:的)?(?:时间|时刻|安排)?(?:来)?接"
+    r"|(?:接送?|接孩子|接人|放学)(?:的)?(?:时间|地点|和|都|与|平时|保持|安排){1,6}(?:不变|照旧|一样)"
+    r"|(?:照常|照旧)(?:来)?接",
+    re.I,
+)
+INCIDENTAL = re.compile(
+    r"^(?:staff|volunteers?|teachers?|coaches?)\b.*\b(?:use|enter|arrive|meet|report)\b"
+    r"|^(?:team |class |club )?(?:photo|portrait|uniform distribution|staff meeting)\b"
+    r"|^if you (?:can|cannot|can['’]t|do not|don['’]t) (?:stay|attend|watch)\b"
+    r"|^(?:今天|本次)?(?:帮忙|负责|布置|参观|志愿|工作人员|教师|老师|教练|拍照|集体照|合影|上课改到|上课地点)"
+    r"|^(?:今天|本次)?(?:只|仅)取消(?:加练|加课|额外训练|家长会)",
+    re.I,
+)
+NON_PICKUP = re.compile(
+    r"\b(?:setup|set[- ]?up|briefing|volunteers?|delivery|presentation|lunch|breakfast|rehearsal begins|"
+    r"sign[- ]?in|photo|portrait|ticket|sign[- ]?up|parent meeting|doors? open|drop[- ]?off|arrival)\b"
+    r"|布展|布置|帮忙|志愿者|集合|签到|家长会|拍照|领用|上课|取票|进场|进校|送到|报到|开始|入场",
+    re.I,
+)
+CHILD_ACTION = re.compile(
+    r"\b(?:pick[- ]?up|pick (?:the |your )?(?:kids|children|child|students) up|collect|collection|"
+    r"dismissal|finish(?:es)?|end(?:s)?|let out)\b|来接|接孩子|接人|接走|接送|放学|离校|结束|散场|家长.{0,15}接",
+    re.I,
+)
+
+
+def relevant_notice(text):
+    """An unrelated staff instruction must not override a separate family pickup."""
+    parts = [
+        s.strip() for s in re.split(r"(?<=[。！？!；;])|(?<=\.)\s+", text) if s.strip()
+    ]
+    if len(parts) < 2:
+        return text
+    # Only omit a clearly incidental sentence when a separate, positive
+    # pickup instruction exists. Keep the entire raw note on screen.
+    focus = [
+        s
+        for s in parts
+        if (CHILD_ACTION.search(s) and clocks(s)) or PICKUP_USUAL.search(s)
+    ]
+    if len(focus) != 1 or re.search(
+        r"\b(?:if|unless|except)\b|如果|除非|仅限", focus[0], re.I
+    ):
+        return text
+    kept = []
+    for sentence in parts:
+        if (
+            sentence == focus[0]
+            or not INCIDENTAL.search(sentence)
+            or CHILD_ACTION.search(sentence)
+            or NEW_PLACE.search(sentence)
+            or PLACE_CONTRAST.search(sentence)
+            or LANDMARK.search(GATE.sub("", sentence))
+            or (
+                CANCEL.search(sentence)
+                and not re.search(
+                    r"^(?:今天|本次)?(?:只|仅)取消(?:加练|加课|额外训练|家长会)",
+                    sentence,
+                )
+            )
+            or CALLED_OFF.search(sentence)
+            or NO_FAMILY.search(sentence)
+            or UNSUPPORTED.search(sentence)
+            or APPROVAL.search(sentence)
+            or PICKUP_LATER.search(sentence)
+            or OTHER_DAY.search(sentence)
+            or RETRACTED.search(sentence)
+            or CONDITION.search(sentence)
+            or re.search(
+                r"\b(?:children|students|families|kids)\b|孩子|学生|[?？]",
+                sentence,
+                re.I,
+            )
+        ):
+            kept.append(sentence)
+    return " ".join(kept) if len(kept) < len(parts) else text
+
+
+def cancellation_only_today(text):
+    """Keep a farewell or future reschedule apart from an explicit closure today."""
+    if not re.search(r"\btoday\b|今天|今日|本周|这周", text, re.I):
+        return False
+    return any(
+        (CALLED_OFF.search(p) or NO_FAMILY.search(p))
+        and re.search(r"\btoday\b|今天|今日|本周|这周", p, re.I)
+        and not OTHER_DAY.search(p)
+        and not OTHER_OCCURRENCE.search(p)
+        for p in re.split(r"[.!?。！？,，;；]", text)
+    )
+
+
 def scope_issue(text, slots, place):
     """Ask who and what a clock applies to before offering even a manual time window."""
     # Seeing just one group is not enough. The input has no membership field.
     # Remove collective phrases before testing for restrictions.
     group_text = ALL_GROUPS.sub("", text)
-    if SUBSET.search(group_text) and not (
-        VEHICLE.search(text) and not slots and not OTHER_TARGET.search(text)
+    collective = (
+        len(slots) == 1
+        and ALL_GROUPS.search(text)
+        and re.search(r"统一|全部|都|共同|\b(?:same|together|everyone)\b", text, re.I)
+        and not re.search(
+            r"\b(?:except|only|unless|different|separate)\b|仅|除|另外|分开|单独|其他|其余|分别",
+            text,
+            re.I,
+        )
+    )
+    if (
+        not collective
+        and SUBSET.search(group_text)
+        and not (VEHICLE.search(text) and not slots and not OTHER_TARGET.search(text))
     ):
         return "group"
     if OTHER_TARGET.search(text):
@@ -250,9 +372,105 @@ def ruled_out(text, value):
 
 
 UNSUPPORTED = re.compile(
-    r"\b(?:\d{1,2}(?::\d{2})?\s*(?:a\.?m|p\.?m)\.?|earlier|later|minutes?|hour[s]?|different venue|new venue|moved to room)\b|提前\s*[零一二三四五六七八九十两半\d]|延后\s*[零一二三四五六七八九十两半\d]|换场|改地点|改地址|分钟|半小时|点半|一刻钟|凌晨|早上|上午|中午|下午|傍晚|晚上|今晚|明早|明晚",
+    r"\b(?:\d{1,2}(?::\d{2})?\s*(?:[ap]\.?\s*m)\.?|afternoon|evening|tonight|noon|midnight|morning|earlier|later|minutes?|hour[s]?|different venue|new venue|moved to room)\b|提前\s*[零一二三四五六七八九十两半\d]|延后\s*[零一二三四五六七八九十两半\d]|换场|改地点|改地址|分钟|半小时|点半|一刻钟|凌晨|早上|上午|中午|下午|傍晚|晚上|今晚|明早|明晚",
     re.I,
 )
+
+
+# Bind the model's clock to its use in the notice. A clock in a different
+# clause, including a start, form deadline or departure, is weak evidence.
+TRIP = re.compile(
+    r"\b(?:arriv(?:e[sd]?|ing|al)|warm[- ]?up|leaves?|departure|depart(?:s|ing)?|board(?:s|ing)?|"
+    r"opens?|check[- ]?in|drop[- ]?off|start(?:s|ing)?|begins?|kick[- ]?off|registration)\b"
+    r"|发车|出发|到场|签到|到校|集合|开始|开赛|入场|热身|开场|检录|开门",
+    re.I,
+)
+RELEASE = re.compile(
+    r"\b(?:pick[- ]?up|collect(?:ion)?|dismiss(?:ed|al)?|meet at|finish(?:es)?|"
+    r"(?:school|practice|class|club|session|lesson|show|rehearsal|match|activity) ends?|end time|"
+    r"(?:kids|children|students) (?:are|will be) out|let out|pick (?:the |your )?(?:kids|children|students|child) up)\b"
+    r"|接人|接孩子|接走|来接|接送|离校|下课|放学|结束|散场|准时接|门接|家长.{0,12}接"
+    r"|[:：]\d\d\s*接(?:[。，；！]|$)",
+    re.I,
+)
+CORRECTION = re.compile(
+    r"\b(?:instead|not at|replac\w*|changed|revised|moved|rescheduled|typo|old|"
+    r"disregard|correct\w*|now|rather than)\b|改|调整|作废|更正|旧|原|不是|不要|印错|写错",
+    re.I,
+)
+SPLIT_PHRASES = r"[.!?。！？,，;；]"
+
+
+def clock_issue(text, value, slots):
+    if not slots:
+        return None  # A separate check requires an explicit usual pickup.
+    spelling = r"(?<!\d)0?" + str(int(value[:2])) + r"[:：]" + value[3:] + r"(?!\d)"
+    chosen = re.compile(spelling)
+    clauses = [p for p in re.split(SPLIT_PHRASES, text) if chosen.search(p)]
+    if not clauses:
+        return "unsupported"
+    for phrase in clauses:
+        if TRIP.search(phrase) or NON_PICKUP.search(phrase) or VEHICLE.search(phrase):
+            # "Practice starts 15:30 and ends 16:30" can still support 16:30.
+            if (
+                not re.search(
+                    rf"(?:\b(?:pick[- ]?up|collect|finish(?:es)?|ends?|dismissal)(?: (?:is|at)){{0,2}}|结束|放学)\s*{spelling}"
+                    rf"|{spelling}\s*(?:来接|接走|接人|下课|结束|放学|散场)",
+                    phrase,
+                    re.I,
+                )
+                or len(clocks(phrase)) <= 1
+            ):
+                return "not_pickup"
+        if re.search(
+            rf"(?:\bfrom|instead of|replacing|原定|原来|从)\s*{spelling}"
+            rf"|{spelling}\s*(?:开场|签到|集合|开始|只是开始|改为|改到|调整为|作废|是旧|印错|写错)",
+            phrase,
+            re.I,
+        ):
+            return "not_pickup"
+    if VEHICLE.search(text) and not any(RELEASE.search(p) for p in clauses):
+        return "transport"
+    if len(slots) > 1 and not (
+        CORRECTION.search(text) or re.search(r"\bnot\b|不要", text, re.I)
+    ):
+        others = [
+            p
+            for p in re.split(SPLIT_PHRASES, text)
+            if any(c != value for c in clocks(p))
+        ]
+        if not all(
+            START_ONLY.search(p)
+            or NON_PICKUP.search(p)
+            or TRIP.search(p)
+            or re.search("下课|开场", p)
+            for p in others
+        ):
+            return "multiple"
+    # Accept a direct child release, an explicit correction of that release,
+    # or a short clock-only confirmation. Do not infer pickup from an event name.
+    if any(RELEASE.search(p) for p in clauses) or PICKUP_USUAL.search(text):
+        return None
+    if (
+        len(slots) == 1
+        and RELEASE.search(text)
+        and any(
+            re.search(r"(?:最终|接送|放学|确定).{0,4}时间|\bfinal time\b", p, re.I)
+            for p in clauses
+        )
+    ):
+        return None
+    if CORRECTION.search(text) and RELEASE.search(text):
+        return None
+    if re.fullmatch(
+        rf"\s*(?:今天)?\s*{spelling}\s*(?:确定了?|准时|confirmed)?(?:[，,]\s*(?:not|不是)\s*{SPAN})?[。.!！]?\s*",
+        text,
+        re.I,
+    ):
+        return None
+    if NORMAL.search(text) and re.search(r"exit|离场|接", text, re.I):
+        return None
+    return "not_pickup"
 
 
 def hm(s):
@@ -271,6 +489,11 @@ def clocks(text):
 
 
 def decide(activity, record, place=""):
+    return inspect_notice(activity, record, place)[:2]
+
+
+def inspect_notice(activity, record, place):
+    """Return exactly the text and optional window checked for this decision."""
     idx = next(
         (
             i
@@ -280,16 +503,24 @@ def decide(activity, record, place=""):
         None,
     )
     if idx is None:
-        return "ask", "no_club"
+        return "ask", "no_club", None, None
     if record["source"] != idx:
         raise ValueError("Mismatched source")
-    text = activity["notes"][idx][1]
+    raw_text = activity["notes"][idx][1]
+    if clocks(raw_text) is None:
+        return "ask", "bad_clock", raw_text, None
+    text = relevant_notice(raw_text)
     slots = clocks(text)
-    if slots is None:
-        return "ask", "bad_clock"
+    answer, reason = evaluate(activity, record, place, raw_text, text, slots)
+    return answer, reason, text, (slots if reason == "window" else None)
+
+
+def evaluate(activity, record, place, raw_text, text, slots):
     if place_mismatch(text, place):
         return "ask", "place"
-    if OTHER_DAY.search(text) or OTHER_OCCURRENCE.search(text):
+    if (OTHER_DAY.search(text) or OTHER_OCCURRENCE.search(text)) and not (
+        not slots and cancellation_only_today(text)
+    ):
         return "ask", "occasion"
     if APPROVAL.search(text):
         return "ask", "approval"
@@ -307,18 +538,25 @@ def decide(activity, record, place=""):
         return "ask", "window" if explicit_window(text, slots) else "interval"
     if LIMIT.search(text):
         return "ask", "limit"
-    if len(slots) == 1 and START_ONLY.search(text):
-        return "ask", "start_only"
+    if len(slots) == 1 and (START_ONLY.search(text) or NON_PICKUP.search(text)):
+        # The only clock might be for arrival even if a later clause says
+        # "pick up as usual". Require pickup to be explicit at that clock.
+        direct = [
+            s for s in re.split(r"[.!?。！？,，;；]", text) if re.search(CLOCK, s)
+        ]
+        if not all(CHILD_ACTION.search(s) and not NON_PICKUP.search(s) for s in direct):
+            return "ask", "start_only"
     votes = [r.get("choice") for r in record["passes"]]
     if not votes or len(votes) > 2:
         return "ask", "incomplete"
     # A repeated off vote alone must never remove an appointment.
     negative = re.search(
-        r"\b(?:not|never|isn['’]t|wasn['’]t|no longer)\s+(?:been\s+)?cancel|没有取消|没取消|不取消|并未取消|取消了?提前",
+        r"\b(?:not|never|isn['’]t|wasn['’]t|no longer)\s+(?:been\s+)?cancel|没有取消|没取消|不取消|并未取消|取消了?提前|不(?:用|必)取消",
         text,
         re.I,
     )
-    cancel = CANCEL.search(text)
+    no_family = NO_FAMILY.search(text)
+    cancel = CANCEL.search(text) or CALLED_OFF.search(text) or no_family
     if cancel and VEHICLE.search(text):
         # Never turn a cancelled vehicle into a cancelled appointment. Require
         # one explicit family instruction plus the same time in every reading.
@@ -344,11 +582,42 @@ def decide(activity, record, place=""):
         and not negative
         and not re.search(r"\bno pick[- ]?up\s+(?:at\s+)?" + SPAN, text, re.I)
     ):
-        if CONTINUES.search(text) or not CANCELLABLE.search(text):
+        if (
+            PICKUP_USUAL.search(text)
+            or NORMAL.search(text)
+            or (
+                not no_family
+                and re.search(
+                    r"\b(?:extra|additional|optional|only)\b|加练|加课|仅取消|只取消",
+                    text,
+                    re.I,
+                )
+            )
+        ):
+            return "ask", "subject"
+        if not no_family and (CONTINUES.search(text) or not CANCELLABLE.search(text)):
+            return "ask", "subject"
+        if slots and CHILD_ACTION.search(text) and not no_family:
             return "ask", "subject"
         if "off" in votes and all(v in ("off", "ask", None) for v in votes):
             return "off", "cancelled"
         return "ask", "unclear"
+    # A clock in a discarded staff-only sentence can induce a retry. Keep
+    # the usual pickup only if the model itself chose it, it is explicitly
+    # restated, and no replacement time, negation or cancellation remains.
+    if (
+        text != raw_text
+        and not slots
+        and PICKUP_USUAL.search(text)
+        and votes[0] == activity["usual"]
+        and "off" not in votes
+        and not re.search(
+            r"\b(?:not|never|no|skip|ignore|instead)\b|不按|不要|取消|请勿|别按",
+            text,
+            re.I,
+        )
+    ):
+        return activity["usual"], "same"
     if None in votes:
         return "ask", "incomplete"
     if len(votes) == 2 and votes[0] != votes[1]:
@@ -372,27 +641,13 @@ def decide(activity, record, place=""):
         return "ask", "no_cancel"
     if v == "ask":
         return "ask", "unclear"
-    if v not in slots and not (v == activity["usual"] and NORMAL.search(text)):
+    if v not in slots and not (
+        v == activity["usual"] and (NORMAL.search(text) or PICKUP_USUAL.search(text))
+    ):
         return "ask", "unsupported"
-    if len(slots) > 1:
-        # With multiple clocks reject a bare list and a selected opening time.
-        if not re.search(
-            r"\b(?:instead|not|replac\w*|changed|revised|moved|rescheduled|typo|old|"
-            r"disregard|correct\w*|now|from|to|finish\w*|end\w*|starts?|sign in|begins?)\b"
-            r"|改|调整|作废|更正|旧|原|不是|不要|结束|开始|开场|散场|签到",
-            text,
-            re.I,
-        ):
-            return "ask", "multiple"
-        chosen = r"0?" + str(int(v[:2])) + r"[:：]" + v[3:]
-        if re.search(
-            rf"(?:\b(?:starts?|begins?|kick[- ]?off|sign[- ]?in|check[- ]?in|registration|opens?)"
-            rf"(?: (?:is|at|for)){{0,2}}|开场|签到|集合|开始|从|\bfrom)\s*{chosen}(?!\d)"
-            rf"|{chosen}\s*(?:开场|签到|集合|开始|只是开始|改为|改到|调整为|作废|是旧)",
-            text,
-            re.I,
-        ):
-            return "ask", "start_only"
+    issue = clock_issue(text, v, slots)
+    if issue:
+        return "ask", issue
     if ruled_out(text, v):
         return "ask", "rejected"
     return (v, "same" if v == activity["usual"] else "changed")
@@ -435,7 +690,9 @@ def review(week, votes, ledger):
             "Each activity needs exactly one corresponding record, in order"
         )
     for a, v in zip(week["activities"], votes):
-        decision, reason = decide(a, v, week["places"][a["place"]])
+        decision, reason, checked, window = inspect_notice(
+            a, v, week["places"][a["place"]]
+        )
         rows.append(
             {
                 **a,
@@ -451,8 +708,11 @@ def review(week, votes, ledger):
         # user-supplied metadata field or a model guess.
         rows[-1].pop("window", None)
         rows[-1].pop("held", None)
-        if reason == "window":
-            rows[-1]["window"] = clocks(a["notes"][v["source"]][1])
+        rows[-1].pop("checkedText", None)
+        if checked is not None and checked != a["notes"][v["source"]][1]:
+            rows[-1]["checkedText"] = checked
+        if window is not None:
+            rows[-1]["window"] = window
     conflicts = gaps(rows, week["minutes"])
     counts = {
         "clock": sum(r["time"] is not None for r in rows),

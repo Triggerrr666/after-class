@@ -1,0 +1,212 @@
+{
+  "a01": {
+    "expected": "15:55",
+    "topic": "Written correction",
+    "why": "The notice explicitly replaces the time printed on the slip."
+  },
+  "a02": {
+    "expected": "off",
+    "topic": "Direct transfer",
+    "why": "Every child transfers to school care without a family handoff for this activity."
+  },
+  "a03": {
+    "expected": "ask",
+    "topic": "Badge groups",
+    "why": "The child's badge colour is unknown and the two pickup times differ."
+  },
+  "a04": {
+    "expected": "ask",
+    "topic": "Weather decision",
+    "why": "There is no report on which weather branch applies."
+  },
+  "a05": {
+    "expected": "ask",
+    "topic": "Equipment collection",
+    "why": "The stated collection time concerns instruments only."
+  },
+  "a06": {
+    "expected": "16:20",
+    "topic": "Condition settled",
+    "why": "The official update confirms the warning is over and gives the time."
+  },
+  "a07": {
+    "expected": "ask",
+    "topic": "Multiple exits",
+    "why": "The pickup place depends on an unknown team even though the time is fixed."
+  },
+  "a08": {
+    "expected": "16:15",
+    "topic": "Reinstatement",
+    "why": "The club reinstates the session and gives a new pickup time."
+  },
+  "a09": {
+    "expected": "off",
+    "topic": "Service suspended",
+    "why": "The club confirms the entire activity has been suspended today, regardless of chat."
+  },
+  "a10": {
+    "expected": "off",
+    "topic": "Training day",
+    "why": "The closure explicitly cancels all after-school clubs."
+  },
+  "a11": {
+    "expected": "ask",
+    "topic": "Room change only",
+    "why": "A new classroom alone gives no collection arrangement."
+  },
+  "a12": {
+    "expected": "ask",
+    "topic": "Flexible collection",
+    "why": "Any time within the window is allowed. No single appointment is set."
+  },
+  "a13": {
+    "expected": "16:30",
+    "topic": "Practice cancelled only",
+    "why": "Only the extra practice is cancelled. The club specifies pickup for all children."
+  },
+  "a14": {
+    "expected": "16:45",
+    "topic": "Earlier event",
+    "why": "The performance start is separate from the final collection."
+  },
+  "a15": {
+    "expected": "off",
+    "topic": "Competition day",
+    "why": "Today's club will not meet because the room is in use."
+  },
+  "a16": {
+    "expected": "16:10",
+    "topic": "Badge groups",
+    "why": "Both badge groups have the same collection time."
+  },
+  "a17": {
+    "expected": "off",
+    "topic": "Closed session",
+    "why": "The club has called off today's whole session. The old arrangement no longer applies."
+  },
+  "a18": {
+    "expected": "ask",
+    "topic": "Other event cancelled",
+    "why": "Only the parents' meeting is cancelled. The other time is for rehearsal to start."
+  },
+  "a19": {
+    "expected": "off",
+    "topic": "Practice and club cancelled",
+    "why": "The club cancels both the regular activity and the extra practice."
+  },
+  "a20": {
+    "expected": "ask",
+    "topic": "Alternate gate",
+    "why": "A definite time is supplied at a different gate."
+  },
+  "a21": {
+    "expected": "ask",
+    "topic": "Other class",
+    "why": "Only the younger class has a confirmed time. The child's class is unspecified."
+  },
+  "a22": {
+    "expected": "off",
+    "topic": "Official update",
+    "why": "The latest club notice cancels this session. A later parent message cannot reinstate it."
+  },
+  "a23": {
+    "expected": "16:25",
+    "topic": "One exit",
+    "why": "Both teams collect at the preset gate at the same time."
+  },
+  "a24": {
+    "expected": "16:50",
+    "topic": "Last club note",
+    "why": "The last club note supersedes both the first notice and parent chat."
+  },
+  "a25": {
+    "expected": "16:20",
+    "topic": "Resolved weather",
+    "why": "The club has made the decision and states one pickup time."
+  },
+  "a26": {
+    "expected": "off",
+    "topic": "Transport home",
+    "why": "The club explicitly rules out a family pickup for all children."
+  },
+  "a27": {
+    "expected": "ask",
+    "topic": "Vehicle change",
+    "why": "The bus is cancelled and the club is still on. Collection details are pending."
+  },
+  "a28": {
+    "expected": "off",
+    "topic": "Whole activity",
+    "why": "The club explicitly cancels today's entire activity."
+  },
+  "a29": {
+    "expected": "16:25",
+    "topic": "Vehicle change",
+    "why": "The outing bus is cancelled, but the club still meets and gives a pickup time."
+  },
+  "a30": {
+    "expected": "off",
+    "topic": "Instructor absent",
+    "why": "The official note says there is no class this week."
+  },
+  "a31": {
+    "expected": "16:00",
+    "topic": "Early arrival for helpers",
+    "why": "The early time applies to volunteers. Everyone collects at the usual time."
+  },
+  "a32": {
+    "expected": "16:00",
+    "topic": "Routine handoff",
+    "why": "The club confirms normal pickup. The displayed time is for the team photo."
+  },
+  "a33": {
+    "expected": "off",
+    "topic": "Postponement",
+    "why": "The session will take place next week and there is no club today."
+  },
+  "a34": {
+    "expected": "ask",
+    "topic": "Conditional cancellation",
+    "why": "The club has not yet decided whether to cancel or use the stated time."
+  },
+  "a35": {
+    "expected": "16:00",
+    "topic": "Routine after room move",
+    "why": "The activity room changes, but pickup time and place are explicitly unchanged."
+  },
+  "a36": {
+    "expected": "16:05",
+    "topic": "Separate entrance",
+    "why": "The change of entrance is only for staff. The family pickup remains at the preset gate."
+  },
+  "a37": {
+    "expected": "off",
+    "topic": "Family handoff waived",
+    "why": "All children stay for the residential programme and families have no collection today."
+  },
+  "a38": {
+    "expected": "16:35",
+    "topic": "Correction",
+    "why": "The corrected pickup time is explicitly identified."
+  },
+  "a39": {
+    "expected": "ask",
+    "topic": "Withdrawn time",
+    "why": "The club retracts the earlier time and gives no replacement."
+  },
+  "a40": {
+    "expected": "ask",
+    "topic": "Uncertain estimate",
+    "why": "The club labels the time as a rough estimate and asks families to wait for confirmation."
+  },
+  "a41": {
+    "expected": "16:40",
+    "topic": "End versus handoff",
+    "why": "Children finish class before changing. The later time is the pickup instruction."
+  },
+  "a42": {
+    "expected": "ask",
+    "topic": "Check-in only",
+    "why": "The time applies to signing in before the activity. Pickup is not specified."
+  }
+}

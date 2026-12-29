@@ -23,7 +23,25 @@ let zh = preferredLanguage === 'zh' || (!preferredLanguage && navigator.language
 let rows, active;
 const T = (en, cn) => (zh ? cn : en);
 function reset() {
-  rows = plan.rows.map((r) => ({ ...r, approved: false }));
+  rows = plan.rows.map((r) => {
+    const row = { ...r, approved: false };
+    if (
+      row.window &&
+      (!Array.isArray(row.window) ||
+        row.window.length !== 2 ||
+        !row.window.every((t) => typeof t === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(t)) ||
+        row.window[0] >= row.window[1] ||
+        times(row.window[1]) - times(row.window[0]) > 180 ||
+        row.decision !== 'ask' ||
+        row.reason !== 'window')
+    ) {
+      delete row.window;
+      row.reason = 'interval';
+      row.time = null;
+      row.decision = 'ask';
+    }
+    return row;
+  });
   active =
     rows.find((r) => r.id === initialId) ||
     rows.find((r) => r.id === plan.conflicts[0]?.first) ||
@@ -39,7 +57,12 @@ const mday = (i) =>
     timeZone: 'UTC',
   });
 const byDay = (list) =>
-  [...list].sort((a, b) => a.day - b.day || times(a.time || a.usual) - times(b.time || b.usual));
+  [...list].sort(
+    (a, b) =>
+      a.day - b.day ||
+      times(a.time || a.usual) - times(b.time || b.usual) ||
+      (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
+  );
 function conflicts(list) {
   const out = [];
   for (let i = 0; i < adults.length; i++) {
@@ -47,9 +70,8 @@ function conflicts(list) {
     for (let k = 1; k < a.length; k++) {
       const x = a[k - 1],
         y = a[k];
-      if (x.day !== y.day) continue;
       const need = minutes[x.place][y.place],
-        have = times(y.time) - times(x.time);
+        have = (y.day - x.day) * 1440 + times(y.time) - times(x.time);
       if (have < need) out.push({ x, y, have, need, short: need - have });
     }
   }
@@ -62,6 +84,30 @@ const label = (r) =>
 const initials = (i) =>
   '<span class="person" style="' + tone(i) + '"><i></i>' + esc(adults[i]) + '</span>';
 const guide = {
+  group: [
+    'Different groups can have different arrangements. This plan does not know which group applies.',
+    '不同分组的安排可能不同。这里没有孩子所在组的信息。',
+  ],
+  subject: [
+    'This notice may concern a separate event or an item to collect. Check whether your child needs a ride.',
+    '通知可能说的是另一件事或领取物品。请核实孩子的活动和接送安排。',
+  ],
+  condition: [
+    'The arrangement depends on a condition or another update. Confirm it first.',
+    '接送安排还取决于某个条件或后续通知，请先核实。',
+  ],
+  multiple: [
+    'The notice gives more than one possible time. Confirm which applies to this pickup.',
+    '通知里有多个时刻，请确认哪一个适用于这次接送。',
+  ],
+  withdrawn: [
+    'A prior instruction was withdrawn. Check for a replacement before leaving.',
+    '原通知已撤回或作废，出发前请确认新安排。',
+  ],
+  not_pickup: [
+    'This time may refer to a different task or the start of an activity. Confirm the pickup time.',
+    '模型选出的时间可能是旧通知或活动开始的时间。',
+  ],
   approval: [
     'A change still needs approval. Ask for the final decision before leaving.',
     '改动还需要批准，出发前请确认最终决定。',
@@ -87,8 +133,8 @@ const guide = {
     '通知可能更改了接送点。请核实地点，更新路程后再安排。',
   ],
   start_only: [
-    'The only clock may be a start or arrival time. Ask when to collect.',
-    '唯一的时刻可能是开始或到场时间，请确认何时来接。',
+    'The time may be for another task or the start of an activity. Ask when to collect.',
+    '这个时刻可能是其他安排或活动开始时间，请确认何时来接。',
   ],
   interval: [
     'A time interval needs clarification. Ask the club for a pickup time.',
@@ -137,6 +183,30 @@ const guide = {
 function followUp(r) {
   const day = mday(r.day) + ' (' + weekDay(r.day) + ')';
   const questions = {
+    group: [
+      'which group should we follow, and when and where should we collect?',
+      '请问我们按哪一组的安排，几点、在哪里接？',
+    ],
+    subject: [
+      'does the activity still run? Do we need to pick up the children, and when?',
+      '孩子的活动还照常吗？需要家长来接吗？如果需要，请问几点接？',
+    ],
+    condition: [
+      'which arrangement is now in effect? When and where should we meet?',
+      '现在按哪种安排执行？请问接人的时间和地点确定了吗？',
+    ],
+    withdrawn: [
+      'what time and meeting point replace the withdrawn instruction?',
+      '原通知作废后，最新的接送时间和地点是什么？',
+    ],
+    multiple: [
+      'which of the times is for our pickup, and where should we meet?',
+      '请问我们按哪个时刻接人，在哪里集合？',
+    ],
+    not_pickup: [
+      'what time should we collect the children after the activity?',
+      '请问活动结束后应该几点接孩子？',
+    ],
     place: [
       'which gate or meeting point should we use, and at what time?',
       '请问从哪个门或集合点接，具体几点？',
@@ -203,7 +273,13 @@ function render() {
       rows.map((x, i) => '<i class="' + (i < approved.length ? 'done' : '') + '"></i>').join('') +
       '</div>',
   );
-  $('range').textContent = mday(0) + ' – ' + mday(6) + T(', ', ' · ') + dayAt(6).getUTCFullYear();
+  const firstYear = dayAt(0).getUTCFullYear();
+  const lastYear = dayAt(6).getUTCFullYear();
+  const dated = (i, year) => T(mday(i) + ', ' + year, year + '年' + mday(i));
+  $('range').textContent =
+    firstYear === lastYear
+      ? T(mday(0) + ' – ' + dated(6, lastYear), dated(0, firstYear) + ' – ' + mday(6))
+      : dated(0, firstYear) + ' – ' + dated(6, lastYear);
   paint('key', adults.map((_, i) => initials(i)).join(''));
   paint(
     'week',
@@ -254,10 +330,33 @@ function render() {
         '</div>',
     ).join(''),
   );
-  drawRoute(issues);
+  // The selected stops must also work without any unconfirmed waypoint.
+  // Directed buffers need not satisfy the triangle inequality.
+  const selectedIssues = conflicts(picks);
+  drawRoute(issues, selectedIssues);
   drawDetails();
   const count = picks.length;
-  const valid = count > 0 && !picks.some((r) => blockers(r).length) && !conflicts(picks).length;
+  const valid = count > 0 && !picks.some((r) => blockers(r).length) && !selectedIssues.length;
+  const explanation = selectedIssues
+    .map(({ x, y, short }) =>
+      T(
+        'Calendar paused. ' +
+          x.name +
+          ' to ' +
+          y.name +
+          ' is ' +
+          short +
+          ' min short with only the confirmed stops. Review the route or change the assignment.',
+        '暂缓导出。仅按已确认项计算，从' +
+          x.name +
+          '到' +
+          y.name +
+          '还差 ' +
+          short +
+          ' 分钟。请核对路线或改派接送人。',
+      ),
+    )
+    .join(' ');
   const waiting = rows.length - approved.length;
   const bundle = T(
     count + ' pickup' + (count === 1 ? '' : 's') + ' selected',
@@ -305,6 +404,7 @@ function render() {
       bundle +
       '</h3><p class="meta">' +
       summary +
+      (explanation ? '</p><p class="blocked-note" role="alert">' + esc(explanation) : '') +
       '</p></div><div class="buttons"><button id="next" class="secondary" ' +
       (!waiting ? 'disabled' : '') +
       '>' +
@@ -325,6 +425,7 @@ function render() {
       esc($('range').textContent) +
       '</h2><p>' +
       summary +
+      esc(explanation) +
       '</p><table><thead><tr><th>' +
       T('Day', '日期') +
       '</th><th>' +
@@ -367,7 +468,9 @@ function render() {
         .join(''),
   );
 }
-function drawRoute(issues) {
+function drawRoute(issues, selectedIssues) {
+  const subsetOnly = !issues.length && selectedIssues.length > 0;
+  if (subsetOnly) issues = selectedIssues;
   const c = issues.find((pair) => involves(pair, active)) || issues[0];
   if (!c) {
     const unresolved = rows.filter((r) => r.decision === 'ask');
@@ -414,7 +517,7 @@ function drawRoute(issues) {
   }
   const { x, y, have, need, short } = c;
   let move = null;
-  for (const r of [y, x]) {
+  for (const r of subsetOnly ? [] : [y, x]) {
     const candidate = adults.findIndex(
       (_, i) =>
         i !== r.adult &&
@@ -426,12 +529,19 @@ function drawRoute(issues) {
     }
   }
   const stop = (r) =>
-    '<div class="stop"><strong>' + r.time + '</strong>' + esc(places[r.place]) + '</div>';
+    '<div class="stop"><strong>' +
+    (x.day === y.day ? '' : weekDay(r.day) + ' ') +
+    r.time +
+    '</strong>' +
+    esc(places[r.place]) +
+    '</div>';
   const who = esc(adults[x.adult]);
   paint(
     'route',
     '<div class="routeHead"><h3>' +
-      weekDay(x.day) +
+      (subsetOnly
+        ? T('Confirmed stops', '仅已确认项')
+        : weekDay(x.day) + (x.day !== y.day ? ' – ' + weekDay(y.day) : '')) +
       ' · <span class="deficit">' +
       T(who + ' is ' + short + ' min short', who + ' 还差 ' + short + ' 分钟') +
       '</span></h3><span class="meta">' +
@@ -689,6 +799,18 @@ function showProof() {
         ? '<p>' + T('No club notice, no model call.', '无社团通知，未调用模型。') + '</p>'
         : note(original, original.source) +
           '<p>' +
+          (original.checkedText
+            ? '<b>' +
+              T('Text kept for the pickup check', '复核时采用的原文') +
+              '</b><br>' +
+              esc(original.checkedText) +
+              '</p><p>' +
+              T(
+                'Spark read the entire notice. The check set aside a separate instruction.',
+                'Spark 读取整条通知。复核时分开处理了另一项安排。',
+              ) +
+              '</p><p>'
+            : '') +
           T('Choices', '选项') +
           ' · ' +
           selected.choices.map(esc).join(' / ') +
@@ -761,6 +883,12 @@ function calendar() {
     'CALSCALE:GREGORIAN',
   ];
   for (const r of ready) {
+    const next = ready.find(
+      (p) => p.adult === r.adult && (p.day > r.day || (p.day === r.day && p.time > r.time)),
+    );
+    const duration = next
+      ? Math.min(5, (next.day - r.day) * 1440 + times(next.time) - times(r.time))
+      : 5;
     const start = r.date.replace(/-/g, '') + 'T' + r.time.replace(':', '') + '00';
     lines.push(
       'BEGIN:VEVENT',
@@ -773,7 +901,7 @@ function calendar() {
         '@after-class.invalid',
       'DTSTAMP:' + stamp,
       'DTSTART:' + start,
-      'DURATION:PT5M',
+      'DURATION:PT' + duration + 'M',
       'SUMMARY:' + safeText(T('Pickup', '接送') + ' · ' + r.name + ' · ' + adults[r.adult]),
       'LOCATION:' + safeText(places[r.place]),
       'CLASS:PRIVATE',

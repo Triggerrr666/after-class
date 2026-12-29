@@ -83,3 +83,44 @@ class Scope(unittest.TestCase):
         self.assertFalse(gaps([early, {**late, "time": "00:20"}], table))
         self.assertFalse(gaps([early, {**late, "adult": 1}], table))
         self.assertFalse(gaps([early, {**late, "day": 6}], table))
+
+    def test_scope_across_sentences(self):
+        for t, place in (
+            ("17:15 在西门接人。", "Library"),
+            ("Main Gate pickup at 17:15.", "Pool"),
+            ("上课地点改到东校区。17:15来接。", "北门"),
+            ("The bus departs at 17:15.", "North Gate"),
+            ("School fair at 17:15 today.", "North Gate"),
+            ("Athletes arrive at 17:15, practice ends at 18:10.", "North Gate"),
+            ("Warm-up 17:15, match ends 18:20.", "North Gate"),
+        ):
+            self.assertEqual(read(t, "17:15", place=place)[0], "ask", t)
+        for votes in [("off", "off"), ("off", "ask"), ("off", None)]:
+            self.assertEqual(
+                read("The additional session is cancelled. Pickup as usual.", *votes)[
+                    0
+                ],
+                "ask",
+            )
+        self.assertEqual(read("Kids arrive 15:00, finish 17:00.", "17:00")[0], "17:00")
+
+    def test_scoped_window(self):
+        from review import inspect_notice
+
+        for note in (
+            "Staff arrive at 15:00. Please collect between 16:15 and 16:45.",
+            "志愿者15:10到场。请家长16:15到16:45来接。",
+        ):
+            result = inspect_notice(
+                {"notes": [["club", note]], "usual": "16:00"},
+                {"source": 0, "passes": [{"choice": "ask"}] * 2},
+                "North Gate",
+            )
+            self.assertEqual(result[:2], ("ask", "window"))
+            self.assertNotIn("15:", result[2])
+            self.assertEqual(result[3], ["16:15", "16:45"])
+        for t in (
+            "Collect between 4:00 and 4:30 this afternoon.",
+            "Collect between 4:00 and 4:30 p. m.",
+        ):
+            self.assertEqual(read(t, "ask", "ask"), ("ask", "outside"))

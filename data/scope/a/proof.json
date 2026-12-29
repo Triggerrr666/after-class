@@ -1,0 +1,86 @@
+{
+  "mode": "local",
+  "node": "v24.24.0",
+  "arch": "arm64",
+  "platform": "darwin",
+  "harness": "c0a82c0daec68be692b8feb52cf0c1d5a4240a30",
+  "model": "Spark-X2.6-1.7B-Q4_K_M",
+  "settings": {
+    "temperature": 0,
+    "topP": 1,
+    "topK": 1,
+    "presencePenalty": 0
+  },
+  "seed": 42,
+  "maxTokens": 32,
+  "thinking": false,
+  "reused": 0,
+  "elapsedMs": 20526,
+  "gateway": "createEdgeModelGateway",
+  "skill": "StructuredSkillExecutor",
+  "operation": "review",
+  "events": [
+    {
+      "tool": "read",
+      "files": [
+        "input.json"
+      ]
+    },
+    {
+      "tool": "read",
+      "files": [
+        "votes.json"
+      ]
+    },
+    {
+      "tool": "write",
+      "files": [
+        "review.csv",
+        "week.json"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "name": "input.json",
+      "sha256": "3f215e0876d0b769653c464a754898f30bdba0c78b3a3bf272fd0c7f10a760d8"
+    },
+    {
+      "name": "votes.json",
+      "sha256": "3c8586b651e704d4f4e5baff5e67194228e21a1f2cc72b33f4963a31de5c5e94"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "review.csv",
+      "sha256": "411fa5166f3e5da69a7382486ec4c3af8644e6384cc69ec4a209447430068e6b"
+    },
+    {
+      "name": "week.json",
+      "sha256": "b473f74120a8a479c9bedd03e40ebd0e29c7411d59597e2d76a751939af4766e"
+    }
+  ],
+  "executor": [
+    {
+      "name": "operations.json",
+      "sha256": "e5f2075d4e48974d30a4f7d86e8c78213af86bc4ce6879cf22ee732ab3eb7b8e"
+    },
+    {
+      "name": "review.py",
+      "sha256": "9a8b04d9edd31de0040e2054a9aa193958ffb3adb079d26e7441c526b39a3029"
+    },
+    {
+      "name": "execute.py",
+      "sha256": "3dd7d8e2e7c4e91ccc5dfa19ea7cdd3baebbef6da26a5fd9b927ef0147fb8140"
+    },
+    {
+      "name": "tabular.py",
+      "sha256": "46b1fa14cfcc20257a5f0805a4e175a71117bf7b69f268427ac4eadb779ad9c7"
+    }
+  ],
+  "checks": {
+    "template": null,
+    "content": null,
+    "dates": null
+  }
+}

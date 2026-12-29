@@ -13,7 +13,8 @@ if (process.env.AC_TEST) throw Error('Use a local model for the editor.');
 const root = fileURLToPath(new URL('.', import.meta.url));
 const fixture = await readFile(join(root, 'examples/week.json'));
 const port = Number(process.env.AC_UI_PORT || 18295);
-if (!Number.isInteger(port) || port < 1024 || port > 65535) throw Error('Invalid local editor port');
+if (!Number.isInteger(port) || port < 1024 || port > 65535)
+  throw Error('Invalid local editor port');
 const host = '127.0.0.1:' + port;
 const base = 'http://' + host;
 const folder = resolve('runs');
@@ -22,6 +23,7 @@ const session = await mkdtemp(join(folder, 'desk-'));
 const pages = new Map();
 const editor = new Map([
   ['/', ['web/live.html', 'text/html']],
+  ['/inputs.mjs', ['inputs.mjs', 'text/javascript']],
   ['/live.js', ['web/live.js', 'text/javascript']],
   ['/live.css', ['web/live.css', 'text/css']],
   ['/example.json', ['examples/week.json', 'application/json']],
@@ -110,5 +112,7 @@ const app = http.createServer(async (req, res) => {
   }
 });
 app.listen(port, '127.0.0.1', () =>
-  console.log('After Class editor at ' + base + '/. Runs are saved under runs/. Press Ctrl+C to stop.'),
+  console.log(
+    'After Class editor at ' + base + '/. Runs are saved under runs/. Press Ctrl+C to stop.',
+  ),
 );

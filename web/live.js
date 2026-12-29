@@ -1,4 +1,4 @@
-'use strict';
+import { validate } from '/inputs.mjs';
 const $ = (id) => document.getElementById(id);
 const esc = (x) =>
   String(x).replace(
@@ -21,6 +21,24 @@ function status(state, kind = 'ok') {
   $('state').textContent = state;
   $('state').dataset.kind = kind;
 }
+// Do not let the native textarea silently discard the correction at the end
+// of a long paste. Invalidate links immediately and preserve the full text.
+function checkedWeek() {
+  try {
+    const data = validate(currentWeek());
+    $('invalid').hidden = true;
+    $('invalid').textContent = '';
+    $('run').disabled = $('save').disabled = false;
+    return data;
+  } catch (error) {
+    $('invalid').hidden = false;
+    $('invalid').textContent = error.message;
+    $('run').disabled = $('save').disabled = true;
+    $('out').replaceChildren();
+    status('Check the input', 'warn');
+    return null;
+  }
+}
 function dirty() {
   $('out').replaceChildren();
   $('progress').innerHTML =
@@ -29,28 +47,14 @@ function dirty() {
       ? 'The plan changed. Run the check to refresh it.'
       : 'Run a check to see the proposed pickups and travel gaps.') +
     '</p>';
-  status(turn ? 'Changed' : 'Ready', turn ? 'warn' : 'ok');
+  if (checkedWeek()) status(turn ? 'Changed' : 'Ready', turn ? 'warn' : 'ok');
 }
 function setBusy(on) {
   document.querySelectorAll('button,textarea,select,input').forEach((el) => (el.disabled = on));
 }
 function load(data, sample) {
-  const list = data.activities;
-  if (
-    !Array.isArray(list) ||
-    !list.length ||
-    list.length > 64 ||
-    !Array.isArray(data.adults) ||
-    !Array.isArray(data.places) ||
-    !list.every(
-      (a) =>
-        a &&
-        typeof a.name === 'string' &&
-        Array.isArray(a.notes) &&
-        a.notes.every((n) => Array.isArray(n) && typeof n[1] === 'string'),
-    )
-  )
-    throw Error();
+  // Validate the file before native selects can default to their first option.
+  const list = validate(data).activities;
   const cards = list
     .map((a, i) => {
       const options = data.adults
@@ -87,7 +91,7 @@ function load(data, sample) {
         ' · Usual pickup ' +
         esc(a.usual) +
         '</p>' +
-        '<textarea rows="2" maxlength="500" spellcheck="false" autocomplete="off" id="note' +
+        '<textarea rows="2" spellcheck="false" autocomplete="off" id="note' +
         i +
         '" aria-label="Latest club notice for ' +
         label +
@@ -130,13 +134,26 @@ function sample(kind) {
 function currentWeek() {
   const week = structuredClone(source);
   week.activities.forEach((a, i) => {
-    const text = $('note' + i)
-      .value.trim()
-      .replace(/[\r\t\n]+/g, ' ');
+    const field = $('note' + i);
+    const text = field.value.trim().replace(/[\r\t\n]+/g, ' ');
+    field.removeAttribute('aria-invalid');
+    if (text.length > 500) {
+      field.setAttribute('aria-invalid', 'true');
+      throw Error(
+        a.name +
+          ' has ' +
+          text.length +
+          ' characters. Shorten the notice to 500 or fewer. Your text is intact.',
+      );
+    }
     if (!text) a.notes = a.notes.filter((n) => n[0] !== 'club');
     else if (text !== last(a)) {
       if (a.notes.length === 16 && a.notes.some((n) => n[0] === 'club'))
         a.notes.findLast((n) => n[0] === 'club')[1] = text;
+      else if (a.notes.length === 16)
+        throw Error(
+          a.name + ' already has 16 notes. Make room in your file before adding another.',
+        );
       else a.notes.push(['club', text]);
     }
     a.adult = Number($('adult' + i).value);
@@ -156,7 +173,11 @@ function finish({ plan, proof, votes, url }) {
   const stats = values.map(([k, v]) => '<div><b>' + v + '</b>' + k + '</div>').join('');
   const parts = plan.conflicts;
   const issue = parts[0];
-  let title = 'No travel conflicts in timed pickups';
+  let title = plan.counts.ask
+    ? 'Route check incomplete'
+    : plan.counts.clock
+      ? 'No travel conflicts in timed pickups'
+      : 'No timed pickups';
   let body =
     plan.counts.clock +
     ' with a time · ' +
@@ -207,7 +228,7 @@ function finish({ plan, proof, votes, url }) {
     '<div class="numbers">' +
     stats +
     '</div><div class="finding ' +
-    (issue ? 'warn' : '') +
+    (issue || plan.counts.ask ? 'warn' : '') +
     '"><h3>' +
     title +
     '</h3><p>' +
@@ -224,7 +245,8 @@ function finish({ plan, proof, votes, url }) {
   status('Run ' + turn + ' complete');
 }
 async function run() {
-  const week = currentWeek();
+  const week = checkedWeek();
+  if (!week) return;
   setBusy(true);
   $('progress').replaceChildren();
   $('out').replaceChildren();
@@ -299,19 +321,30 @@ $('load').onclick = () => $('file').click();
 $('file').onchange = async () => {
   const file = $('file').files[0];
   if (!file) return;
+  setBusy(true);
+  $('out').replaceChildren();
   try {
-    if (file.size > 800000) throw Error();
+    if (file.size > 800000) throw Error('The limit is 800 KB.');
     load(JSON.parse(await file.text()), 'user');
-  } catch {
+  } catch (error) {
     status('Cannot read this week', 'warn');
-    $('out').textContent = 'Open a week JSON file in the example format.';
+    $('progress').replaceChildren();
+    $('out').textContent =
+      'The file was not loaded. Your previous week is still open. ' +
+      (error instanceof SyntaxError || error instanceof TypeError
+        ? 'Check the JSON format.'
+        : error.message);
   } finally {
     $('file').value = '';
+    setBusy(false);
+    checkedWeek();
   }
 };
 $('save').onclick = () => {
+  const data = checkedWeek();
+  if (!data) return;
   const url = URL.createObjectURL(
-    new Blob([JSON.stringify(currentWeek(), null, 2) + '\n'], { type: 'application/json' }),
+    new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' }),
   );
   const a = document.createElement('a');
   a.href = url;

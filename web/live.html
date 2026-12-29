@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>After Class · Local planner</title>
     <link rel="stylesheet" href="/live.css" />
-    <script defer src="/live.js"></script>
+    <script type="module" src="/live.js"></script>
   </head>
   <body>
     <header>
@@ -51,6 +51,7 @@
             <span id="week"></span>
           </div>
           <div id="cards"></div>
+          <p id="invalid" role="alert" hidden></p>
           <div class="launch row">
             <button id="run" class="primary" disabled>Check pickups <span>→</span></button
             ><label class="fresh"><input id="fresh" type="checkbox" /> Read all again</label>
